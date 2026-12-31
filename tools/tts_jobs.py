@@ -1,0 +1,30 @@
+"""Synthesize every job in tts/jobs/*.json that has no output yet.
+Job format: {"items":[{"name":"a","voice":"he-IL-HilaNeural","rate":"-5%","pitch":"+0Hz","text":"..."}]}
+Writes tts/out/<job>/<name>.mp3 and <name>.json (word timings)."""
+import asyncio, json, pathlib, edge_tts
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+async def synth(item, outdir):
+    mp3 = outdir / f"{item['name']}.mp3"
+    if mp3.exists():
+        return
+    com = edge_tts.Communicate(item["text"], item["voice"], rate=item.get("rate", "+0%"),
+                               pitch=item.get("pitch", "+0Hz"), boundary="WordBoundary")
+    words = []
+    with open(mp3, "wb") as f:
+        async for ch in com.stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                words.append({"t": ch["offset"] / 1e7, "d": ch["duration"] / 1e7, "w": ch["text"]})
+    (outdir / f"{item['name']}.json").write_text(json.dumps(words, ensure_ascii=False))
+async def main():
+    for job in sorted((ROOT / "tts/jobs").glob("*.json")):
+        outdir = ROOT / "tts/out" / job.stem
+        outdir.mkdir(parents=True, exist_ok=True)
+        for item in json.loads(job.read_text())["items"]:
+            try:
+                await synth(item, outdir)
+                print("ok", job.stem, item["name"])
+            except Exception as e:
+                print("fail", job.stem, item["name"], e)
+asyncio.run(main())

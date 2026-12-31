@@ -1,0 +1,10 @@
+import sys; sys.path.insert(0,'/home/user/scripts')
+from engine import *
+img=background(); d=ImageDraw.Draw(img)
+onion(d,520,600,260)
+eye(d,950,330,110)
+for i,(x,y,r) in enumerate([(925,490,24),(975,580,20),(915,660,16)]): drop(d,x,y,r)
+text(d,1780,560,"למה",150,900,CREAM,"rm")
+text(d,1780,740,"בוכים?",170,900,YEL,"rm")
+qbubble(d,1800,130,55)
+img.resize((1280,720),Image.LANCZOS).save('/mnt/project-files/explainer-channel/episodes/001-onion/thumbnail.png')

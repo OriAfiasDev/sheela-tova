@@ -7,14 +7,17 @@ async def synth(item, outdir):
     mp3 = outdir / f"{item['name']}.mp3"
     if mp3.exists():
         return
-    com = edge_tts.Communicate(item["text"], item["voice"], rate=item.get("rate", "+0%"),
-                               pitch=item.get("pitch", "+0Hz"), boundary="WordBoundary")
+    kw = dict(rate=item.get("rate", "+0%"), pitch=item.get("pitch", "+0Hz"))
+    try:
+        com = edge_tts.Communicate(item["text"], item["voice"], boundary="WordBoundary", **kw)
+    except TypeError:
+        com = edge_tts.Communicate(item["text"], item["voice"], **kw)
     words = []
     with open(mp3, "wb") as f:
         async for ch in com.stream():
             if ch["type"] == "audio":
                 f.write(ch["data"])
-            elif ch["type"] == "WordBoundary":
+            elif ch["type"] in ("WordBoundary", "SentenceBoundary"):
                 words.append({"t": ch["offset"] / 1e7, "d": ch["duration"] / 1e7, "w": ch["text"]})
     (outdir / f"{item['name']}.json").write_text(json.dumps(words, ensure_ascii=False))
 async def main():
@@ -27,4 +30,5 @@ async def main():
                 print("ok", job.stem, item["name"])
             except Exception as e:
                 print("fail", job.stem, item["name"], e)
+                (outdir / f"{item['name']}.mp3").unlink(missing_ok=True)
 asyncio.run(main())

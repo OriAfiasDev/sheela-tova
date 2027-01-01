@@ -1,0 +1,31 @@
+{
+  "id": "002-sky",
+  "title": "למה השמיים כחולים ולא סגולים?",
+  "description": "לפי הפיזיקה, השמיים היו אמורים להיות סגולים: האוויר מפזר אור סגול אפילו יותר מאור כחול. אז למה אנחנו רואים כחול?\n\nבפרק הזה עוקבים אחרי קרן אור אחת, מהשמש ועד העין: איך מולקולות זעירות של חנקן וחמצן מפזרות את האור, למה השמש שולחת פחות סגול, ולמה העין שלנו רואה את כל זה ככחול בהיר. ובדרך: למה השקיעה כתומה, למה העננים לבנים, ולמה במאדים השקיעה כחולה. בסוף יש ניסוי שאפשר לעשות בבית עם כוס מים, כמה טיפות חלב ופנס.\n\nיש לכם שאלה טובה? כתבו אותה בתגובות, אולי היא תהיה הפרק הבא.\n\nפרקים:\n0:00 השמיים היו אמורים להיות סגולים\n0:22 אור לבן הוא כל הצבעים\n0:40 שמונה דקות בחלל\n0:57 פיזור: למה גלים קצרים מתפזרים יותר\n1:30 אז למה לא סגול?\n1:39 סיבה 1: השמש\n1:48 סיבה 2: העיניים\n2:25 למה השקיעה כתומה\n2:45 למה העננים לבנים\n2:58 שמיים שחורים בירח, שקיעה כחולה במאדים\n3:17 ניסוי בבית\n3:46 בקיצור\n\nמקורות:\nUS National Weather Service: https://www.weather.gov/fgz/SkyBlue\nSmith, American Journal of Physics 2005: https://faculty.wallin.wwu.edu/envr442/pdf_files/Smith_G_2005_human_color_vision_unsaturated_blue_color_daytime_sky_Amer_J_Physics.pdf\nPhysics FAQ, Why is the sky blue: https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html\nNASA, Curiosity blue sunset 2015: https://svs.gsfc.nasa.gov/11875\nSmithsonian, How long does light take from the Sun: https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth\n\n#שאלה_טובה #מדע #שמיים",
+  "tags": [
+    "שאלה טובה",
+    "מדע",
+    "שמיים",
+    "אור",
+    "פיזיקה",
+    "הסברים"
+  ],
+  "language": "he",
+  "category": "Education",
+  "made_for_kids": false,
+  "playlist": "שאלה טובה על פיזיקה",
+  "visibility_after_publish": "public",
+  "captions": {
+    "language": "he",
+    "name": "עברית",
+    "file": "captions.he.srt",
+    "url": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/002-sky/captions.he.srt"
+  },
+  "thumbnail": {
+    "custom_upload": false,
+    "reason": "custom thumbnails need phone verification, which this channel cannot get",
+    "pick_frame_at_seconds": 7.5,
+    "reference_image": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/002-sky/suggested-frame.jpg"
+  },
+  "comment_to_pin": "מה השאלה הטובה שלכם לפרק הבא? כתבו כאן"
+}

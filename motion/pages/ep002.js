@@ -374,7 +374,8 @@ function sTips(lt, D) { const c = (s, n = 0) => cue('tips', s, n); env('room');
   glass.visible = true; glass.position.set(0, 0, 0);
   const milk = prog(lt, c('טיפות') - 0.2, 1.2); glass.userData.water.material.color.setHex(0xcfe6ff).lerp(C(0xf2f2ee), milk * 0.7); glass.userData.water.material.opacity = 0.55 + milk * 0.3;
   const sideOn = prog(lt, c('האירו') - 0.1, 0.5); const through = E.inOut(prog(lt, c('ועכשיו') - 0.2, 1.2));
-  ph.visible = sideOn > 0; const pp = V(2.6, 0.1, 0.2).lerp(V(-1.1, 0.35, 3.0), through); ph.position.copy(pp);
+  ph.visible = sideOn > 0 && through < 0.5; const pp = V(2.6, 0.1, 0.2).lerp(V(-1.3, 0.35, 2.4), through); ph.position.copy(pp);
+  photon.visible = through >= 0.5; photon.position.set(-1.3, 0.35, 2.4); photon.scale.setScalar(1.1);
   ph.rotation.set(0, lerp(-Math.PI / 2, Math.PI * 0.85, through), 0);
   cone1.visible = false;
   const blu = sideOn * (1 - through * 0.85); sideGlow.visible = true; sideGlow.position.set(0.2, -0.1, 0.5); sideGlow.material.opacity = blu * 0.7;
@@ -382,14 +383,14 @@ function sTips(lt, D) { const c = (s, n = 0) => cue('tips', s, n); env('room');
   // side beam (white) while lit from the side; through-beam white before the glass, orange after it
   raySet.visible = sideOn > 0 && through < 0.5; setBeam(raySet, V(2.4, 0.15, 0.2), V(0.9, 0.0, 0.1), 2.2); raySet.material.opacity = 0.35 * sideOn;
   const bt = E.out(prog(lt, c('דרך') - 0.2, 0.8));
-  rayNoon.visible = through > 0.5; setBeam(rayNoon, V(-1.0, 0.35, 2.9), V(-1.0, 0.35, 2.9).lerp(V(0, 0.1, 0), bt), 2); rayNoon.material.opacity = 0.35;
-  raySet2.visible = through > 0.5 && bt > 0.9; setBeam(raySet2, V(0.1, 0.1, -0.2), V(1.7, 0.7, -3.1), 2.6); raySet2.material.opacity = 0.45;
-  const sp = prog(lt, c('הכתם') - 0.2, 0.6); spot.visible = true; spot.position.set(1.7, 0.7, -3.1); spot.material.opacity = sp * through;
+  rayNoon.visible = through > 0.5; setBeam(rayNoon, V(-1.3, 0.35, 2.4), V(-1.3, 0.35, 2.4).lerp(V(0, 0.1, 0), bt), 2); rayNoon.material.opacity = 0.35;
+  raySet2.visible = through > 0.5 && bt > 0.9; setBeam(raySet2, V(0.15, 0.05, -0.25), V(1.7, -0.15, -3.1), 2.6); raySet2.material.opacity = 0.45;
+  const sp = prog(lt, c('הכתם') - 0.2, 0.6); spot.visible = true; spot.position.set(1.7, -0.15, -3.05); spot.material.opacity = sp * through;
   key.intensity = 0.35; sideGlow.scale.setScalar(3.6); spot.scale.setScalar(3.0);
   const d = cam(V(lerp(-2.5, -3.5, through), lerp(1.4, 1.8, through), lerp(7, 7.5, through)), V(0, lerp(0, 0.4, through), lerp(0, -1.4, through))); hand(0.02, lt);
   X.steps.forEach((el, i) => { place(el, 960 + (1 - i) * 420, 960); show(el, prog(lt, [c('מלאו'), c('חלב'), c('פנס')][i], 0.4) * (1 - prog(lt, c('ועכשיו') - 0.3, 0.3)), { y: 50 }); });
   at3(X.bluish, V(0, 1.6, 0), prog(lt, c('כחלחלים') - 0.2, 0.4) * (1 - prog(lt, c('ועכשיו'), 0.3)));
-  at3(X.orange, V(1.7, 1.9, -3.1), sp * through * (1 - prog(lt, c('עם') - 0.2, 0.3)));
+  at3(X.orange, V(1.7, 1.2, -3.1), sp * through * (1 - prog(lt, c('עם') - 0.2, 0.3)));
   place(X.tyn, 1500, 320); show(X.tyn, prog(lt, c('טינדל') - 0.2, 0.5) * (1 - prog(lt, D - 0.3, 0.3)), { s: 1 });
   return d;
 }

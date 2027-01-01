@@ -1,5 +1,5 @@
 // Episode 001: why onions make us cry. Scenes are cued to the narration's word timings.
-import { THREE, PAL, makeStage, softSprite, KText, Label, E, prog, lerp, clamp, noise1, setBg } from '../lib/core.js';
+import { Q, THREE, PAL, makeStage, softSprite, KText, Label, E, prog, lerp, clamp, noise1, setBg } from '../lib/core.js';
 import { makeOnion, makeCutFace, makeKnife, makeCellField, makeMolecule } from '../lib/assets.js';
 import { woodBoard, makeCell, glueTube, testTube, makeEye, makeTear, makeTrophy, textCard, ICONS, makeTeeth, heightRuler, rnd } from '../lib/assets2.js';
 await document.fonts.load('900 100px Rubik'); await document.fonts.load('800 40px Rubik'); await document.fonts.load('500 40px Rubik'); await document.fonts.ready;
@@ -27,7 +27,8 @@ const ENV={
   earth:{bg:['#5b7f3c','#10200b'],key:[0xfff2d0,1.9],rim:[0xd8ff9a,1.6],hemi:[0xe8ffd0,0x1a1006,0.6],exp:0.85},
   brand:{bg:['#2a3380','#070818'],key:[0xffffff,1.6],rim:[0xffc93c,1.6],hemi:[0x8090ff,0x120a20,0.6],exp:0.82},
 };
-function env(n){const e=ENV[n];setBg(scene,...e.bg);key.color.setHex(e.key[0]);key.intensity=e.key[1];rim.color.setHex(e.rim[0]);rim.intensity=e.rim[1];
+const LIGHT={lilac:1,lab:1,skin:1,sky:1};
+function env(n){const e=ENV[n];if(S.bloom)S.bloom.strength=LIGHT[n]?0.04:(n==='kitchen'?0.18:0.28);setBg(scene,...e.bg);key.color.setHex(e.key[0]);key.intensity=e.key[1];rim.color.setHex(e.rim[0]);rim.intensity=e.rim[1];
   hemi.color.setHex(e.hemi[0]);hemi.groundColor.setHex(e.hemi[1]);hemi.intensity=e.hemi[2];renderer.toneMappingExposure=e.exp;}
 function cam(p,l,fov=35){camera.position.copy(p);camera.lookAt(l);if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}return p.distanceTo(l);}
 function hand(amt=0.03,t=0){camera.position.x+=noise1(t*0.7,3)*amt;camera.position.y+=noise1(t*0.6,4)*amt;}
@@ -68,12 +69,12 @@ const teeth=R(makeTeeth());
 const ruler=R(heightRuler());
 const soil=R(new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.6,0.6,64),new THREE.MeshPhysicalMaterial({color:0x4a2f1c,roughness:0.95})));soil.position.y=-1.35;soil.receiveShadow=true;
 const cards=[['סכין חדה','פחות תאים נמעכים',ICONS.knife],['לחתוך לאט','פחות ערפל',ICONS.slow],['בצל קר','פחות גז באוויר',ICONS.cold],['משקפי שחייה','הפתרון הקיצוני',ICONS.goggles]].map(([a,b,ic])=>R(textCard([a,b],{icon:ic})));
-const bars=[0xff6b6b,0xffc93c,0x2ec4b6].map(c=>R(new THREE.Mesh(new THREE.BoxGeometry(1,0.5,0.5),new THREE.MeshPhysicalMaterial({color:c,roughness:0.3,clearcoat:1}))));
+const bars=[0x2ec4b6,0xffc93c,0xff6b6b].map(c=>R(new THREE.Mesh(new THREE.BoxGeometry(1,0.5,0.5),new THREE.MeshPhysicalMaterial({color:c,roughness:0.3,clearcoat:1}))));
 const gridFloor=R(new THREE.GridHelper(40,40,0x3b4aa0,0x222a66));gridFloor.position.y=-1.2;
 const chainLine=R(new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,1,12),new THREE.MeshStandardMaterial({color:PAL.yel,emissive:PAL.yel,emissiveIntensity:1})));
 const nodes=[0,1,2,3].map(()=>R(new THREE.Mesh(new THREE.SphereGeometry(0.55,48,32),new THREE.MeshPhysicalMaterial({color:0x2b3370,roughness:0.25,clearcoat:1}))));
 const dust=R(new THREE.Points((()=>{const g=new THREE.BufferGeometry();const N=70,a=new Float32Array(N*3);for(let i=0;i<N;i++){a[i*3]=(rnd()-0.5)*40;a[i*3+1]=(rnd()-0.3)*18;a[i*3+2]=-6-rnd()*25;}g.setAttribute('position',new THREE.BufferAttribute(a,3));return g;})(),
-  new THREE.PointsMaterial({map:softSprite('#ffffff'),size:3.2,transparent:true,opacity:0.12,depthWrite:false,blending:THREE.AdditiveBlending})));
+  new THREE.PointsMaterial({map:softSprite('#ffffff'),size:1.6,transparent:true,opacity:0.07,depthWrite:false,blending:THREE.AdditiveBlending})));
 // ---------- DOM helpers ----------
 const UI=document.getElementById('ui');
 function div(css,html=''){const d=document.createElement('div');d.style.cssText='position:absolute;visibility:hidden;font-family:Rubik;direction:rtl;'+css;d.innerHTML=html;UI.appendChild(d);return d;}
@@ -85,7 +86,7 @@ const L=(t,o)=>new Label(t,o);
 const T={}; const K=(id,o)=>{const k=new KText(o);(T[id]||(T[id]=[])).push(k);return k;};
 const X={}; // scene-specific DOM
 // HOOK
-{const c=(s)=>cue('hook',s);
+{const c=(s,n=0)=>cue('hook',s,n);
  K('hook',{words:[{text:'הבצל',at:c('הבצל'),slam:true,dur:0.45},{text:'יורה',at:c('יורה'),slam:true,dur:0.4},{text:'עליכם.',at:c('עליכם'),hl:'#ff6b6b',stagger:0.04}],y:250,size:190}).o={out:c('כשאתם')-0.2,shakeAt:[c('הבצל'),c('יורה')]};
  K('hook',{words:[{text:'ממש.',at:c('ממש'),mode:'pop'}],y:420,size:80,weight:800,color:'#ffc93c'}).o={out:c('כשאתם')-0.2};
  X.num=K('hook',{words:[{text:'40',at:c('ארבעים'),slam:true,color:'#ffc93c'},{text:'מטר',at:c('מטר')},{text:'בשנייה',at:c('בשנייה')}],y:230,size:150});X.num.o={out:c('ואחרי')};
@@ -97,7 +98,7 @@ const X={}; // scene-specific DOM
  X.steps=['תא','סכין','ערפל','עין'].map((s,i)=>chip(`${i+1} · ${s}`,'#f7f4ea','#0e1130',58));
  X.new=chip('חלק התגלו רק לאחרונה','#2ec4b6','#04201e',46);
 }
-function sHook(lt,D){const c=(s)=>cue('hook',s);env('kitchen');
+function sHook(lt,D){const c=(s,n=0)=>cue('hook',s,n);env('kitchen');
   board.visible=shadowFloor.visible=true;shadowFloor.position.y=-1.13;
   // onion sits on the board; knife comes down on "חותכים"; split into halves after the cut
   const cutT=c('חותכים'),split=E.inOut(prog(lt,cutT+0.5,1.2));const whole=lt<cutT+0.45;
@@ -133,13 +134,13 @@ function sZoom(lt,D){env('plum');shadowFloor.visible=true;shadowFloor.position.y
   return r;
 }
 // CELL
-{const c=(s)=>cue('cell',s);
+{const c=(s,n=0)=>cue('cell',s,n);
  K('cell',{words:[{text:'ערכת',at:c('ערכת')},{text:'כימיה',at:c('כימיה'),hl:'#ffc93c'}],y:150,size:110,color:'#2a1240',shadow:'0 4px 20px rgba(255,255,255,.6)'}).o={out:c('בצד')-0.2};
  X.lS=L('חומר עם גופרית',{bg:'#ffc93c'});X.lE=L('אנזים: מספריים זעירים',{bg:'#2ec4b6'});
  K('cell',{words:[{text:'לא',at:c('לא')},{text:'נפגשים',at:c('נפגשים'),hl:'#ff6b6b'}],y:150,size:110,color:'#2a1240',shadow:'0 4px 20px rgba(255,255,255,.6)'}).o={out:c('זה')-0.2};
  K('cell',{words:[{text:'כמו',at:c('כמו',1)},{text:'דבק',at:c('דבק'),hl:'#ffc93c'},{text:'דו־רכיבי',at:c('שפופרות')}],y:150,size:110,color:'#2a1240',shadow:'0 4px 20px rgba(255,255,255,.6)'}).o={out:SC.cell.D-0.4};
 }
-function sCell(lt,D){const c=(s)=>cue('cell',s);env('lilac');cell.wall.scale.set(1,1,1);cell.wall.material.opacity=0.35;cell.rim.material.opacity=0.5;cell.vac.visible=true;if(cell.sulf.instanceColor){for(let i=0;i<40;i++)cell.sulf.setColorAt(i,new THREE.Color(PAL.yel));cell.sulf.instanceColor.needsUpdate=true;}
+function sCell(lt,D){const c=(s,n=0)=>cue('cell',s,n);env('lilac');cell.wall.scale.set(1,1,1);cell.wall.material.opacity=0.35;cell.rim.material.opacity=0.5;cell.vac.visible=true;if(cell.sulf.instanceColor){for(let i=0;i<40;i++)cell.sulf.setColorAt(i,new THREE.Color(PAL.yel));cell.sulf.instanceColor.needsUpdate=true;}
   const glue=prog(lt,c('דבק')-0.6,0.8);
   cell.group.visible=glue<1;cells.group.visible=lt<2.2;
   // match cut from the rings: start close on the cell field, pull back to one hero cell
@@ -166,30 +167,31 @@ function sCell(lt,D){const c=(s)=>cue('cell',s);env('lilac');cell.wall.scale.set
   return d;
 }
 // KNIFE: blade rips the cell, contents meet, intermediate appears
-{const c=(s)=>cue('knife',s);
+{const c=(s,n=0)=>cue('knife',s,n);
  K('knife',{words:[{text:'הסכין',at:c('הסכין'),slam:true}],y:170,size:140}).o={out:c('היא')};
  K('knife',{words:[{text:'קורעת',at:c('קורעת')},{text:'את',at:c('את')},{text:'הקירות',at:c('הקירות'),hl:'#ff6b6b'}],y:170,size:110}).o={out:c('ותוך')-0.2};
  K('knife',{words:[{text:'חומר',at:c('ביניים')-0.35},{text:'ביניים',at:c('ביניים'),hl:'#ff9f1c'},{text:'חדש',at:c('חדש')}],y:170,size:120}).o={out:SC.knife.D-0.3};
  X.kT=chip('שבריר שנייה','#f7f4ea','#0e1130',50);
 }
-function sKnife(lt,D){const c=(s)=>cue('knife',s);env('plum');
+const CL=[];for(let i=0;i<54;i++){const v=V(rnd()-0.5,rnd()-0.5,rnd()-0.5).normalize().multiplyScalar(Math.cbrt(rnd())*0.45);CL.push(v.add(V(-0.1,0,0.1)));}
+function sKnife(lt,D){const c=(s,n=0)=>cue('knife',s,n);env('plum');
   cell.group.visible=true;const rip=E.outExpo(prog(lt,c('קורעת'),0.7));
   cell.group.scale.setScalar(1);cell.group.rotation.set(0.15,0.1,0);cell.group.position.set(0,0,0);
   cell.wall.scale.set(1+rip*0.25,1-rip*0.15,1);cell.wall.material.opacity=0.35*(1-rip*0.7);cell.rim.material.opacity=0.5*(1-rip);cell.vac.visible=rip<0.5;
   knife.visible=lt<c('החומר')+0.5;const kd=E.inOut(prog(lt,c('הסכין')-0.4,0.9));knife.position.set(-1.2,lerp(3.2,-2.4,kd),0.2);knife.rotation.set(0,0,0.0);knife.scale.setScalar(1.2);
   const meet=E.inOut(prog(lt,c('נפגשים')-0.8,1.2));const snip=prog(lt,c('חותכים')-0.2,1.5);
-  cell.sp.forEach((p,i)=>{const q=p.clone().lerp(V(-0.2+(i%8)*0.08-0.3,((i*7)%10)*0.08-0.4,0.1),meet);q.x+=Math.sin(lt*4+i)*0.02;
+  cell.sp.forEach((p,i)=>{const q=p.clone().lerp(CL[i],meet);q.x+=Math.sin(lt*4+i)*0.02;
     const conv=clamp(snip*2-(i/40));const s=1+conv*0.5;_m.compose(q,_q,V(s,s,s));cell.sulf.setMatrixAt(i,_m);
     cell.sulf.setColorAt(i,new THREE.Color().lerpColors(new THREE.Color(PAL.yel),new THREE.Color(0xff8a1f),conv));});
   cell.sulf.instanceMatrix.needsUpdate=true;if(cell.sulf.instanceColor)cell.sulf.instanceColor.needsUpdate=true;
-  cell.ep.forEach((p,i)=>{const q=p.clone().lerp(V(-0.1+(i%5)*0.12-0.3,(i%3)*0.18-0.2,0.15),meet);_q.setFromEuler(new THREE.Euler(0,0,lt*2+i+Math.sin(lt*16+i)*0.4*snip));_m.compose(q,_q,V(1.2,1.2,1.2));cell.enz.setMatrixAt(i,_m);});cell.enz.instanceMatrix.needsUpdate=true;_q.identity();
+  cell.ep.forEach((p,i)=>{const q=p.clone().lerp(CL[40+i],meet);_q.setFromEuler(new THREE.Euler(0,0,lt*2+i+Math.sin(lt*16+i)*0.4*snip));_m.compose(q,_q,V(1.2,1.2,1.2));cell.enz.setMatrixAt(i,_m);});cell.enz.instanceMatrix.needsUpdate=true;_q.identity();
   place(X.kT,960,900);show(X.kT,prog(lt,c('שבריר'),0.4)*(1-prog(lt,c('ונוצר')-0.2,0.3)));
-  const d=cam(V(0.2,0.2,lerp(4.2,2.9,E.inOut(prog(lt,0,D)))),V(-0.2,0,0));hand(0.03,lt);
+  const d=cam(V(0.2,0.3,lerp(5.6,4.4,E.inOut(prog(lt,0,D)))),V(-0.1,0,0));hand(0.03,lt);
   if(lt<c('הסכין')+0.15&&lt>c('הסכין')-0.05)camera.position.y+=0.05*Math.sin(lt*90);
   return d;
 }
 // ENZYME 2: the lab experiment
-{const c=(s)=>cue('enzyme2',s);
+{const c=(s,n=0)=>cue('enzyme2',s,n);
  K('enzyme2',{words:[{text:'ביניים',at:c('החומר')},{text:'←',at:c('הופך')},{text:'גז?',at:c('לגז'),color:'#ff9f1c'}],y:170,size:110,color:'#0e1130',shadow:false}).o={out:c('אבל')-0.2};
  K('enzyme2',{words:[{text:'2002',at:c('אלפיים'),slam:true,color:'#ff6b6b'}],y:200,size:200,color:'#0e1130',shadow:false}).o={out:c('הם')-0.2};
  X.jp=chip('צוות חוקרים מיפן','#0e1130','#f7f4ea',50);
@@ -198,7 +200,7 @@ function sKnife(lt,D){const c=(s)=>cue('knife',s);env('plum');
  X.q=div('left:0;top:0;font-weight:900;font-size:260px;color:#ff6b6b;text-shadow:0 10px 40px rgba(255,107,107,.4)','?');
  X.l2=L('אנזים שני',{bg:'#ff6b6b',fg:'#fff'});
 }
-function sEnz2(lt,D){const c=(s)=>cue('enzyme2',s);env('lab');shadowFloor.visible=true;shadowFloor.position.y=-1.28;
+function sEnz2(lt,D){const c=(s,n=0)=>cue('enzyme2',s,n);env('lab');shadowFloor.visible=true;shadowFloor.position.y=-1.28;
   tube.group.visible=true;tube.group.position.set(0,0,0);
   const fill=E.inOut(prog(lt,c('ערבבו'),2.0));tube.liquid.scale.y=Math.max(0.001,fill*1.4);tube.liquid.position.y=-1.55+fill*0.7;
   tube.liquid.material.color.setHex(fill<1?0xffd166:0xffb347);
@@ -214,17 +216,17 @@ function sEnz2(lt,D){const c=(s)=>cue('enzyme2',s);env('lab');shadowFloor.visibl
   return d;
 }
 // MOLECULE
-{const c=(s)=>cue('molecule',s);
+{const c=(s,n=0)=>cue('molecule',s,n);
  X.mL=[['3 × פחמן','#3b4058','#f7f4ea','C'],['גופרית','#ffc93c','#0e1130','S'],['חמצן','#ff6b6b','#fff','O']].map(([t,bg,fg,el])=>({l:L(t,{bg,fg}),el}));
  K('molecule',{words:[{text:'קלה',at:c('קלה'),mode:'pop'},{text:'ועפה',at:c('ועפה')},{text:'לאוויר',at:c('לאוויר'),hl:'#2ec4b6'}],y:170,size:120}).o={out:c('על')-0.2};
  K('molecule',{words:[{text:'פרס',at:c('פרס')},{text:'איג',at:c('איג'),color:'#ffc93c'},{text:'נובל',at:c('נובל'),color:'#ffc93c'}],y:160,size:130}).o={out:SC.molecule.D-0.3};
  X.y13=chip('2013','#ffc93c','#0e1130',60);
  X.ig=chip('קודם מצחיקים, אחר כך גורמים לחשוב','#f7f4ea','#0e1130',46);
 }
-function sMol(lt,D){const c=(s)=>cue('molecule',s);env('teal');
+function sMol(lt,D){const c=(s,n=0)=>cue('molecule',s,n);env('teal');
   const fly=E.inExpo(prog(lt,c('ועפה')-0.2,1.6));mol.group.visible=fly<1;
   const intro=E.outExpo(prog(lt,0,1.4));mol.group.scale.setScalar(lerp(0.3,1,intro));mol.group.rotation.set(0.25,Math.sin(lt*0.5)*0.5,0.05);mol.group.position.set(0,fly*7,0);
-  trophy.visible=lt>c('פרס')-0.6;const tr=E.outExpo(prog(lt,c('פרס')-0.6,1.0));trophy.position.set(0,lerp(-4,-0.3,tr),0);trophy.rotation.set(0,lt*0.8,0);trophy.scale.setScalar(1.1);
+  trophy.visible=lt>c('הגילוי')-0.3;const tr=E.outExpo(prog(lt,c('הגילוי')-0.3,1.0));trophy.position.set(0,lerp(-4,-0.3,tr),0);trophy.rotation.set(0,lt*0.8,0);trophy.scale.setScalar(1.1);
   const d=cam(V(0,0.4,lerp(10,8.5,E.inOut(prog(lt,0,D)))),V(0,0.2,0));mol.group.updateMatrixWorld(true);
   const ts=[c('פחמן'),c('גופרית'),c('חמצן')];
   X.mL.forEach(({l,el},i)=>{const at=mol.atoms.find(a=>a.el===el);l.at3D(at.mesh.getWorldPosition(V()),camera,W,H,prog(lt,ts[i]-0.2,0.4)*(1-prog(lt,c('קלה')-0.2,0.3)),[-95,-95,-95][i]);});
@@ -233,13 +235,13 @@ function sMol(lt,D){const c=(s)=>cue('molecule',s);env('teal');
   return d;
 }
 // MIST: high-speed footage look
-{const c=(s)=>cue('mist',s);
+{const c=(s,n=0)=>cue('mist',s,n);
  X.vf=div('left:0;top:0;width:1920px;height:1080px;transform:none',`<svg width="1920" height="1080" style="position:absolute;inset:0"><g stroke="#fff" stroke-width="5" fill="none" opacity=".85"><path d="M90 200V90H200M1720 90H1830V200M1830 880V990H1720M200 990H90V880"/></g><circle cx="140" cy="140" r="0" fill="#ff3b3b"/></svg><div style="position:absolute;top:118px;left:190px;color:#fff;font:800 40px Rubik;direction:rtl">● צילום מהיר</div><div id="fc" style="position:absolute;bottom:110px;left:150px;color:#fff;font:500 38px Rubik;direction:ltr"></div>`);
  K('mist',{words:[{text:'2025',at:c('אלפיים'),slam:true,color:'#ffc93c'},{text:'·',at:c('עשרים')},{text:'קורנל',at:c('קורנל')}],y:220,size:140}).o={out:c('הם')-0.2};
  K('mist',{words:[{text:'כמו',at:c('כמו')},{text:'בלונים',at:c('בלונים'),hl:'#2ec4b6'}],y:200,size:120}).o={out:c('וברגע')};
  K('mist',{words:[{text:'ערפל',at:c('ערפל'),slam:true},{text:'של',at:c('של')},{text:'טיפות',at:c('טיפות'),color:'#b8f07a'}],y:200,size:130}).o={out:SC.mist.D-0.3};
 }
-function sMist(lt,D){const c=(s)=>cue('mist',s);env('studio');board.visible=shadowFloor.visible=true;shadowFloor.position.y=-1.13;
+function sMist(lt,D){const c=(s,n=0)=>cue('mist',s,n);env('studio');board.visible=shadowFloor.visible=true;shadowFloor.position.y=-1.13;
   const br=c('פורץ');const press=E.inOut(prog(lt,c('לוחצת')-0.6,br-c('לוחצת')+0.6));
   onion.group.visible=true;onion.group.position.set(0,0,0);onion.group.rotation.set(0,0.3,0);onion.group.scale.set(1+press*0.06,1-press*0.05,1+press*0.06);
   knife.visible=true;knife.scale.setScalar(1);knife.position.set(-1.6,lerp(2.6,1.05,press)-E.inOut(prog(lt,br,1.2))*0.9,0);knife.rotation.set(0,Math.PI/2,0.05);
@@ -251,37 +253,37 @@ function sMist(lt,D){const c=(s)=>cue('mist',s);env('studio');board.visible=shad
   return d;
 }
 // SPEED: lanes
-{const c=(s)=>cue('speed',s);
+{const c=(s,n=0)=>cue('speed',s,n);
  X.bl=[['טיפות בצל · 40 מטר בשנייה','#2ec4b6','#04201e'],['שיעול · 20','#ffc93c','#0e1130'],['סכין של שף · 1','#ff6b6b','#fff']].map(([t,bg,fg])=>L(t,{bg,fg,size:50}));
  K('speed',{words:[{text:'גובה',at:c('לגובה')},{text:'הפנים',at:c('הפנים'),hl:'#ffc93c'}],y:160,size:120}).o={out:SC.speed.D-0.3};
  X.h23=chip('כשני שלישים מטר','#f7f4ea','#0e1130',50);
 }
-function sSpeed(lt,D){const c=(s)=>cue('speed',s);env('grid');gridFloor.visible=true;
+function sSpeed(lt,D){const c=(s,n=0)=>cue('speed',s,n);env('grid');gridFloor.visible=true;
   const vals=[40,20,1],ts=[c('ארבעים'),c('עשרים'),c('אחד')];const lane=prog(lt,c('לגובה')-0.6,0.9);
-  bars.forEach((b,i)=>{b.visible=lane<1;const g=E.outExpo(prog(lt,ts[i]-0.2,1.1));const len=Math.max(0.02,vals[i]/40*8*g);b.scale.set(len,1,1);b.position.set(-4+len/2,1.4-i*1.1,0);});
+  bars.forEach((b,i)=>{b.visible=lane<1;const g=E.outExpo(prog(lt,ts[i]-0.2,1.1));const len=Math.max(0.02,vals[i]/40*6.2*g);b.scale.set(len,1,1);b.position.set(-4.6+len/2,1.0-i*1.1,0);});
   const h=E.outExpo(prog(lt,c('לגובה')-0.4,1.2));ruler.visible=board.visible=onion.group.visible=lane>0;drops.visible=lane>0;
   ruler.position.set(2.2,-1.13,0);ruler.scale.setScalar(1);board.position.set(0,-1.24,0);onion.group.position.set(0,0,0);onion.group.scale.setScalar(1);onion.group.rotation.set(0,lt*0.2,0);
   spray(lt,c('הערפל')-0.2,V(0,0.5,0),{toward:V(0,1,0.1),push:1.0,speed:0.6,life:3});
-  let p=V(0,0.6,11).lerp(V(4,1.2,8.5),E.inOut(lane));const l=V(0,0.5,0).lerp(V(1,1,0),E.inOut(lane));const d=cam(p,l);
-  X.bl.forEach((lb,i)=>{const b=bars[i];lb.at3D(V(-4+b.scale.x+0.2,b.position.y,0),camera,W,H,prog(lt,ts[i],0.4)*(1-lane),0);lb.el.style.transform+=' translateX(50%)';});
+  let p=V(0,0.0,11).lerp(V(4,1.2,8.5),E.inOut(lane));const l=V(0,0.0,0).lerp(V(1,1,0),E.inOut(lane));const d=cam(p,l);
+  X.bl.forEach((lb,i)=>{const b=bars[i];lb.at3D(V(-4.6+b.scale.x+0.25,b.position.y,0),camera,W,H,prog(lt,ts[i],0.4)*(1-lane),0);lb.el.style.transform+=' translateX(50%)';});
   const tip=V(2.2,-1.13+2.0*h,0).project(camera);place(X.h23,(tip.x*0.5+0.5)*W+190,(-tip.y*0.5+0.5)*H);show(X.h23,prog(lt,c('כשני'),0.4)*(1-prog(lt,D-0.3,0.3)));
   gridFloor.position.y=-1.2;
   return d;
 }
 // EYE
-{const c=(s)=>cue('eye',s);
+{const c=(s,n=0)=>cue('eye',s,n);
  X.eL=[L('קרנית',{bg:'#2ec4b6'}),L('קצות עצבים',{bg:'#ffc93c'}),L('בלוטת דמעות',{bg:'#ff6b6b',fg:'#fff'})];
  K('eye',{words:[{text:'שוטפים',at:c('לשטוף')},{text:'החוצה',at:c('החוצה'),hl:'#2ec4b6'}],y:160,size:120,color:'#3a1410',shadow:'0 4px 20px rgba(255,255,255,.5)'}).o={out:SC.eye.D-0.3};
  X.brain=chip('← למוח','#0e1130','#f7f4ea',50);
 }
-function sEye(lt,D){const c=(s)=>cue('eye',s);env('skin');
-  eye.group.visible=true;eye.group.position.set(0,0,0);eye.group.scale.setScalar(1.35);eye.group.rotation.set(0,Math.sin(lt*0.4)*0.15-0.25,0);
+function sEye(lt,D){const c=(s,n=0)=>cue('eye',s,n);env('skin');
+  eye.group.visible=true;eye.group.position.set(0,0,0);eye.group.scale.setScalar(1.0);eye.group.rotation.set(0,Math.sin(lt*0.4)*0.15-0.25,0);
   const sig=prog(lt,c('מדווחים'),1.2);eye.cornea.material.emissive=eye.cornea.material.emissive||new THREE.Color();eye.cornea.material.opacity=0.18+0.25*Math.sin(Math.min(1,prog(lt,c('מגרה'),1.2))*Math.PI);
   gas.visible=lt<c('העצבים');gas.material.color.setHex(0xb8f07a);gas.material.emissive.setHex(0x7ac943);
   for(let i=0;i<gasN;i++){const gv=gasV[i];const tt=clamp((lt-gv.d*0.5)/1.6);const s=gv.s*0.9*(1-clamp((lt-2.6)/0.6));_m.compose(V(gv.x*4+1.5*(1-tt),gv.z*3+1.2*(1-tt),1.2+3*(1-tt)),_q,V(s,s,s));gas.setMatrixAt(i,_m);}gas.instanceMatrix.needsUpdate=true;
   const tr=prog(lt,c('בלוטות'),D-c('בלוטות'));tears[0].visible=tr>0;const tp=E.inExpo(tr);tears[0].scale.setScalar(0.25);
-  tears[0].position.set(lerp(1.05,1.25,tp),lerp(0.9,-1.4,tp)*1.35,0.9);
-  const d=cam(V(lerp(0.8,-0.2,E.inOut(prog(lt,0,D))),0.2,lerp(5.2,4.6,E.inOut(prog(lt,0,D)))),V(0.1,0,0));
+  tears[0].position.set(lerp(0.95,1.1,tp),lerp(0.75,-1.5,tp),0.8);tears[0].scale.setScalar(0.18);
+  const d=cam(V(lerp(0.8,-0.2,E.inOut(prog(lt,0,D))),0.2,lerp(7.2,6.2,E.inOut(prog(lt,0,D)))),V(0.1,0,0));
   eye.group.updateMatrixWorld(true);
   X.eL[0].at3D(V(0,0.45,1.05).applyMatrix4(eye.group.matrixWorld),camera,W,H,prog(lt,c('בקרנית'),0.4)*(1-prog(lt,c('העצבים')-0.2,0.3)),-80);
   X.eL[1].at3D(V(-0.4,-0.3,1.0).applyMatrix4(eye.group.matrixWorld),camera,W,H,prog(lt,c('קצות'),0.4)*(1-prog(lt,c('והמוח')-0.2,0.3)),60);
@@ -290,13 +292,13 @@ function sEye(lt,D){const c=(s)=>cue('eye',s);env('skin');
   return d;
 }
 // TEARS3
-{const c=(s)=>cue('tears3',s);
+{const c=(s,n=0)=>cue('tears3',s,n);
  K('tears3',{words:[{text:'3',at:c('שלושה'),slam:true,color:'#0e1130'},{text:'סוגים',at:c('סוגים')},{text:'של',at:c('של')},{text:'דמעות',at:c('דמעות'),hl:'#ffc93c'}],y:150,size:120,color:'#0e1130',shadow:false}).o={out:c('דמעות',1)-0.2};
  X.tL=[['בסיס','מגינות כל הזמן'],['רפלקס','עשן, אבק, בצל'],['רגש','עדיין בחקירה']].map(([a,b])=>div('left:0;top:0;text-align:center;color:#0e1130',`<div style="font:900 74px Rubik">${a}</div><div style="font:500 42px Rubik;opacity:.85">${b}</div>`));
  X.ab=chip('יש בהן נוגדנים נגד חיידקים','#0e1130','#f7f4ea',46);
  K('tears3',{words:[{text:'דמעות',at:c('כלומר')+0.1},{text:'בצל',at:c('כלומר')+0.3},{text:'=',at:c('כלומר')+0.5},{text:'מערכת',at:c('השטיפה')},{text:'שטיפה',at:c('השטיפה')+0.15,hl:'#2ec4b6'}],y:150,size:110,color:'#0e1130',shadow:false}).o={out:SC.tears3.D-0.3};
 }
-function sTears(lt,D){const c=(s)=>cue('tears3',s);env('sky');
+function sTears(lt,D){const c=(s,n=0)=>cue('tears3',s,n);env('sky');
   const ts=[c('בסיס'),c('רפלקס'),c('רגש')];const fin=E.inOut(prog(lt,c('כלומר'),1.2));
   tears.forEach((m,i)=>{m.visible=true;const p=E.outExpo(prog(lt,c('שלושה')+i*0.15,0.8));
     const act=i===0?prog(lt,ts[0],0.4)*(1-prog(lt,ts[1],0.4)):i===1?prog(lt,ts[1],0.4)*(1-prog(lt,ts[2],0.4)):prog(lt,ts[2],0.4)*(1-prog(lt,c('כלומר'),0.4));
@@ -308,14 +310,14 @@ function sTears(lt,D){const c=(s)=>cue('tears3',s);env('sky');
   return d;
 }
 // TRAP
-{const c=(s)=>cue('trap',s);
+{const c=(s,n=0)=>cue('trap',s,n);
  K('trap',{words:[{text:'ולמה',at:c('ולמה')},{text:'הבצל',at:c('הבצל')},{text:'עושה',at:c('עושה')},{text:'את',at:c('את')},{text:'כל',at:c('כל')},{text:'זה?',at:c('זה'),hl:'#ffc93c'}],y:180,size:110}).o={out:c('רגע')};
  X.guess=div('left:0;top:0;text-align:center;color:#f7f4ea;text-shadow:0 8px 30px rgba(0,0,0,.5)','<div style="font:900 120px Rubik">נסו לנחש</div><div style="font:800 56px Rubik;margin-top:20px;background:#ffc93c;color:#0e1130;display:inline-block;padding:14px 40px;border-radius:999px">כתבו בתגובות</div><div class="cd" style="font:900 220px Rubik;color:#ffc93c;margin-top:20px"></div>');
  K('trap',{words:[{text:'מלכודת!',at:c('מלכודת'),slam:true,color:'#ff6b6b'}],y:200,size:200}).o={out:c('מי')-0.1,shakeAt:[c('מלכודת')]};
  K('trap',{words:[{text:'הבצל',at:c('הבצל',1)},{text:'מתגונן',at:c('מתגונן'),hl:'#ff6b6b'}],y:180,size:120}).o={out:c('אנחנו')-0.2};
  K('trap',{words:[{text:'רק',at:c('רק')},{text:'עם',at:c('עם')},{text:'סכין',at:c('סכין'),hl:'#ffc93c'}],y:180,size:120}).o={out:SC.trap.D-0.3};
 }
-function sTrap(lt,D){const c=(s)=>cue('trap',s);env('earth');soil.visible=true;shadowFloor.visible=true;shadowFloor.position.y=-1.04;
+function sTrap(lt,D){const c=(s,n=0)=>cue('trap',s,n);env('earth');soil.visible=true;shadowFloor.visible=true;shadowFloor.position.y=-1.04;
   onion.group.visible=true;onion.group.position.set(0,-0.05,0);onion.group.scale.setScalar(1);onion.group.rotation.set(0,lt*0.2,0);
   const bite=c('שנוגסים');teeth.visible=lt>bite-1.2&&lt<c('סכין')-0.1;const tz=E.outExpo(prog(lt,bite-1.2,0.8));
   teeth.position.set(0,0.2,lerp(6,1.3,tz));teeth.rotation.set(0,Math.PI,0);teeth.scale.setScalar(0.8);
@@ -330,23 +332,23 @@ function sTrap(lt,D){const c=(s)=>cue('trap',s);env('earth');soil.visible=true;s
   return d;
 }
 // TIPS
-{const c=(s)=>cue('tips',s);
+{const c=(s,n=0)=>cue('tips',s,n);
  K('tips',{words:[{text:'מה',at:c('מה')},{text:'באמת',at:c('באמת')},{text:'עוזר?',at:c('עוזר'),hl:'#ffc93c'}],y:160,size:120}).o={out:c('סכין')-0.1};
 }
-function sTips(lt,D){const c=(s)=>cue('tips',s);env('kitchen');shadowFloor.visible=true;shadowFloor.position.y=-1.4;
+function sTips(lt,D){const c=(s,n=0)=>cue('tips',s,n);env('kitchen');shadowFloor.visible=true;shadowFloor.position.y=-1.4;
   const ts=[c('סכין'),c('לחתוך'),c('בצל'),c('משקפי')];
-  cards.forEach((m,i)=>{m.visible=true;const p=E.outExpo(prog(lt,ts[i]-0.2,0.9));m.position.set((1.5-i)*2.15,lerp(-4,0,p),0);m.rotation.set(0,lerp(Math.PI,0,E.back(prog(lt,ts[i]-0.2,1.0)))+Math.sin(lt+i)*0.05,0);
+  cards.forEach((m,i)=>{m.visible=true;const p=E.outExpo(prog(lt,ts[i]-0.2,0.9));m.position.set((1.5-i)*2.15,lerp(-4,0,p),0);m.visible=p>0.01;m.rotation.set(0,lerp(Math.PI,0,E.back(prog(lt,ts[i]-0.2,1.0)))+Math.sin(lt+i)*0.05,0);
     const act=i===3?prog(lt,ts[3],0.3):prog(lt,ts[i],0.3)*(1-prog(lt,ts[i+1],0.3));m.scale.setScalar(1+act*0.08);});
   const d=cam(V(0,0.4,lerp(9.5,8.6,E.inOut(prog(lt,0,D)))),V(0,0,0));
   return d;
 }
 // RECAP: four-step chain
-{const c=(s)=>cue('recap',s);
+{const c=(s,n=0)=>cue('recap',s,n);
  X.rL=['התא מחזיק מלכודת','הסכין מפעילה','ערפל מעיף גז','העין שוטפת'].map((t,i)=>div('left:0;top:0;text-align:center;color:#f7f4ea;text-shadow:0 6px 20px rgba(0,0,0,.6)',`<div style="font:900 90px Rubik;color:#ffc93c">${i+1}</div><div style="font:800 46px Rubik">${t}</div>`));
  K('recap',{words:[{text:'בונוס',at:c('ובונוס'),slam:true,color:'#ffc93c'}],y:180,size:150}).o={out:c('מדענים')};
  K('recap',{words:[{text:'בצל',at:c('בצל',1)},{text:'שלא',at:c('שלא')},{text:'מדמיע',at:c('מדמיע'),hl:'#2ec4b6'}],y:180,size:130}).o={out:SC.recap.D-0.3};
 }
-function sRecap(lt,D){const c=(s)=>cue('recap',s);env('grid');gridFloor.visible=true;
+function sRecap(lt,D){const c=(s,n=0)=>cue('recap',s,n);env('grid');gridFloor.visible=true;
   const ts=[c('התאים'),c('הסכין'),c('ערפל'),c('והעין')];const bonus=E.inOut(prog(lt,c('ובונוס')-0.3,1.0));
   nodes.forEach((n,i)=>{n.visible=bonus<1;const p=E.outExpo(prog(lt,ts[i]-0.2,0.6));n.scale.setScalar(Math.max(0.001,p*(1-bonus)));n.position.set((1.5-i)*3,0.3,0);
     n.material.color.setHex(prog(lt,ts[i],0.2)>0?[0xb27dd0,0xcfd5e6,0x9bd86a,0x7fd3ff][i]:0x2b3370);});
@@ -354,11 +356,11 @@ function sRecap(lt,D){const c=(s)=>cue('recap',s);env('grid');gridFloor.visible=
   onion.group.visible=bonus>0;onion.group.position.set(0,0,0);onion.group.scale.setScalar(bonus);onion.group.rotation.set(0,lt*0.5,0);
   const trk=E.inOut(prog(lt,ts[0]-0.5,ts[3]-ts[0]+1));
   let p=V(lerp(4.5,-4.5,trk),1.2,6.5).lerp(V(0,0.4,6.5),bonus);const d=cam(p,V(lerp(4.5,-4.5,trk),0.2,0).lerp(V(0,0.2,0),bonus));
-  X.rL.forEach((el,i)=>{const sp=V((1.5-i)*3,-1.0,0).project(camera);place(el,(sp.x*0.5+0.5)*W,(-sp.y*0.5+0.5)*H);show(el,prog(lt,ts[i],0.4)*(1-bonus));});
+  X.rL.forEach((el,i)=>{const sp=V((1.5-i)*3,1.55,0).project(camera);place(el,(sp.x*0.5+0.5)*W,(-sp.y*0.5+0.5)*H);show(el,prog(lt,ts[i],0.4)*(1-bonus));});
   return d;
 }
 // END: call to action
-{const c=(s)=>cue('end',s);
+{const c=(s,n=0)=>cue('end',s,n);
  X.bub=div('left:0;top:0;width:300px;height:300px;border-radius:50%;background:#ffc93c;display:flex;align-items:center;justify-content:center;font:900 190px Rubik;color:#0e1130;box-shadow:0 30px 80px rgba(0,0,0,.45)','?');
  K('end',{words:[{text:'יש',at:c('יש')},{text:'לכם',at:c('לכם')},{text:'שאלה',at:c('שאלה'),color:'#ffc93c'},{text:'טובה?',at:c('טובה'),color:'#ffc93c'}],y:620,size:130}).o={out:c('ובפרק')-0.2};
  X.cm=div('left:0;top:0;width:900px;padding:34px 44px;border-radius:32px;background:#f7f4ea;color:#0e1130;box-shadow:0 20px 60px rgba(0,0,0,.4)','<div style="font:800 40px Rubik;opacity:.6">התגובה שלכם</div><div class="ty" style="font:700 54px Rubik;margin-top:12px;min-height:64px"></div>');
@@ -366,7 +368,7 @@ function sRecap(lt,D){const c=(s)=>cue('recap',s);env('grid');gridFloor.visible=
  X.nx=div('left:0;top:0;text-align:center;color:#0e1130','<div style="font:800 52px Rubik;opacity:.75">בפרק הבא</div><div style="font:900 110px Rubik">למה השמיים כחולים?</div>');
  X.sky=div('left:0;top:0;width:1920px;height:1080px;background:linear-gradient(#7fc4ff,#d9efff)');UI.prepend(X.sky);
 }
-function sEnd(lt,D){const c=(s)=>cue('end',s);env('brand');
+function sEnd(lt,D){const c=(s,n=0)=>cue('end',s,n);env('brand');
   const pb=E.outExpo(prog(lt,0,0.8));const nxt=prog(lt,c('ובפרק')-0.4,0.8);
   X.bub.style.visibility=nxt<1?'visible':'hidden';X.bub.style.transform=`translate(810px,${lerp(120,260,pb)}px) scale(${E.back(prog(lt,0,0.8))}) rotate(${Math.sin(lt*2)*4}deg)`;
   const cm=prog(lt,c('כתבו')-0.2,0.5)*(1-prog(lt,c('ובפרק')-0.4,0.3));place(X.cm,960,800);show(X.cm,cm,{y:60,s:1});
@@ -393,5 +395,6 @@ window.__render=(t)=>{
   const cont={zoom:1,cell:1,knife:1};const fl=cont[cur.id]?0:(1-prog(lt,0,0.18))*0.35;flash.style.opacity=fl;
   const fo=Math.max(1-prog(t,0,0.5),prog(t,TL.total-0.9,0.9));fade.style.opacity=Math.max(+fade.style.opacity,fo);
   composer.render();
+  if(Q.get('finish')==='1')renderer.getContext().finish();
 };
 window.__ready=true;

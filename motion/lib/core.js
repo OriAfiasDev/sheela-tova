@@ -30,7 +30,7 @@ export function makeStage({bloom=0.3,dof=true,aa=true}={}){
   renderer.setSize(W,H); renderer.setPixelRatio(1);
   renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.82;
   renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.localClippingEnabled=true;
-  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled=Q.get('shadow')!=='0'; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   document.getElementById('gl').appendChild(renderer.domElement);
   const pmrem=new THREE.PMREMGenerator(renderer);
   const env=pmrem.fromScene(new RoomEnvironment(),0.04).texture;

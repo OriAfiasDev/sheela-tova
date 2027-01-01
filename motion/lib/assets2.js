@@ -50,7 +50,8 @@ export function testTube(){
   const g=new THREE.Group();
   const pts=[];for(let i=0;i<=10;i++){const a=i/10*Math.PI/2;pts.push(new THREE.Vector2(Math.sin(a)*0.42,-1.6+(1-Math.cos(a))*0.42-0.42+0.42));}
   pts.push(new THREE.Vector2(0.42,1.5),new THREE.Vector2(0.47,1.56),new THREE.Vector2(0.44,1.6));
-  const glass=new THREE.Mesh(new THREE.LatheGeometry(pts,64),phys({color:0xeaf6ff,roughness:0.05,transparent:true,opacity:0.28,clearcoat:1,side:THREE.DoubleSide,depthWrite:false}));
+  const glass=new THREE.Mesh(new THREE.LatheGeometry(pts,64),phys({color:0x9fd0ff,roughness:0.05,transparent:true,opacity:0.32,clearcoat:1,side:THREE.DoubleSide,depthWrite:false}));
+  const edge=new THREE.Mesh(new THREE.LatheGeometry(pts,64),new THREE.MeshBasicMaterial({color:0x2b3a67,side:THREE.BackSide,transparent:true,opacity:0.55}));edge.scale.set(1.03,1.0,1.03);g.add(edge);
   const liquid=new THREE.Mesh(new THREE.CylinderGeometry(0.39,0.39,1,48),phys({color:0xffd166,roughness:0.1,transparent:true,opacity:0.85,clearcoat:1}));
   liquid.scale.y=0.001;liquid.position.y=-1.55;
   const rack=new THREE.Mesh(new RoundedBoxGeometry(1.6,0.25,1.0,4,0.06),phys({color:0x2b3a67,roughness:0.5}));rack.position.y=-1.15;
@@ -68,10 +69,11 @@ export function makeEye(){
   for(let i=0;i<180;i++){const a=rnd()*Math.PI*2;ig.strokeStyle=`rgba(255,255,255,${0.05+rnd()*0.15})`;ig.beginPath();ig.moveTo(256+Math.cos(a)*90,256+Math.sin(a)*90);ig.lineTo(256+Math.cos(a)*240,256+Math.sin(a)*240);ig.stroke();}
   ig.fillStyle='#05080c';ig.beginPath();ig.arc(256,256,88,0,7);ig.fill();
   const it=new THREE.CanvasTexture(irisCv);it.colorSpace=THREE.SRGBColorSpace;
-  const iris=new THREE.Mesh(new THREE.CircleGeometry(0.5,64),new THREE.MeshStandardMaterial({map:it,transparent:true,roughness:0.4}));iris.position.z=0.87;
+  const iris=new THREE.Mesh(new THREE.SphereGeometry(1.004,64,32,0,Math.PI*2,0,0.52),new THREE.MeshStandardMaterial({map:it,transparent:true,roughness:0.35}));iris.rotation.x=Math.PI/2;
+  {const uv=iris.geometry.attributes.uv,pos=iris.geometry.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);uv.setXY(i,0.5+x/1.0,0.5+z/1.0);}}
   const cornea=new THREE.Mesh(new THREE.SphereGeometry(0.62,48,32,0,Math.PI*2,0,Math.PI/2.6),phys({color:0xffffff,roughness:0.0,transparent:true,opacity:0.18,clearcoat:1,depthWrite:false}));
-  cornea.rotation.x=Math.PI/2;cornea.position.z=0.5;
-  const gland=new THREE.Mesh(new THREE.SphereGeometry(0.28,32,24),phys({color:0xf08fa0,roughness:0.5,sheen:1,sheenColor:new THREE.Color(0xffd0d8)}));gland.scale.set(1.4,0.8,0.8);gland.position.set(0.85,0.85,0.2);
+  cornea.rotation.x=Math.PI/2;cornea.position.z=0.55;
+  const gland=new THREE.Mesh(new THREE.SphereGeometry(0.28,32,24),phys({color:0xf08fa0,roughness:0.5,sheen:1,sheenColor:new THREE.Color(0xffd0d8)}));gland.scale.set(1.1,0.6,0.6);gland.position.set(0.8,0.78,0.35);
   g.add(ball,iris,cornea,gland);return {group:g,iris,cornea,gland};
 }
 export function tearGeometry(){
@@ -109,7 +111,7 @@ export const ICONS={
 export function makeTeeth(){
   const g=new THREE.Group();const mat=phys({color:0xfffaf0,roughness:0.3,clearcoat:0.6});const gum=phys({color:0xe0607a,roughness:0.6});
   for(const s of [1,-1]){const jaw=new THREE.Group();
-    const gm=new THREE.Mesh(new THREE.TorusGeometry(1.1,0.22,16,48,Math.PI),gum);gm.rotation.x=Math.PI/2;jaw.add(gm);
+    const gm=new THREE.Mesh(new THREE.TorusGeometry(1.1,0.12,16,48,Math.PI),gum);gm.rotation.x=Math.PI/2;jaw.add(gm);
     for(let i=0;i<9;i++){const a=i/8*Math.PI;const tooth=new THREE.Mesh(new THREE.ConeGeometry(0.13,0.42,12),mat);tooth.position.set(Math.cos(a)*1.1,-s*0.25,Math.sin(a)*1.1);tooth.rotation.x=s>0?Math.PI:0;jaw.add(tooth);}
     jaw.position.y=s*0.9;jaw.userData.s=s;g.add(jaw);}
   return g;

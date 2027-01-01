@@ -1,0 +1,19 @@
+{
+  "channel": "שאלה טובה",
+  "timezone": "Asia/Jerusalem",
+  "default_publish_time": "19:00",
+  "note": "Publish only entries whose status is \"ready\". Everything else is a draft and must be skipped.",
+  "entries": [
+    {
+      "id": "001-onion",
+      "status": "draft",
+      "publish_at": null,
+      "meta": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/001-onion/meta.json",
+      "video": {
+        "url": null,
+        "max_mb": 200,
+        "note": "filled in when the final render is attached to a release"
+      }
+    }
+  ]
+}

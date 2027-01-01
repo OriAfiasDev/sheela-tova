@@ -29,6 +29,8 @@ jobs:
           fi
           cat /tmp/segs/timing-*.txt | awk -F= '{s+=$2; if($2>m)m=$2} END{printf "render_seconds_total=%.1f\nrender_seconds_longest_chunk=%.1f\n",s,m}' > $O/timing.txt
           cat /tmp/segs/split-*.txt >> $O/timing.txt || true; cat $O/timing.txt
+          GH_TOKEN=${{ github.token }} gh release delete "render-$name" --yes --cleanup-tag -R ${{ github.repository }} 2>/dev/null || true
+          GH_TOKEN=${{ github.token }} gh release create "render-$name" $O/video.mp4 --prerelease --target main --title "render $name" --notes "Rendered output of motion/videos/$name.json" -R ${{ github.repository }}
           cd $O && if [ $(stat -c %s video.mp4) -gt 95000000 ]; then split -b 90m -d video.mp4 video.mp4.part- && rm video.mp4; fi && ls -la && \
             git init -q && git checkout -q -b "renders/$name" && git add -A && \
             git -c user.name=render-bot -c user.email=render-bot@users.noreply.github.com commit -qm "render $name" && \

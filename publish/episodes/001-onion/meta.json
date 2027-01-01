@@ -1,0 +1,31 @@
+{
+  "id": "001-onion",
+  "title": "למה בצל גורם לנו לבכות?",
+  "description": "הבצל יורה עליכם, ממש. אז איך ירק אחד מצליח לגרום לנו לבכות ממרחק של חצי מטר?\n\nבפרק הזה נכנסים לתוך התאים של הבצל: מלכודת כימית בתוך כל תא, ניסוי במבחנה שגילה אנזים חסר בשנת 2002, המולקולה שגורמת לדמעות, וערפל טיפות שטס עד 40 מטר בשנייה, כמו שחוקרים מאוניברסיטת קורנל צילמו בשנת 2025. ובונוס: שלושת סוגי הדמעות שיש לנו.\n\nיש לכם שאלה טובה? כתבו אותה בתגובות, אולי היא תהיה הפרק הבא.\n\nפרקים:\n0:00 הבצל יורה עליכם\n0:25 בתוך התא\n0:57 הסכין מפעילה את המלכודת\n1:10 הניסוי של 2002\n1:38 המולקולה המדמיעה\n2:00 ערפל הטיפות\n2:20 כמה מהר הטיפות טסות\n2:38 מה קורה בעין\n2:52 שלושה סוגים של דמעות\n3:24 למה הבצל עושה את זה\n3:49 מה באמת עוזר\n4:06 בקיצור\n\nמקורות:\nImai et al., Nature 2002: https://pubmed.ncbi.nlm.nih.gov/12384686/\nCornell Chronicle, 2025: https://www.news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry\nRoyal Society of Chemistry: https://edu.rsc.org/magnificent-molecules/propanethial-s-oxide/3010038.article\nScientific American, Ig Nobel 2013: https://www.scientificamerican.com/blog/scicurious-brain/ignobels-2013-the-tearless-onion/\nCleveland Clinic, Tears: https://my.clevelandclinic.org/health/articles/tears\n\n#שאלה_טובה #מדע #בצל",
+  "tags": [
+    "שאלה טובה",
+    "מדע",
+    "בצל",
+    "דמעות",
+    "כימיה",
+    "הסברים"
+  ],
+  "language": "he",
+  "category": "Education",
+  "made_for_kids": false,
+  "playlist": "שאלה טובה על כימיה בבית",
+  "visibility_after_publish": "public",
+  "captions": {
+    "language": "he",
+    "name": "עברית",
+    "file": "captions.he.srt",
+    "url": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/001-onion/captions.he.srt"
+  },
+  "thumbnail": {
+    "custom_upload": false,
+    "reason": "custom thumbnails need phone verification, which this channel cannot get",
+    "pick_frame_at_seconds": 1.8,
+    "reference_image": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/001-onion/suggested-frame.jpg"
+  },
+  "comment_to_pin": "מה השאלה הטובה שלכם לפרק הבא? כתבו כאן"
+}

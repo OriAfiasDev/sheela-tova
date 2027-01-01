@@ -104,8 +104,12 @@ def check_line(words, rec_tokens):
     out = []
     for k, w in enumerate(words):
         p = g2p(w); iss = issues[k]
-        strong = [x for x in iss if x in ("o>a", "a>o", "o>u", "u>o", "u>a", "a>u", "a>i", "i>a", "o>i", "u>i")]
+        # Calibrated on Jan 1 2027 against narration Ori listened to: the recogniser hears Hebrew /a/ as [o] and /o/ as
+        # [u] often when the voice is right (כחול, סגול, אדום, הרבה), so those count as noise. What Ori actually heard
+        # wrong was o spoken as a (כל as kal) and final patach in the wrong order (מוח as moha); only those flag.
+        strong = [x for x in iss if x in ("o>a",)]
+        noise = [x for x in iss if x not in strong]
         # patach genuva: expected ...a x at the end; heard x then a
         pg = len(p) >= 2 and p[-2:] == ["a", "x"] and heard[k][-2:] == ["x", "a"]
-        out.append({"w": w, "exp": "".join(p), "got": "".join(heard[k]), "flag": bool(strong or pg), "why": " ".join(strong + (["patach-order"] if pg else []))})
+        out.append({"w": w, "exp": "".join(p), "got": "".join(heard[k]), "flag": bool(strong or pg), "why": " ".join(strong + (["patach-order"] if pg else [])), "noise": " ".join(noise)})
     return out

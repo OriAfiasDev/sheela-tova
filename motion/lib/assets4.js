@@ -13,8 +13,8 @@ export function makeHead(skin = 0xffcf9e) {
   const g = new THREE.Group(); const sk = phys({ color: skin, roughness: 0.55, clearcoat: 0.2 });
   const skull = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), sk); skull.scale.set(1, 1.08, 0.95); skull.castShadow = true;
   const jaw = new THREE.Group(); const chin = new THREE.Mesh(new THREE.SphereGeometry(0.78, 48, 32), sk); chin.scale.set(1, 0.6, 0.85); chin.position.set(0, -0.35, 0.08); jaw.add(chin); jaw.position.set(0, -0.15, 0);
-  const mouthIn = new THREE.Mesh(new THREE.SphereGeometry(0.42, 48, 32), new THREE.MeshStandardMaterial({ color: 0x5a1f2a, roughness: 0.9 })); mouthIn.position.set(0, -0.42, 0.62); mouthIn.scale.set(1, 0.05, 0.4);
-  const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.22, 32, 16), phys({ color: 0xe86a7a, roughness: 0.5 })); tongue.position.set(0, -0.52, 0.66); tongue.scale.set(1.1, 0.35, 0.6);
+  const mouthIn = new THREE.Mesh(new THREE.SphereGeometry(0.42, 48, 32), new THREE.MeshStandardMaterial({ color: 0x5a1f2a, roughness: 0.9 })); mouthIn.position.set(0, -0.42, 0.79); mouthIn.scale.set(1, 0.05, 0.4);
+  const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.22, 32, 16), phys({ color: 0xe86a7a, roughness: 0.5 })); tongue.position.set(0, -0.52, 0.84); tongue.scale.set(1.1, 0.35, 0.6);
   const eyeW = phys({ color: 0xffffff, roughness: 0.2 }), pupilM = new THREE.MeshStandardMaterial({ color: 0x1a1a2a, roughness: 0.3 });
   const eyes = [], lids = [];
   for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.17, 32, 24), eyeW); e.position.set(s * 0.34, 0.2, 0.82); const p = new THREE.Mesh(new THREE.SphereGeometry(0.08, 24, 16), pupilM); p.position.set(0, 0, 0.13); e.add(p); eyes.push(e);
@@ -80,16 +80,19 @@ export function beanPerson(color) { // simple character: capsule body, head, fac
 }
 export function ultrasound() { // a grainy ultrasound fan on a plane, with a curled figure drawn in
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 768; const x = cv.getContext('2d');
-  x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 768);
-  x.save(); x.beginPath(); x.moveTo(512, 40); x.arc(512, 40, 700, Math.PI * 0.27, Math.PI * 0.73); x.closePath(); x.clip();
+  x.clearRect(0, 0, 1024, 768);
+  x.save(); x.beginPath(); x.moveTo(512, 40); x.arc(512, 40, 700, Math.PI * 0.27, Math.PI * 0.73); x.closePath(); x.fillStyle = '#050505'; x.fill(); x.clip();
   for (let i = 0; i < 60000; i++) { const v = Math.floor(rnd() * 90); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(rnd() * 1024, rnd() * 768, 2, 2); }
-  const rg = x.createRadialGradient(520, 430, 40, 520, 430, 260); rg.addColorStop(0, 'rgba(0,0,0,0.9)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg; x.fillRect(0, 0, 1024, 768);
-  x.strokeStyle = 'rgba(235,235,235,0.9)'; x.lineWidth = 14; x.lineCap = 'round';
-  x.beginPath(); x.arc(470, 360, 70, 0, Math.PI * 2); x.stroke(); // head
-  x.beginPath(); x.moveTo(520, 410); x.bezierCurveTo(640, 430, 680, 560, 560, 590); x.bezierCurveTo(480, 610, 440, 540, 470, 500); x.stroke(); // curled body
+  const rg = x.createRadialGradient(520, 440, 40, 520, 440, 300); rg.addColorStop(0, 'rgba(0,0,0,0.92)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg; x.fillRect(0, 0, 1024, 768);
+  x.shadowColor = 'rgba(255,255,255,0.6)'; x.shadowBlur = 24; x.fillStyle = 'rgba(215,215,215,0.92)';
+  x.beginPath(); x.ellipse(600, 480, 150, 100, 0.45, 0, Math.PI * 2); x.fill(); // curled body
+  x.beginPath(); x.arc(430, 370, 92, 0, Math.PI * 2); x.fill(); // head
+  x.beginPath(); x.ellipse(690, 560, 60, 34, -0.3, 0, Math.PI * 2); x.fill(); // knees
+  x.shadowBlur = 0; x.fillStyle = 'rgba(20,20,20,0.95)'; x.beginPath(); x.ellipse(395, 410, 24, 30, 0.2, 0, Math.PI * 2); x.fill(); // open mouth
+  x.beginPath(); x.arc(415, 350, 9, 0, Math.PI * 2); x.fill(); // eye
   x.restore();
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
-  return new THREE.Mesh(new THREE.PlaneGeometry(6, 4.5), new THREE.MeshBasicMaterial({ map: t }));
+  return new THREE.Mesh(new THREE.PlaneGeometry(6, 4.5), new THREE.MeshBasicMaterial({ map: t, transparent: true }));
 }
 export function stopwatch() {
   const g = new THREE.Group(); const body = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.3, 64), phys({ color: 0xf7f4ea })); body.rotation.x = Math.PI / 2;

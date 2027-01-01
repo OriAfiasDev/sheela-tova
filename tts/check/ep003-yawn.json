@@ -1,0 +1,5280 @@
+{
+ "00-hook": [
+  {
+   "w": "אִם",
+   "t": 0.1,
+   "exp": "im",
+   "got": "im",
+   "ph": "iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "תִּצְפּוּ",
+   "t": 0.34,
+   "exp": "titspu",
+   "got": "teispu",
+   "ph": "m t e i s p u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בַּסִּרְטוֹן",
+   "t": 0.83,
+   "exp": "basirton",
+   "got": "besirton",
+   "ph": "u b e s i r t o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַזֶּה",
+   "t": 1.34,
+   "exp": "haze",
+   "got": "eze",
+   "ph": "o n e z e",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "עַד",
+   "t": 1.55,
+   "exp": "ad",
+   "got": "ad",
+   "ph": "e a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַסּוֹף",
+   "t": 1.71,
+   "exp": "hasof",
+   "got": "esof",
+   "ph": "d e s o f",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "יֵשׁ",
+   "t": 2.63,
+   "exp": "jeʃ",
+   "got": "jeʃ",
+   "ph": "j e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "סִכּוּי",
+   "t": 2.86,
+   "exp": "sikuj",
+   "got": "siku",
+   "ph": "ʃ s i k uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "טוֹב",
+   "t": 3.21,
+   "exp": "tov",
+   "got": "toov",
+   "ph": "t o o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁתְּפַהֲקוּ",
+   "t": 3.44,
+   "exp": "ʃetfahaku",
+   "got": "ʃetefaku",
+   "ph": "o v ʃ e t e f a k u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "זֶה",
+   "t": 5.08,
+   "exp": "ze",
+   "got": "ze",
+   "ph": "z e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 5.34,
+   "exp": "lo",
+   "got": "loɪ",
+   "ph": "e l oɪ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עֶלְבּוֹן",
+   "t": 5.48,
+   "exp": "elbon",
+   "got": "lbon",
+   "ph": "oɪ l b o n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "זֶה",
+   "t": 6.22,
+   "exp": "ze",
+   "got": "ze",
+   "ph": "z",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מַדָּע",
+   "t": 6.44,
+   "exp": "mada",
+   "got": "madea",
+   "ph": "z e m a d e a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "פִּיהוּק",
+   "t": 6.94,
+   "exp": "pihuk",
+   "got": "pihug",
+   "ph": "p i h u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֶחָד",
+   "t": 7.28,
+   "exp": "exad",
+   "got": "exad",
+   "ph": "ɡ e x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נִמְשָׁךְ",
+   "t": 7.52,
+   "exp": "nimʃax",
+   "got": "nimʃax",
+   "ph": "d n i m ʃ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כַּמָּה",
+   "t": 7.87,
+   "exp": "kama",
+   "got": "kama",
+   "ph": "x k a m a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שְׁנִיּוֹת",
+   "t": 8.1,
+   "exp": "ʃəniot",
+   "got": "ʃniot",
+   "ph": "a ʃ n i o t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הוּא",
+   "t": 8.89,
+   "exp": "hu",
+   "got": "hu",
+   "ph": "h",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מַתְחִיל",
+   "t": 9.02,
+   "exp": "matxil",
+   "got": "matil",
+   "ph": "h u m a t i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עוֹד",
+   "t": 9.39,
+   "exp": "od",
+   "got": "od",
+   "ph": "l o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לִפְנֵי",
+   "t": 9.6,
+   "exp": "lifne",
+   "got": "ifne",
+   "ph": "d i f n e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁנּוֹלַדְנוּ",
+   "t": 9.88,
+   "exp": "ʃenoladnu",
+   "got": "ʃonoladnu",
+   "ph": "e ʃ o n o l a d n u",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "וְהוּא",
+   "t": 10.94,
+   "exp": "vəhu",
+   "got": "veu",
+   "ph": "v e u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִדַּבֵּק",
+   "t": 11.17,
+   "exp": "midabek",
+   "got": "midebek",
+   "ph": "u m i d e b ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כּוֹל",
+   "t": 11.72,
+   "exp": "kol",
+   "got": "kol",
+   "ph": "k k o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כָּךְ",
+   "t": 11.94,
+   "exp": "kax",
+   "got": "kax",
+   "ph": "l k a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁלִּפְעָמִים",
+   "t": 12.15,
+   "exp": "ʃelifamim",
+   "got": "ʃelifomi",
+   "ph": "x ʃ e l i f o m iː",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "מַסְפִּיק",
+   "t": 12.67,
+   "exp": "maspik",
+   "got": "maspik",
+   "ph": "iː m a s p i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לִקְרוֹא",
+   "t": 13.03,
+   "exp": "likro",
+   "got": "liko",
+   "ph": "k l i k o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עָלָיו",
+   "t": 13.33,
+   "exp": "alajv",
+   "got": "alav",
+   "ph": "o a l a v",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֲבָל",
+   "t": 14.64,
+   "exp": "aval",
+   "got": "avel",
+   "ph": "a v e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בִּשְׁבִיל",
+   "t": 14.96,
+   "exp": "biʃvil",
+   "got": "biʃvil",
+   "ph": "e l b i ʃ v i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מָה",
+   "t": 15.31,
+   "exp": "ma",
+   "got": "ma",
+   "ph": "i l m a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בִּכְלָל",
+   "t": 15.46,
+   "exp": "bixlal",
+   "got": "bixlal",
+   "ph": "a b i x l a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "צָרִיךְ",
+   "t": 15.8,
+   "exp": "tsarix",
+   "got": "tsorix",
+   "ph": "l ts ɔ r i",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "לְפַהֵק",
+   "t": 16.15,
+   "exp": "ləfahek",
+   "got": "lefehek",
+   "ph": "x l e f e h ɛ k",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "וְלָמָּה",
+   "t": 17.68,
+   "exp": "vəlama",
+   "got": "velama",
+   "ph": "v e l a m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "זֶה",
+   "t": 18.14,
+   "exp": "ze",
+   "got": "ze",
+   "ph": "m a z",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עוֹבֵר",
+   "t": 18.28,
+   "exp": "over",
+   "got": "over",
+   "ph": "z e o v e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מֵאֶחָד",
+   "t": 18.57,
+   "exp": "meexad",
+   "got": "mexad",
+   "ph": "r m e x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לַשֵּׁנִי",
+   "t": 18.97,
+   "exp": "laʃeni",
+   "got": "leʃeni",
+   "ph": "a d l e ʃ e n i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "01-anatomy": [
+  {
+   "w": "פִּיהוּק",
+   "t": 0.1,
+   "exp": "pihuk",
+   "got": "bihuk",
+   "ph": "b iː h uː k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הוּא",
+   "t": 0.48,
+   "exp": "hu",
+   "got": "u",
+   "ph": "k u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 0.57,
+   "exp": "lo",
+   "got": "lo",
+   "ph": "u l o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "סְתָם",
+   "t": 0.7,
+   "exp": "sətam",
+   "got": "sotam",
+   "ph": "o s o t a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "לִפְתּוֹאַח",
+   "t": 1.02,
+   "exp": "liftoax",
+   "got": "iftəvoax",
+   "ph": "m i f t ə v o a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֶת",
+   "t": 1.52,
+   "exp": "et",
+   "got": "et",
+   "ph": "x e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַפֶּה",
+   "t": 1.59,
+   "exp": "hape",
+   "got": "epe",
+   "ph": "e t e p ɛ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "הוּא",
+   "t": 1.92,
+   "exp": "hu",
+   "got": "hu",
+   "ph": "h uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בָּנוּי",
+   "t": 2.36,
+   "exp": "banuj",
+   "got": "bənu",
+   "ph": "uː b ə n uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִשְּׁלוֹשָׁה",
+   "t": 2.61,
+   "exp": "miʃloʃa",
+   "got": "miʃvoʃa",
+   "ph": "m ɪ ʃ v o ʃ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שְׁלַבִּים",
+   "t": 3.01,
+   "exp": "ʃəlabim",
+   "got": "ʃlabim",
+   "ph": "a ʃ l a b iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שְׁאִיפָה",
+   "t": 3.9,
+   "exp": "ʃəifa",
+   "got": "ʃef",
+   "ph": "ʃ eː f",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֲרוּכָּה",
+   "t": 4.32,
+   "exp": "aruka",
+   "got": "aruka",
+   "ph": "a r u k a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וַעֲמוּקָּה",
+   "t": 4.7,
+   "exp": "vaamuka",
+   "got": "vamuka",
+   "ph": "a v a m u k a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עִם",
+   "t": 5.25,
+   "exp": "im",
+   "got": "im",
+   "ph": "a ɪ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פֶּה",
+   "t": 5.37,
+   "exp": "pe",
+   "got": "pe",
+   "ph": "ɪ m p",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פָּתוּאַח",
+   "t": 5.48,
+   "exp": "patuax",
+   "got": "petux",
+   "ph": "p e p e t uː",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "לִרְוָחָה",
+   "t": 5.87,
+   "exp": "lirvaxa",
+   "got": "lirvaxa",
+   "ph": "x l i r v a x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "רֶגַע",
+   "t": 6.71,
+   "exp": "rega",
+   "got": "rega",
+   "ph": "r e ɡ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "קָצָר",
+   "t": 7.01,
+   "exp": "katsar",
+   "got": "katsal",
+   "ph": "a k a ts a l",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁל",
+   "t": 7.33,
+   "exp": "ʃel",
+   "got": "ʃəs",
+   "ph": "l ʃ ə",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שִׂיא",
+   "t": 7.47,
+   "exp": "si",
+   "got": "si",
+   "ph": "ə s s iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁבּוֹ",
+   "t": 7.7,
+   "exp": "ʃebo",
+   "got": "ʃəbo",
+   "ph": "iː ʃ ə b",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "הַשְּׁרִירִים",
+   "t": 7.96,
+   "exp": "haʃririm",
+   "got": "ʃririm",
+   "ph": "b ɔ ʃ r i r i",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "נִמְתָּחִים",
+   "t": 8.35,
+   "exp": "nimtaxim",
+   "got": "imtexim",
+   "ph": "i m ɪ m t e x iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְאָז",
+   "t": 9.36,
+   "exp": "vəaz",
+   "got": "vez",
+   "ph": "v ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נְשִׁיפָה",
+   "t": 9.68,
+   "exp": "nəʃifa",
+   "got": "niʃifa",
+   "ph": "z n i ʃ iː f a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְהִירָה",
+   "t": 10.09,
+   "exp": "məhira",
+   "got": "mehira",
+   "ph": "a m e h iː r a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֵצֶל",
+   "t": 10.56,
+   "exp": "etsel",
+   "got": "etsel",
+   "ph": "e ts ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בְּנֵי",
+   "t": 10.87,
+   "exp": "bəne",
+   "got": "bne",
+   "ph": "ɛ l b n eː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אָדָם",
+   "t": 11.08,
+   "exp": "adam",
+   "got": "dam",
+   "ph": "eː d a m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כּוֹל",
+   "t": 11.83,
+   "exp": "kol",
+   "got": "kol",
+   "ph": "k o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַפִּיהוּק",
+   "t": 12.03,
+   "exp": "hapihuk",
+   "got": "apihuk",
+   "ph": "o l a p i h u",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "הַזֶּה",
+   "t": 12.37,
+   "exp": "haze",
+   "got": "aze",
+   "ph": "k a z",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נִמְשָׁךְ",
+   "t": 12.59,
+   "exp": "nimʃax",
+   "got": "nimʃax",
+   "ph": "e n iː m ʃ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בְּעֵרֶךְ",
+   "t": 13.02,
+   "exp": "bəerex",
+   "got": "berix",
+   "ph": "x b ɛ r ɪ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֵׁשׁ",
+   "t": 13.34,
+   "exp": "ʃeʃ",
+   "got": "ʃeʃ",
+   "ph": "ɪ x ʃ ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וָחֵצִי",
+   "t": 13.57,
+   "exp": "vaxetsi",
+   "got": "voxetsi",
+   "ph": "ʃ v o x ɛ ts",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "שְׁנִיּוֹת",
+   "t": 13.93,
+   "exp": "ʃəniot",
+   "got": "ʃniot",
+   "ph": "ts i ʃ n iː o t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "02-oxygen": [
+  {
+   "w": "בְּמֶשֶׁךְ",
+   "t": 0.1,
+   "exp": "bəmeʃex",
+   "got": "bmeʃr",
+   "ph": "b m ɛ ʃ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שָׁנִים",
+   "t": 0.52,
+   "exp": "ʃanim",
+   "got": "ʃənim",
+   "ph": "ʁ ʃ ə n iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "חָשְׁבוּ",
+   "t": 0.81,
+   "exp": "xaʃvu",
+   "got": "xʃvu",
+   "ph": "m x ʃ v uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁאֲנַחְנוּ",
+   "t": 1.2,
+   "exp": "ʃeanaxnu",
+   "got": "ʃenaxno",
+   "ph": "uː ʃ ɛ n a x n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְפַהֲקִים",
+   "t": 1.59,
+   "exp": "məfahakim",
+   "got": "mefakim",
+   "ph": "n o m e f a k iː",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "כִּי",
+   "t": 2.15,
+   "exp": "ki",
+   "got": "ki",
+   "ph": "m k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "חָסֵר",
+   "t": 2.26,
+   "exp": "xaser",
+   "got": "xəse",
+   "ph": "k iː x ə s ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לָנוּ",
+   "t": 2.59,
+   "exp": "lanu",
+   "got": "ləno",
+   "ph": "l ə n",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "חַמְצָן",
+   "t": 2.75,
+   "exp": "xamtsan",
+   "got": "xomtsan",
+   "ph": "n o x ɔ m ts a n",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֲבָל",
+   "t": 3.39,
+   "exp": "aval",
+   "got": "aval",
+   "ph": "a v a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בִּשְׁנַת",
+   "t": 3.67,
+   "exp": "biʃnat",
+   "got": "biʃnat",
+   "ph": "a l b i ʃ n a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֶלֶף",
+   "t": 4.07,
+   "exp": "elef",
+   "got": "elef",
+   "ph": "t ɛ l e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "תְּשַׁע",
+   "t": 4.4,
+   "exp": "təʃa",
+   "got": "təʃa",
+   "ph": "f t ə ʃ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מֵאוֹת",
+   "t": 4.68,
+   "exp": "meot",
+   "got": "mo",
+   "ph": "a m o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שְׁמוֹנִים",
+   "t": 4.84,
+   "exp": "ʃəmonim",
+   "got": "tʃmoni",
+   "ph": "tʃ m o n iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וָשֶׁבַע",
+   "t": 5.14,
+   "exp": "vaʃeva",
+   "got": "veʃeva",
+   "ph": "iː v e ʃ ɛ v a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַחוֹקֵר",
+   "t": 5.92,
+   "exp": "haxoker",
+   "got": "haxoke",
+   "ph": "h a x o k eː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "רוֹבֶּרְט",
+   "t": 6.38,
+   "exp": "robert",
+   "got": "robert",
+   "ph": "r o b ɛ ɾ t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פְּרוֹבַיין",
+   "t": 6.71,
+   "exp": "pərovajjn",
+   "got": "brovajn",
+   "ph": "t b r o v aɪ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בָּדַק",
+   "t": 7.12,
+   "exp": "badak",
+   "got": "bedak",
+   "ph": "n b e d a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֶת",
+   "t": 7.4,
+   "exp": "et",
+   "got": "e",
+   "ph": "k e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "זֶה",
+   "t": 7.47,
+   "exp": "ze",
+   "got": "ze",
+   "ph": "e z e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הוּא",
+   "t": 7.68,
+   "exp": "hu",
+   "got": "hu",
+   "ph": "h",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נָתַן",
+   "t": 8.24,
+   "exp": "natan",
+   "got": "natan",
+   "ph": "u n a t a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לַאֲנָשִׁים",
+   "t": 8.57,
+   "exp": "laanaʃim",
+   "got": "lanəʃim",
+   "ph": "n l a n ə ʃ iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לִנְשׁוֹם",
+   "t": 9.02,
+   "exp": "linʃom",
+   "got": "inʃon",
+   "ph": "m iː n ʃ o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "חַמְצָן",
+   "t": 9.33,
+   "exp": "xamtsan",
+   "got": "xomtsan",
+   "ph": "n x ɔ m ts a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "טָהוֹר",
+   "t": 9.72,
+   "exp": "tahor",
+   "got": "tahor",
+   "ph": "n t a h o r",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אוֹ",
+   "t": 10.5,
+   "exp": "o",
+   "got": "o",
+   "ph": "o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֲוִיר",
+   "t": 10.7,
+   "exp": "avir",
+   "got": "everəm",
+   "ph": "o ɛ v eː",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "עִם",
+   "t": 10.97,
+   "exp": "im",
+   "got": "ir",
+   "ph": "r ə",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "יוֹתֵר",
+   "t": 11.04,
+   "exp": "joter",
+   "got": "ter",
+   "ph": "ə m i ɾ t e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פַּחְמָן",
+   "t": 11.3,
+   "exp": "paxman",
+   "got": "baxman",
+   "ph": "e ʁ b a x m a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "דּוּ",
+   "t": 11.68,
+   "exp": "du",
+   "got": "deu",
+   "ph": "n d e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "חַמְצָנִי",
+   "t": 11.83,
+   "exp": "xamtsani",
+   "got": "xomtsenih",
+   "ph": "u x o m ts e n iː",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "וּמִסְפַּר",
+   "t": 12.77,
+   "exp": "umispar",
+   "got": "umispar",
+   "ph": "h u m i s p a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַפִּיהוּקִים",
+   "t": 13.24,
+   "exp": "hapihukim",
+   "got": "peukim",
+   "ph": "a r p eː uː k iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 13.76,
+   "exp": "lo",
+   "got": "l",
+   "ph": "m l",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הִשְׁתַּנָּה",
+   "t": 13.86,
+   "exp": "hiʃtana",
+   "got": "oɪʃtena",
+   "ph": "l oɪ ʃ t ɛ n a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כְּלוֹמַר",
+   "t": 14.45,
+   "exp": "kəlomar",
+   "got": "kloma",
+   "ph": "k l o m aː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַפִּיהוּק",
+   "t": 15.25,
+   "exp": "hapihuk",
+   "got": "hapihuk",
+   "ph": "h a p iː h uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 15.72,
+   "exp": "lo",
+   "got": "lo",
+   "ph": "k l o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נוֹעַד",
+   "t": 15.87,
+   "exp": "noad",
+   "got": "noad",
+   "ph": "o n o a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "לְהַכְנִיס",
+   "t": 16.12,
+   "exp": "ləhaxnis",
+   "got": "laxnis",
+   "ph": "d l a x n iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "חַמְצָן",
+   "t": 16.48,
+   "exp": "xamtsan",
+   "got": "xmtsan",
+   "ph": "s x m ts a n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "03-cool": [
+  {
+   "w": "אָז",
+   "t": 0.1,
+   "exp": "az",
+   "got": "as",
+   "ph": "a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בִּשְׁבִיל",
+   "t": 0.36,
+   "exp": "biʃvil",
+   "got": "biʃvil",
+   "ph": "s b i ʃ v i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מָה",
+   "t": 0.71,
+   "exp": "ma",
+   "got": "ma",
+   "ph": "l m a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כֵּן",
+   "t": 0.84,
+   "exp": "ken",
+   "got": "ken",
+   "ph": "a k ɛ n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֶחָד",
+   "t": 2.18,
+   "exp": "exad",
+   "got": "exad",
+   "ph": "ɛ x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַהֶסְבֵּרִים",
+   "t": 2.5,
+   "exp": "hahesberim",
+   "got": "aesbərim",
+   "ph": "a d a ɛ s b ə ʁ i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַמּוֹבִילִים",
+   "t": 2.97,
+   "exp": "hamovilim",
+   "got": "amovilim",
+   "ph": "i m a m o v i l iː",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "הַיּוֹם",
+   "t": 3.4,
+   "exp": "hajom",
+   "got": "ajom",
+   "ph": "m a j o m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הוּא",
+   "t": 3.75,
+   "exp": "hu",
+   "got": "hu",
+   "ph": "m h u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁהַפִּיהוּק",
+   "t": 3.85,
+   "exp": "ʃehapihuk",
+   "got": "ʃepihuk",
+   "ph": "h u ʃ ɛ p i h u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְקָרֵר",
+   "t": 4.37,
+   "exp": "məkarer",
+   "got": "mikorer",
+   "ph": "k m i k ɔ ʁ ɛ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֶת",
+   "t": 4.78,
+   "exp": "et",
+   "got": "et",
+   "ph": "ʁ e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַמּוֹאַח",
+   "t": 4.86,
+   "exp": "hamoax",
+   "got": "emuax",
+   "ph": "e t e m u a x",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "הַמּוֹאַח",
+   "t": 5.32,
+   "exp": "hamoax",
+   "got": "hamoar",
+   "ph": "h a m o a ʁ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "קְצָת",
+   "t": 5.85,
+   "exp": "kətsat",
+   "got": "ktsat",
+   "ph": "ʁ k ts a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כְּמוֹ",
+   "t": 6.13,
+   "exp": "kəmo",
+   "got": "kmo",
+   "ph": "t k m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מַחְשֵׁב",
+   "t": 6.3,
+   "exp": "maxʃev",
+   "got": "maxʃev",
+   "ph": "m o m a x ʃ ɛ v",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "כְּשֶׁהוּא",
+   "t": 7.21,
+   "exp": "kəʃehu",
+   "got": "kʃu",
+   "ph": "k ʃ uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִתְחַמֵּם",
+   "t": 7.46,
+   "exp": "mitxamem",
+   "got": "mitramem",
+   "ph": "uː m i t ʁ a m e m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הוּא",
+   "t": 8.33,
+   "exp": "hu",
+   "got": "hu",
+   "ph": "h",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עוֹבֵד",
+   "t": 8.52,
+   "exp": "oved",
+   "got": "oved",
+   "ph": "uː o v e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פָּחוֹת",
+   "t": 8.77,
+   "exp": "paxot",
+   "got": "baxo",
+   "ph": "d b a x o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "טוֹב",
+   "t": 9.11,
+   "exp": "tov",
+   "got": "tov",
+   "ph": "t o v",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כְּשֶׁאֲנַחְנוּ",
+   "t": 9.41,
+   "exp": "kəʃeanaxnu",
+   "got": "kʃanaxno",
+   "ph": "v k ʃ a n a x n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פּוֹתְחִים",
+   "t": 9.9,
+   "exp": "potxim",
+   "got": "potrim",
+   "ph": "n o p o t ʁ i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֶת",
+   "t": 10.22,
+   "exp": "et",
+   "got": "et",
+   "ph": "i m e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַלֶּסֶת",
+   "t": 10.29,
+   "exp": "haleset",
+   "got": "alest",
+   "ph": "m e t a l ɛ s",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לִרְוָחָה",
+   "t": 10.62,
+   "exp": "lirvaxa",
+   "got": "lirvaxa",
+   "ph": "t l i ʁ v a x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַדָּם",
+   "t": 11.41,
+   "exp": "hadam",
+   "got": "headerm",
+   "ph": "h ɛ a d ɛ ʁ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "הַחַם",
+   "t": 11.77,
+   "exp": "haxam",
+   "got": "axam",
+   "ph": "ʁ m a x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נִדְחָף",
+   "t": 12.04,
+   "exp": "nidxaf",
+   "got": "itraf",
+   "ph": "a m i t ʁ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַרְחֵק",
+   "t": 12.36,
+   "exp": "harxek",
+   "got": "oxek",
+   "ph": "f ɔ x ɛ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "מֵהַמּוֹאַח",
+   "t": 12.69,
+   "exp": "mehamoax",
+   "got": "memuax",
+   "ph": "k m ɛ m u a x",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "וְהַשְּׁאִיפָה",
+   "t": 13.62,
+   "exp": "vəhaʃifa",
+   "got": "verʃifa",
+   "ph": "v ɛ ɾ ʃ iː f",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הָעֲמוּקָּה",
+   "t": 14.14,
+   "exp": "haamuka",
+   "got": "hamuke",
+   "ph": "a h a m u k ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עוֹזֶרֶת",
+   "t": 14.77,
+   "exp": "ozeret",
+   "got": "ozeret",
+   "ph": "o z e ʁ e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְהָבִיא",
+   "t": 15.14,
+   "exp": "ləhavi",
+   "got": "lave",
+   "ph": "e t l a v e",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "בִּמְקוֹמוֹ",
+   "t": 15.47,
+   "exp": "bimkomo",
+   "got": "bimkomo",
+   "ph": "e b i m k o m o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "דָּם",
+   "t": 15.94,
+   "exp": "dam",
+   "got": "dem",
+   "ph": "o d ɛ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "קָרִיר",
+   "t": 16.21,
+   "exp": "karir",
+   "got": "korir",
+   "ph": "m k ɔ ʁ i",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "יוֹתֵר",
+   "t": 16.52,
+   "exp": "joter",
+   "got": "joter",
+   "ph": "i ʁ j o t ɛ ʁ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "04-evidence": [
+  {
+   "w": "יֵשׁ",
+   "t": 0.1,
+   "exp": "jeʃ",
+   "got": "jeʃ",
+   "ph": "j ɛ ʃ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לָזֶה",
+   "t": 0.38,
+   "exp": "laze",
+   "got": "leze",
+   "ph": "ʃ l e z ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כַּמָּה",
+   "t": 0.65,
+   "exp": "kama",
+   "got": "kama",
+   "ph": "ɛ k a m a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "רְמָזִים",
+   "t": 0.95,
+   "exp": "rəmazim",
+   "got": "remezm",
+   "ph": "a r e m e z m",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֵצֶל",
+   "t": 2.5,
+   "exp": "etsel",
+   "got": "etsel",
+   "ph": "ɛ ts ɛ l",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "חוּלְדּוֹת",
+   "t": 2.84,
+   "exp": "xuldot",
+   "got": "xuldevot",
+   "ph": "l x u l d e v o t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "חוֹקְרִים",
+   "t": 3.85,
+   "exp": "xokrim",
+   "got": "xokri",
+   "ph": "x o k r i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מָדְדוּ",
+   "t": 4.28,
+   "exp": "maddu",
+   "got": "madu",
+   "ph": "i m a d u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁהַמּוֹאַח",
+   "t": 4.58,
+   "exp": "ʃehamoax",
+   "got": "ʃamoax",
+   "ph": "u ʃ a m o a x",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִתְחַמֵּם",
+   "t": 5.08,
+   "exp": "mitxamem",
+   "got": "mitramem",
+   "ph": "x m i t r a m e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לִפְנֵי",
+   "t": 5.53,
+   "exp": "lifne",
+   "got": "ifne",
+   "ph": "m i f n eː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פִּיהוּק",
+   "t": 5.83,
+   "exp": "pihuk",
+   "got": "pihuk",
+   "ph": "eː p i h uː k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וּמִתְקָרֵר",
+   "t": 6.29,
+   "exp": "umitkarer",
+   "got": "umitkarer",
+   "ph": "k u m i t k a r eː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אַחֲרָיו",
+   "t": 6.85,
+   "exp": "axarajv",
+   "got": "axarav",
+   "ph": "r a x a r a v",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בְּנִיסּוּי",
+   "t": 8.33,
+   "exp": "bənisuj",
+   "got": "benisuj",
+   "ph": "b e n i s uː j",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עַל",
+   "t": 8.84,
+   "exp": "al",
+   "got": "al",
+   "ph": "j a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "סְטוּדֶנְטִים",
+   "t": 8.9,
+   "exp": "sətudentim",
+   "got": "studentim",
+   "ph": "a l s t u d ɛ n t i m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִי",
+   "t": 9.96,
+   "exp": "mi",
+   "got": "mi",
+   "ph": "m i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁנָּשַׁם",
+   "t": 10.11,
+   "exp": "ʃenaʃam",
+   "got": "ʃənaʃam",
+   "ph": "m i ʃ ə n a ʃ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "רַק",
+   "t": 10.55,
+   "exp": "rak",
+   "got": "rak",
+   "ph": "m r a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "דֶּרֶךְ",
+   "t": 10.71,
+   "exp": "derex",
+   "got": "derix",
+   "ph": "k d ɛ r i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הָאַף",
+   "t": 11.08,
+   "exp": "haaf",
+   "got": "aaf",
+   "ph": "x a a f",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אוֹ",
+   "t": 11.9,
+   "exp": "o",
+   "got": "",
+   "ph": "oɪ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הֶחְזִיק",
+   "t": 12.07,
+   "exp": "hexzik",
+   "got": "oɪxzik",
+   "ph": "oɪ x z i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שַׂקִּית",
+   "t": 12.38,
+   "exp": "sakit",
+   "got": "saket",
+   "ph": "k s a k eː t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "קָרָה",
+   "t": 12.77,
+   "exp": "kara",
+   "got": "kar",
+   "ph": "t k a r a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עַל",
+   "t": 13.05,
+   "exp": "al",
+   "got": "al",
+   "ph": "a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַמֵּצַח",
+   "t": 13.11,
+   "exp": "hametsax",
+   "got": "ametsax",
+   "ph": "l a m eː ts a x",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כִּמְעַט",
+   "t": 14.11,
+   "exp": "kimat",
+   "got": "kimat",
+   "ph": "k iː m a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 14.46,
+   "exp": "lo",
+   "got": "lo",
+   "ph": "t l o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נִדְבַּק",
+   "t": 14.58,
+   "exp": "nidbak",
+   "got": "nidbak",
+   "ph": "o n i d b a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בַּפִּיהוּקִים",
+   "t": 14.95,
+   "exp": "bapihukim",
+   "got": "bəpeukim",
+   "ph": "k b ə p eː u k iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁל",
+   "t": 15.46,
+   "exp": "ʃel",
+   "got": "ʃel",
+   "ph": "m ʃ e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֲחֵרִים",
+   "t": 15.6,
+   "exp": "axerim",
+   "got": "axerim",
+   "ph": "e l a x e ʁ i m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְעוֹד",
+   "t": 17.07,
+   "exp": "vəod",
+   "got": "veod",
+   "ph": "v e o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "רֶמֶז",
+   "t": 17.45,
+   "exp": "remez",
+   "got": "remez",
+   "ph": "d ʁ e m e z",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֲנַחְנוּ",
+   "t": 18.29,
+   "exp": "anaxnu",
+   "got": "anaxno",
+   "ph": "a n a x n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְפַהֲקִים",
+   "t": 18.67,
+   "exp": "məfahakim",
+   "got": "mefakm",
+   "ph": "n o m e f a k",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "הֲכִי",
+   "t": 19.17,
+   "exp": "haxi",
+   "got": "axi",
+   "ph": "m a x iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַרְבֵּה",
+   "t": 19.41,
+   "exp": "harbe",
+   "got": "harbe",
+   "ph": "iː h a ʁ b ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כְּשֶׁהָאֲוִיר",
+   "t": 19.77,
+   "exp": "kəʃehaavir",
+   "got": "kʃavir",
+   "ph": "k ʃ a v i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 20.31,
+   "exp": "lo",
+   "got": "lo",
+   "ph": "r l o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "חַם",
+   "t": 20.43,
+   "exp": "xam",
+   "got": "xa",
+   "ph": "o x a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "מִדַּי",
+   "t": 20.62,
+   "exp": "midaj",
+   "got": "mideaj",
+   "ph": "a m i d e aɪ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "וְלֹא",
+   "t": 21.04,
+   "exp": "vəlo",
+   "got": "velo",
+   "ph": "v e l o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "קַר",
+   "t": 21.3,
+   "exp": "kar",
+   "got": "kar",
+   "ph": "o k a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "מִדַּי",
+   "t": 21.5,
+   "exp": "midaj",
+   "got": "mida",
+   "ph": "ʁ m i d aː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 21.99,
+   "exp": "lo",
+   "got": "lo",
+   "ph": "l o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כּוֹל",
+   "t": 22.42,
+   "exp": "kol",
+   "got": "kol",
+   "ph": "l o k o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַמַּדְעָנִים",
+   "t": 22.58,
+   "exp": "hamadanim",
+   "got": "amadene",
+   "ph": "o l a m a d ɛ n eː",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "מְשׁוּכְנָעִים",
+   "t": 22.98,
+   "exp": "məʃuxnaim",
+   "got": "mʃuxnim",
+   "ph": "eː m ʃ u x n iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֲבָל",
+   "t": 23.99,
+   "exp": "aval",
+   "got": "avel",
+   "ph": "a v ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הָרְמָזִים",
+   "t": 24.26,
+   "exp": "harmazim",
+   "got": "aremeze",
+   "ph": "ɛ l a r e m e z eː",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "מִצְטַבְּרִים",
+   "t": 24.73,
+   "exp": "mitstabrim",
+   "got": "mitstəbrm",
+   "ph": "m i t s t ə b ʁ m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "05-brain": [
+  {
+   "w": "וְזֶה",
+   "t": 0.1,
+   "exp": "vəze",
+   "got": "veza",
+   "ph": "v e z a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִתְחַבֵּר",
+   "t": 0.44,
+   "exp": "mitxaber",
+   "got": "miltraber",
+   "ph": "a m i l t ʁ a b ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְגִילּוּי",
+   "t": 0.95,
+   "exp": "ləgiluj",
+   "got": "legiluj",
+   "ph": "ʁ l e ɡ i l uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מַפְתִּיאַ",
+   "t": 1.38,
+   "exp": "maftia",
+   "got": "maftea",
+   "ph": "j m a f t eː a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בִּשְׁנַת",
+   "t": 2.95,
+   "exp": "biʃnat",
+   "got": "biʃnat",
+   "ph": "b i ʃ n a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אַלְפַּיִם",
+   "t": 3.39,
+   "exp": "alpajim",
+   "got": "alapajn",
+   "ph": "t a l a p aɪ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְשֵׁשׁ",
+   "t": 3.84,
+   "exp": "vəʃeʃ",
+   "got": "veʃeʃ",
+   "ph": "n v e ʃ e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עֶשְׂרֵה",
+   "t": 4.16,
+   "exp": "esre",
+   "got": "esre",
+   "ph": "ʃ e s ʁ e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "חוֹקְרִים",
+   "t": 4.82,
+   "exp": "xokrim",
+   "got": "xokrim",
+   "ph": "x o k r i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הִשְׁווּ",
+   "t": 5.24,
+   "exp": "hiʃvu",
+   "got": "iʃvu",
+   "ph": "i m i ʃ v u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פִּיהוּקִים",
+   "t": 5.53,
+   "exp": "pihukim",
+   "got": "piukim",
+   "ph": "u p i u k iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁל",
+   "t": 5.97,
+   "exp": "ʃel",
+   "got": "ʃel",
+   "ph": "m ʃ e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "תִּשְׁעָה",
+   "t": 6.1,
+   "exp": "tiʃa",
+   "got": "teiʃ",
+   "ph": "e l t e iː ʃ a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "עָשָׂר",
+   "t": 6.52,
+   "exp": "asar",
+   "got": "asar",
+   "ph": "a s a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִינִים",
+   "t": 6.8,
+   "exp": "minim",
+   "got": "minim",
+   "ph": "ʁ m i n iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁל",
+   "t": 7.07,
+   "exp": "ʃel",
+   "got": "ʃel",
+   "ph": "m ʃ e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "יוֹנְקִים",
+   "t": 7.21,
+   "exp": "jonkim",
+   "got": "jonkim",
+   "ph": "e l j o n k iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְגִילּוּ",
+   "t": 8.14,
+   "exp": "vəgilu",
+   "got": "vegil",
+   "ph": "v e ɡ i l",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "שֶׁכְּכוֹל",
+   "t": 8.52,
+   "exp": "ʃekxol",
+   "got": "ʃekxol",
+   "ph": "l ʃ e k x o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁהַמּוֹאַח",
+   "t": 8.85,
+   "exp": "ʃehamoax",
+   "got": "ʃamoax",
+   "ph": "l ʃ a m o a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "גָּדוֹל",
+   "t": 9.31,
+   "exp": "gadol",
+   "got": "gjadol",
+   "ph": "x ɡ j a d o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "יוֹתֵר",
+   "t": 9.69,
+   "exp": "joter",
+   "got": "oter",
+   "ph": "l o t ɛ ʁ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַפִּיהוּק",
+   "t": 10.41,
+   "exp": "hapihuk",
+   "got": "hapihuk",
+   "ph": "h a p i h u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אָרוֹךְ",
+   "t": 10.88,
+   "exp": "arox",
+   "got": "orox",
+   "ph": "k ɔ r o x",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "יוֹתֵר",
+   "t": 11.15,
+   "exp": "joter",
+   "got": "iter",
+   "ph": "x i t ɛ r",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עַכְבָּר",
+   "t": 11.59,
+   "exp": "axbar",
+   "got": "axba",
+   "ph": "a x b a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְפַהֵק",
+   "t": 11.94,
+   "exp": "məfahek",
+   "got": "mifehek",
+   "ph": "m i f ɛ h ɛ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "פָּחוֹת",
+   "t": 12.31,
+   "exp": "paxot",
+   "got": "baxot",
+   "ph": "k b a x o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִשְּׁנִיָּה",
+   "t": 12.61,
+   "exp": "miʃnija",
+   "got": "miʃni",
+   "ph": "t m i ʃ n iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְאָדָם",
+   "t": 13.47,
+   "exp": "vəadam",
+   "got": "vedam",
+   "ph": "v ɛ d a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כְּשֵׁשׁ",
+   "t": 13.88,
+   "exp": "kəʃeʃ",
+   "got": "keʃeʃ",
+   "ph": "m k e ʃ ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וָחֵצִי",
+   "t": 14.2,
+   "exp": "vaxetsi",
+   "got": "vxetsi",
+   "ph": "ʃ v x e ts",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שְׁנִיּוֹת",
+   "t": 14.54,
+   "exp": "ʃəniot",
+   "got": "ʃniot",
+   "ph": "ts i ʃ n iː o t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַפִּיהוּק",
+   "t": 15.33,
+   "exp": "hapihuk",
+   "got": "hapihuk",
+   "ph": "h a p i h u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הָאָרוֹךְ",
+   "t": 15.79,
+   "exp": "haarox",
+   "got": "arox",
+   "ph": "k a r o x",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "בְּיוֹתֵר",
+   "t": 16.17,
+   "exp": "bəjoter",
+   "got": "bote",
+   "ph": "x b o t e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בַּמֶּחְקָר",
+   "t": 16.56,
+   "exp": "bamexkar",
+   "got": "bamexka",
+   "ph": "b a m e x k a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "06-womb": [
+  {
+   "w": "וַאֲנַחְנוּ",
+   "t": 0.1,
+   "exp": "vaanaxnu",
+   "got": "venaxnu",
+   "ph": "v ɛ n a x n u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מַתְחִילִים",
+   "t": 0.66,
+   "exp": "matxilim",
+   "got": "matxilm",
+   "ph": "n u m a t x i l",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְפַהֵק",
+   "t": 1.11,
+   "exp": "ləfahek",
+   "got": "lfahek",
+   "ph": "m l f a h e k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עוֹד",
+   "t": 1.57,
+   "exp": "od",
+   "got": "od",
+   "ph": "k o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לִפְנֵי",
+   "t": 1.85,
+   "exp": "lifne",
+   "got": "lifne",
+   "ph": "d l i f n eː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁנּוֹלַדְנוּ",
+   "t": 2.15,
+   "exp": "ʃenoladnu",
+   "got": "ʃenoladnu",
+   "ph": "eː ʃ e n o l a d n u",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "בְּאוּלְטְרָסָאוּנְד",
+   "t": 3.75,
+   "exp": "bəultrasaund",
+   "got": "bəultrəsond",
+   "ph": "b ə u l t r ə s oː n",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "רוֹאִים",
+   "t": 4.54,
+   "exp": "roim",
+   "got": "roim",
+   "ph": "n d r o iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עוּבָּרִים",
+   "t": 4.86,
+   "exp": "ubarim",
+   "got": "ubereme",
+   "ph": "m u b e r eː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְפַהֲקִים",
+   "t": 5.2,
+   "exp": "məfahakim",
+   "got": "fakim",
+   "ph": "m e f a k iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כְּבָר",
+   "t": 5.79,
+   "exp": "kəvar",
+   "got": "kvar",
+   "ph": "m k v a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בַּשָּׁבוּאַ",
+   "t": 5.99,
+   "exp": "baʃavua",
+   "got": "bʃəvua",
+   "ph": "a r b ʃ ə v uː a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הָעֶשְׂרִים",
+   "t": 6.48,
+   "exp": "haesrim",
+   "got": "hajssri",
+   "ph": "a h aɪ s s r i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְאַרְבָּעָה",
+   "t": 6.95,
+   "exp": "vəarbaa",
+   "got": "verbea",
+   "ph": "v ɛ r b ɛ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "לְהֵרָיוֹן",
+   "t": 7.37,
+   "exp": "ləherajon",
+   "got": "lherajon",
+   "ph": "a l h e r a j o n",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "כְּכוֹל",
+   "t": 8.06,
+   "exp": "kəxol",
+   "got": "gexol",
+   "ph": "ɡ eː x ɔ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁהַלֵּידָה",
+   "t": 8.51,
+   "exp": "ʃehaleda",
+   "got": "ʃaledə",
+   "ph": "ɔ l ʃ a l eː d",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִתְקָרֶבֶת",
+   "t": 8.91,
+   "exp": "mitkarevet",
+   "got": "mitkarvet",
+   "ph": "d ə m ɪ t k a r v e t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הֵם",
+   "t": 9.95,
+   "exp": "hem",
+   "got": "heme",
+   "ph": "h e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְפַהֲקִים",
+   "t": 10.13,
+   "exp": "məfahakim",
+   "got": "fakim",
+   "ph": "e m e f a k iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פָּחוֹת",
+   "t": 10.69,
+   "exp": "paxot",
+   "got": "paxot",
+   "ph": "m p a x o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וּפָחוֹת",
+   "t": 11.06,
+   "exp": "ufaxot",
+   "got": "ufexot",
+   "ph": "t u f ɛ x o t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "07-guess": [
+  {
+   "w": "וְעַכְשָׁיו",
+   "t": 0.1,
+   "exp": "vəaxʃajv",
+   "got": "vexʃav",
+   "ph": "v ɛ x ʃ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שְׁאֵלָה",
+   "t": 0.64,
+   "exp": "ʃəela",
+   "got": "ʃela",
+   "ph": "v ʃ eː l a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בִּשְׁבִילְכֶם",
+   "t": 0.98,
+   "exp": "biʃvilxem",
+   "got": "biʃvilxem",
+   "ph": "a b i ʃ v i l x ɛ m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אִם",
+   "t": 1.75,
+   "exp": "im",
+   "got": "im",
+   "ph": "iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַפִּיהוּק",
+   "t": 1.94,
+   "exp": "hapihuk",
+   "got": "apihuk",
+   "ph": "iː m a p i h u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נוֹעַד",
+   "t": 2.36,
+   "exp": "noad",
+   "got": "noad",
+   "ph": "k n o a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְקָרֵר",
+   "t": 2.64,
+   "exp": "ləkarer",
+   "got": "lekorer",
+   "ph": "d l e k ɔ r e",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֶת",
+   "t": 3.02,
+   "exp": "et",
+   "got": "et",
+   "ph": "r e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַמּוֹאַח",
+   "t": 3.1,
+   "exp": "hamoax",
+   "got": "amoax",
+   "ph": "e t a m o a x",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "לָמָּה",
+   "t": 3.96,
+   "exp": "lama",
+   "got": "lama",
+   "ph": "l a m a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הוּא",
+   "t": 4.23,
+   "exp": "hu",
+   "got": "hu",
+   "ph": "a h",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִדַּבֵּק",
+   "t": 4.33,
+   "exp": "midabek",
+   "got": "midebek",
+   "ph": "h u m i d ɛ b ɛ k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נַסּוּ",
+   "t": 5.98,
+   "exp": "nasu",
+   "got": "nasu",
+   "ph": "n a s",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְנַחֵשׁ",
+   "t": 6.29,
+   "exp": "lənaxeʃ",
+   "got": "lenaeʃ",
+   "ph": "u l e n a ɛ ʃ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "וְכִתְבוּ",
+   "t": 7.26,
+   "exp": "vəxitvu",
+   "got": "vexitvu",
+   "ph": "v e x i t v",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "בַּתְּגוּבוֹת",
+   "t": 7.73,
+   "exp": "batguvot",
+   "got": "betəguvot",
+   "ph": "v u b ɛ t ə ɡ u v o t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מוּכָנִים",
+   "t": 8.51,
+   "exp": "muxanim",
+   "got": "muxnim",
+   "ph": "m u x n iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "08-contagion": [
+  {
+   "w": "פִּיהוּק",
+   "t": 0.1,
+   "exp": "pihuk",
+   "got": "pihuk",
+   "ph": "p i h u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִדַּבֵּק",
+   "t": 0.46,
+   "exp": "midabek",
+   "got": "midebek",
+   "ph": "k m i d ɛ b ɛ k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הוּא",
+   "t": 1.03,
+   "exp": "hu",
+   "got": "hu",
+   "ph": "k h u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אַחַת",
+   "t": 1.16,
+   "exp": "axat",
+   "got": "axatə",
+   "ph": "u a x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַתּוֹפָעוֹת",
+   "t": 1.39,
+   "exp": "hatofaot",
+   "got": "təvofot",
+   "ph": "t ə t ə v o f ɔ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "הַמּוּזָרוֹת",
+   "t": 1.91,
+   "exp": "hamuzarot",
+   "got": "omuzarot",
+   "ph": "t o m u z a r o",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "בַּגּוּף",
+   "t": 2.38,
+   "exp": "baguf",
+   "got": "bageuf",
+   "ph": "t b a ɡ e u f",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מַסְפִּיק",
+   "t": 3.06,
+   "exp": "maspik",
+   "got": "maspik",
+   "ph": "m a s p i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לִרְאוֹת",
+   "t": 3.45,
+   "exp": "lirot",
+   "got": "lirot",
+   "ph": "k l i ʁ o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִישֶׁהוּ",
+   "t": 3.77,
+   "exp": "miʃehu",
+   "got": "miʃu",
+   "ph": "t m iː ʃ uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְפַהֵק",
+   "t": 4.07,
+   "exp": "məfahek",
+   "got": "mfehek",
+   "ph": "uː m f ɛ h ɛ k",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "לִשְׁמוֹאַ",
+   "t": 5.0,
+   "exp": "liʃmoa",
+   "got": "liʃmoa",
+   "ph": "l i ʃ m o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אוֹתוֹ",
+   "t": 5.48,
+   "exp": "oto",
+   "got": "vto",
+   "ph": "aʊ t o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אוֹ",
+   "t": 6.2,
+   "exp": "o",
+   "got": "o",
+   "ph": "o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֲפִילּוּ",
+   "t": 6.39,
+   "exp": "afilu",
+   "got": "filu",
+   "ph": "o f i l u",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "לִקְרוֹא",
+   "t": 6.71,
+   "exp": "likro",
+   "got": "liko",
+   "ph": "u l i k o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עַל",
+   "t": 7.01,
+   "exp": "al",
+   "got": "al",
+   "ph": "a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פִּיהוּק",
+   "t": 7.1,
+   "exp": "pihuk",
+   "got": "pihuk",
+   "ph": "l p i h u k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כְּמוֹ",
+   "t": 7.87,
+   "exp": "kəmo",
+   "got": "kmo",
+   "ph": "k m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עַכְשָׁיו",
+   "t": 8.12,
+   "exp": "axʃajv",
+   "got": "xʃav",
+   "ph": "m o x ʃ a v",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֲבָל",
+   "t": 9.58,
+   "exp": "aval",
+   "got": "ava",
+   "ph": "a v a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 9.9,
+   "exp": "lo",
+   "got": "lo",
+   "ph": "a l o",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "כּוּלָּם",
+   "t": 10.0,
+   "exp": "kulam",
+   "got": "kulam",
+   "ph": "o k u l a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נִדְבָּקִים",
+   "t": 10.32,
+   "exp": "nidbakim",
+   "got": "nidbakim",
+   "ph": "m n i d b a k iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בְּאוֹתָהּ",
+   "t": 10.76,
+   "exp": "bəota",
+   "got": "bota",
+   "ph": "m b ɔ t a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִדָּה",
+   "t": 11.08,
+   "exp": "mida",
+   "got": "mide",
+   "ph": "a m i d ɛ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "מֶחְקָר",
+   "t": 11.59,
+   "exp": "mexkar",
+   "got": "mexka",
+   "ph": "m e x k a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בְּאִיטַלְיָה",
+   "t": 12.01,
+   "exp": "bəitalja",
+   "got": "bitli",
+   "ph": "b i t l i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עָקַב",
+   "t": 12.47,
+   "exp": "akav",
+   "got": "akav",
+   "ph": "a k a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בְּמֶשֶׁךְ",
+   "t": 12.79,
+   "exp": "bəmeʃex",
+   "got": "bemeʃer",
+   "ph": "v b e m e ʃ e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שָׁנָה",
+   "t": 13.15,
+   "exp": "ʃana",
+   "got": "ʃen",
+   "ph": "e ʁ ʃ e n",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אַחֲרֵי",
+   "t": 13.44,
+   "exp": "axare",
+   "got": "axəraj",
+   "ph": "a x ə r aɪ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מֵאָה",
+   "t": 13.81,
+   "exp": "mea",
+   "got": "mea",
+   "ph": "aɪ m e a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְתִשְׁעָה",
+   "t": 14.09,
+   "exp": "vətiʃa",
+   "got": "vetiʃə",
+   "ph": "a v e t i ʃ ə",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֲנָשִׁים",
+   "t": 14.5,
+   "exp": "anaʃim",
+   "got": "aneʃim",
+   "ph": "a n e ʃ iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְגִילָּה",
+   "t": 15.43,
+   "exp": "vəgila",
+   "got": "vigila",
+   "ph": "v i ɡ i l a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁהֲכִי",
+   "t": 15.85,
+   "exp": "ʃehaxi",
+   "got": "ʃaxi",
+   "ph": "a ʃ a x",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נִדְבָּקִים",
+   "t": 16.21,
+   "exp": "nidbakim",
+   "got": "nidbaki",
+   "ph": "i n i d b a k iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִבְּנֵי",
+   "t": 16.68,
+   "exp": "mibne",
+   "got": "mbne",
+   "ph": "m b n",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "מִשְׁפָּחָה",
+   "t": 16.93,
+   "exp": "miʃpaxa",
+   "got": "miʃpxa",
+   "ph": "n e m i ʃ p x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אַחַר",
+   "t": 17.82,
+   "exp": "axar",
+   "got": "axal",
+   "ph": "a x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כָּךְ",
+   "t": 18.12,
+   "exp": "kax",
+   "got": "kax",
+   "ph": "a l k a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מֵחֲבֵרִים",
+   "t": 18.32,
+   "exp": "mexaverim",
+   "got": "mexaverim",
+   "ph": "x m e x a v e r iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אַחַר",
+   "t": 19.31,
+   "exp": "axar",
+   "got": "xal",
+   "ph": "x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כָּךְ",
+   "t": 19.62,
+   "exp": "kax",
+   "got": "kax",
+   "ph": "a l k a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִמַּכָּרִים",
+   "t": 19.82,
+   "exp": "mimakarim",
+   "got": "mmakarim",
+   "ph": "x m m a k a r iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וַהֲכִי",
+   "t": 20.79,
+   "exp": "vahaxi",
+   "got": "vaxi",
+   "ph": "v a x i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פָּחוֹת",
+   "t": 21.19,
+   "exp": "paxot",
+   "got": "paxot",
+   "ph": "i p a x o",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "מִזָּרִים",
+   "t": 21.52,
+   "exp": "mizarim",
+   "got": "mizerim",
+   "ph": "t m i z e r i m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "09-kidsdogs": [
+  {
+   "w": "וְזֶה",
+   "t": 0.1,
+   "exp": "vəze",
+   "got": "veze",
+   "ph": "v e z e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 0.43,
+   "exp": "lo",
+   "got": "lo",
+   "ph": "e l o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מַתְחִיל",
+   "t": 0.55,
+   "exp": "matxil",
+   "got": "matxil",
+   "ph": "o m a t x i",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "מִיָּד",
+   "t": 0.89,
+   "exp": "mijad",
+   "got": "miad",
+   "ph": "l m i a d",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְפִי",
+   "t": 1.34,
+   "exp": "ləfi",
+   "got": "lef",
+   "ph": "l e f",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מֶחְקָר",
+   "t": 1.64,
+   "exp": "mexkar",
+   "got": "mexkar",
+   "ph": "m e x k a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מֵאוּנִיבֶרְסִיטַת",
+   "t": 2.0,
+   "exp": "meuniversitat",
+   "got": "məuniversitat",
+   "ph": "ʁ m ə u n i v ɛ ʁ s i t a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "קוֹנֶטִיקָט",
+   "t": 2.74,
+   "exp": "konetikat",
+   "got": "konetikat",
+   "ph": "t k o n e t i k a t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "יְלָדִים",
+   "t": 3.76,
+   "exp": "jəladim",
+   "got": "jeladim",
+   "ph": "j e l a d iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "קְטַנִּים",
+   "t": 4.18,
+   "exp": "kətanim",
+   "got": "ketanim",
+   "ph": "m k e t a n iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כִּמְעַט",
+   "t": 4.59,
+   "exp": "kimat",
+   "got": "kimat",
+   "ph": "m k iː m a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 4.93,
+   "exp": "lo",
+   "got": "lo",
+   "ph": "t l o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נִדְבָּקִים",
+   "t": 5.04,
+   "exp": "nidbakim",
+   "got": "nikbakim",
+   "ph": "l o n i k b a k iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְרַק",
+   "t": 6.07,
+   "exp": "vərak",
+   "got": "verak",
+   "ph": "v e ʁ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בִּסְבִיבוֹת",
+   "t": 6.4,
+   "exp": "bisvivot",
+   "got": "bisvivot",
+   "ph": "k b i s v iː v o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "גִּיל",
+   "t": 6.9,
+   "exp": "gil",
+   "got": "gelə",
+   "ph": "t ɡ eː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אַרְבַּע",
+   "t": 7.15,
+   "exp": "arba",
+   "got": "rba",
+   "ph": "l ə ʁ b aɪ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "יְלָדִים",
+   "t": 7.41,
+   "exp": "jəladim",
+   "got": "jeladim",
+   "ph": "aɪ e l a d iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מַתְחִילִים",
+   "t": 7.86,
+   "exp": "matxilim",
+   "got": "matrilim",
+   "ph": "m m a t ʁ i l iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְהִידָּבֵק",
+   "t": 8.31,
+   "exp": "ləhidavek",
+   "got": "lhidevek",
+   "ph": "m l h i d ɛ v ɛ k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כְּמוֹ",
+   "t": 8.93,
+   "exp": "kəmo",
+   "got": "kmo",
+   "ph": "k k m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְבוּגָּרִים",
+   "t": 9.19,
+   "exp": "məvugarim",
+   "got": "mevugerim",
+   "ph": "m o m e v u ɡ ɛ ʁ iː m",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "וּמָה",
+   "t": 10.92,
+   "exp": "uma",
+   "got": "umaj",
+   "ph": "u m aɪ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עִם",
+   "t": 11.2,
+   "exp": "im",
+   "got": "n",
+   "ph": "aɪ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "חַיּוֹת",
+   "t": 11.29,
+   "exp": "xajot",
+   "got": "xajot",
+   "ph": "n x a j o t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בְּנִיסּוּי",
+   "t": 12.78,
+   "exp": "bənisuj",
+   "got": "benisu",
+   "ph": "b e n i s uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֶחָד",
+   "t": 13.26,
+   "exp": "exad",
+   "got": "ixad",
+   "ph": "uː i x a d",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "עֶשְׂרִים",
+   "t": 13.94,
+   "exp": "esrim",
+   "got": "esstri",
+   "ph": "ɛ s s t r iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְאֶחָד",
+   "t": 14.35,
+   "exp": "vəexad",
+   "got": "vexad",
+   "ph": "iː v e x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִתּוֹךְ",
+   "t": 14.73,
+   "exp": "mitox",
+   "got": "mitoxə",
+   "ph": "d m i t ɔ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עֶשְׂרִים",
+   "t": 15.04,
+   "exp": "esrim",
+   "got": "srm",
+   "ph": "x ə s r",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "וְתִשְׁעָה",
+   "t": 15.33,
+   "exp": "vətiʃa",
+   "got": "vitʃa",
+   "ph": "m v i t ʃ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כְּלָבִים",
+   "t": 15.7,
+   "exp": "kəlavim",
+   "got": "klvim",
+   "ph": "a k l v i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פִּיהֲקוּ",
+   "t": 16.1,
+   "exp": "pihaku",
+   "got": "piaku",
+   "ph": "m p i a k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אַחֲרֵי",
+   "t": 16.47,
+   "exp": "axare",
+   "got": "xəraj",
+   "ph": "uː x ə r aɪ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "שֶׁרָאוּ",
+   "t": 16.81,
+   "exp": "ʃerau",
+   "got": "ʃəroə",
+   "ph": "aɪ ʃ ə r ɔ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אָדָם",
+   "t": 17.17,
+   "exp": "adam",
+   "got": "dam",
+   "ph": "ə d a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְפַהֵק",
+   "t": 17.41,
+   "exp": "məfahek",
+   "got": "ifehe",
+   "ph": "a m ɪ f ɛ h ɛ k",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "כְּשֶׁהָאָדָם",
+   "t": 18.03,
+   "exp": "kəʃehaadam",
+   "got": "kʃehadam",
+   "ph": "ʃ e h a d a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "רַק",
+   "t": 18.66,
+   "exp": "rak",
+   "got": "rak",
+   "ph": "m r a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פָּתַח",
+   "t": 18.83,
+   "exp": "patax",
+   "got": "patax",
+   "ph": "k p a t a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְסָגַר",
+   "t": 19.18,
+   "exp": "vəsagar",
+   "got": "vissagar",
+   "ph": "x v i s s a ɡ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֶת",
+   "t": 19.6,
+   "exp": "et",
+   "got": "et",
+   "ph": "r e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַפֶּה",
+   "t": 19.68,
+   "exp": "hape",
+   "got": "ape",
+   "ph": "r e t a p ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אַף",
+   "t": 20.37,
+   "exp": "af",
+   "got": "af",
+   "ph": "a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כֶּלֶב",
+   "t": 20.61,
+   "exp": "kelev",
+   "got": "kelev",
+   "ph": "f k e l e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 20.9,
+   "exp": "lo",
+   "got": "lo",
+   "ph": "v l",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פִּיהֵק",
+   "t": 21.02,
+   "exp": "pihek",
+   "got": "pihek",
+   "ph": "l o p i h e k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "10-why": [
+  {
+   "w": "אָז",
+   "t": 0.1,
+   "exp": "az",
+   "got": "az",
+   "ph": "a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לָמָּה",
+   "t": 0.37,
+   "exp": "lama",
+   "got": "lama",
+   "ph": "z l a m a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "זֶה",
+   "t": 0.61,
+   "exp": "ze",
+   "got": "ze",
+   "ph": "a z e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִדַּבֵּק",
+   "t": 0.72,
+   "exp": "midabek",
+   "got": "midebek",
+   "ph": "e m i d e b ɛ k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַמַּדְעָנִים",
+   "t": 2.44,
+   "exp": "hamadanim",
+   "got": "hamadanim",
+   "ph": "h a m a d a n iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עֲדַיִן",
+   "t": 3.0,
+   "exp": "adajin",
+   "got": "adain",
+   "ph": "m a d aː i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 3.35,
+   "exp": "lo",
+   "got": "lo",
+   "ph": "i n l",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "יוֹדְעִים",
+   "t": 3.47,
+   "exp": "jodim",
+   "got": "jodim",
+   "ph": "l ɔ j o d i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בְּוַדָּאוּת",
+   "t": 3.77,
+   "exp": "bəvadaut",
+   "got": "bevedeut",
+   "ph": "m b e v ɛ d ɛ uː t",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "רַעְיוֹן",
+   "t": 4.63,
+   "exp": "rajon",
+   "got": "rejon",
+   "ph": "r e j o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֶחָד",
+   "t": 4.94,
+   "exp": "exad",
+   "got": "exad",
+   "ph": "n e x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הוּא",
+   "t": 5.23,
+   "exp": "hu",
+   "got": "u",
+   "ph": "d u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁזֶּה",
+   "t": 5.32,
+   "exp": "ʃeze",
+   "got": "ʃeze",
+   "ph": "u ʃ e z e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עוֹזֵר",
+   "t": 5.62,
+   "exp": "ozer",
+   "got": "oze",
+   "ph": "e o z e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לַקְּבוּצָה",
+   "t": 5.88,
+   "exp": "lakvutsa",
+   "got": "lakvutsa",
+   "ph": "e l a k v u ts a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְהִסְתַּנְכְּרֵן",
+   "t": 6.31,
+   "exp": "ləhistankren",
+   "got": "listenkren",
+   "ph": "a l i s t ɛ n k r e n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כְּשֶׁאֶחָד",
+   "t": 7.52,
+   "exp": "kəʃeexad",
+   "got": "ʃexad",
+   "ph": "ʃ e x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְפַהֵק",
+   "t": 7.98,
+   "exp": "məfahek",
+   "got": "mefehek",
+   "ph": "d m e f ɛ h ɛ k",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "כּוּלָּם",
+   "t": 8.9,
+   "exp": "kulam",
+   "got": "kula",
+   "ph": "k u l a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִתְכּוֹנְנִים",
+   "t": 9.2,
+   "exp": "mitkonnim",
+   "got": "mitkonnm",
+   "ph": "a m i t k o n n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בְּיַחַד",
+   "t": 9.67,
+   "exp": "bəjaxad",
+   "got": "beaxa",
+   "ph": "m b e a x a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְשִׁינּוּי",
+   "t": 10.04,
+   "exp": "ləʃinuj",
+   "got": "leʃinu",
+   "ph": "a l e ʃ i n uː",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "כְּמוֹ",
+   "t": 10.85,
+   "exp": "kəmo",
+   "got": "mo",
+   "ph": "m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לָלֶכֶת",
+   "t": 11.1,
+   "exp": "lalexet",
+   "got": "lalexed",
+   "ph": "m o l a l e x e",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "לִישׁוֹן",
+   "t": 11.45,
+   "exp": "liʃon",
+   "got": "liʃon",
+   "ph": "e d l i ʃ o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אוֹ",
+   "t": 11.84,
+   "exp": "o",
+   "got": "o",
+   "ph": "n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְהִתְעוֹרֵר",
+   "t": 11.93,
+   "exp": "ləhitorer",
+   "got": "litorer",
+   "ph": "o l i t o r e r",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "רַעְיוֹן",
+   "t": 12.56,
+   "exp": "rajon",
+   "got": "rajon",
+   "ph": "r a j o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אַחֵר",
+   "t": 13.12,
+   "exp": "axer",
+   "got": "xer",
+   "ph": "n x e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְקַשֵּׁר",
+   "t": 13.35,
+   "exp": "məkaʃer",
+   "got": "mekaʃer",
+   "ph": "e r m e k a ʃ e",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֶת",
+   "t": 13.8,
+   "exp": "et",
+   "got": "",
+   "ph": "r",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "זֶה",
+   "t": 13.89,
+   "exp": "ze",
+   "got": "ze",
+   "ph": "z",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְקִרְבָה",
+   "t": 14.0,
+   "exp": "ləkirva",
+   "got": "likirva",
+   "ph": "z e l i k i r v a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "בֵּין",
+   "t": 14.46,
+   "exp": "ben",
+   "got": "ben",
+   "ph": "a b e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֲנָשִׁים",
+   "t": 14.59,
+   "exp": "anaʃim",
+   "got": "naʃim",
+   "ph": "e n n a ʃ i m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כִּי",
+   "t": 15.47,
+   "exp": "ki",
+   "got": "ki",
+   "ph": "k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִי",
+   "t": 15.62,
+   "exp": "mi",
+   "got": "mi",
+   "ph": "k i m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁקָּרוֹב",
+   "t": 15.74,
+   "exp": "ʃekarov",
+   "got": "ʃekarov",
+   "ph": "m i ʃ e k a r o",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֵלֵינוּ",
+   "t": 16.21,
+   "exp": "elenu",
+   "got": "ilenu",
+   "ph": "v i l e n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מַדְבִּיק",
+   "t": 16.45,
+   "exp": "madbik",
+   "got": "madbik",
+   "ph": "n u m a d b i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אוֹתָנוּ",
+   "t": 16.77,
+   "exp": "otanu",
+   "got": "otano",
+   "ph": "k o t a n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "יוֹתֵר",
+   "t": 17.05,
+   "exp": "joter",
+   "got": "jote",
+   "ph": "n o j o t ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "11-tips": [
+  {
+   "w": "רוֹצִים",
+   "t": 0.1,
+   "exp": "rotsim",
+   "got": "rotsim",
+   "ph": "r o ts iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לִבְדּוֹק",
+   "t": 0.48,
+   "exp": "livdok",
+   "got": "livdok",
+   "ph": "m l i v d o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֶת",
+   "t": 0.84,
+   "exp": "et",
+   "got": "e",
+   "ph": "k e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "זֶה",
+   "t": 0.92,
+   "exp": "ze",
+   "got": "ze",
+   "ph": "e z e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בַּבַּיִת",
+   "t": 1.01,
+   "exp": "babajit",
+   "got": "bəbajt",
+   "ph": "e b ə b aɪ t",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "בַּפַּעַם",
+   "t": 2.54,
+   "exp": "bapaam",
+   "got": "bepam",
+   "ph": "b e p aː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַבָּאָה",
+   "t": 2.96,
+   "exp": "habaa",
+   "got": "abea",
+   "ph": "m a b ɛ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁמִּישֶׁהוּ",
+   "t": 3.29,
+   "exp": "ʃemiʃehu",
+   "got": "ʃəmiʃu",
+   "ph": "a ʃ ə m i ʃ uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בַּמִּשְׁפָּחָה",
+   "t": 3.72,
+   "exp": "bamiʃpaxa",
+   "got": "bomʃpaxa",
+   "ph": "uː b ɔ m ʃ p a x",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְפַהֵק",
+   "t": 4.22,
+   "exp": "məfahek",
+   "got": "mifehe",
+   "ph": "x a m i f ɛ h ɛ",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "סִפְרוּ",
+   "t": 5.1,
+   "exp": "sifru",
+   "got": "zifu",
+   "ph": "z iː f uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כַּמָּה",
+   "t": 5.46,
+   "exp": "kama",
+   "got": "kəma",
+   "ph": "uː k ə m a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "זְמַן",
+   "t": 5.7,
+   "exp": "zəman",
+   "got": "zman",
+   "ph": "a z m a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עוֹבֵר",
+   "t": 6.03,
+   "exp": "over",
+   "got": "over",
+   "ph": "n o v e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עַד",
+   "t": 6.36,
+   "exp": "ad",
+   "got": "at",
+   "ph": "r a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁעוֹד",
+   "t": 6.54,
+   "exp": "ʃeod",
+   "got": "ʃeod",
+   "ph": "t ʃ e o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִישֶׁהוּ",
+   "t": 6.84,
+   "exp": "miʃehu",
+   "got": "mi",
+   "ph": "d m i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְפַהֵק",
+   "t": 7.13,
+   "exp": "məfahek",
+   "got": "mfehek",
+   "ph": "m f ɛ h ɛ k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְאִם",
+   "t": 7.75,
+   "exp": "vəim",
+   "got": "veim",
+   "ph": "v eː i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אַתֶּם",
+   "t": 8.25,
+   "exp": "atem",
+   "got": "atam",
+   "ph": "i m a t a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "רוֹצִים",
+   "t": 8.56,
+   "exp": "rotsim",
+   "got": "rotsim",
+   "ph": "m r o ts iː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לַעֲצוֹר",
+   "t": 8.85,
+   "exp": "laatsor",
+   "got": "latso",
+   "ph": "iː m l a ts o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פִּיהוּק",
+   "t": 9.23,
+   "exp": "pihuk",
+   "got": "pihuk",
+   "ph": "p i h u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִדַּבֵּק",
+   "t": 9.55,
+   "exp": "midabek",
+   "got": "mderbek",
+   "ph": "k m d ɛ ɾ b ɛ k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נַסּוּ",
+   "t": 10.6,
+   "exp": "nasu",
+   "got": "nasu",
+   "ph": "n a s",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לִנְשׁוֹם",
+   "t": 10.9,
+   "exp": "linʃom",
+   "got": "linʃom",
+   "ph": "u l i n ʃ o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "רַק",
+   "t": 11.26,
+   "exp": "rak",
+   "got": "rak",
+   "ph": "m r a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "דֶּרֶךְ",
+   "t": 11.43,
+   "exp": "derex",
+   "got": "derix",
+   "ph": "k d eː r i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הָאַף",
+   "t": 11.78,
+   "exp": "haaf",
+   "got": "aaf",
+   "ph": "x a a f",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בַּנִּיסּוּי",
+   "t": 12.26,
+   "exp": "banisuj",
+   "got": "benisui",
+   "ph": "b e n i s uː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁרָאִינוּ",
+   "t": 12.7,
+   "exp": "ʃerainu",
+   "got": "ʃerenu",
+   "ph": "uː i ʃ e r eː n u",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "זֶה",
+   "t": 13.57,
+   "exp": "ze",
+   "got": "ze",
+   "ph": "z",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עָבַד",
+   "t": 13.76,
+   "exp": "avad",
+   "got": "rvad",
+   "ph": "z ɛ ɾ v a d",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "12-recap": [
+  {
+   "w": "בְּקִיצּוּר",
+   "t": 0.1,
+   "exp": "bəkitsur",
+   "got": "bekitsur",
+   "ph": "b e k i ts u r",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "פִּיהוּק",
+   "t": 1.18,
+   "exp": "pihuk",
+   "got": "pihuk",
+   "ph": "p i h u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הוּא",
+   "t": 1.5,
+   "exp": "hu",
+   "got": "u",
+   "ph": "k u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לֹא",
+   "t": 1.59,
+   "exp": "lo",
+   "got": "lo",
+   "ph": "u l o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מַחְסוֹר",
+   "t": 1.71,
+   "exp": "maxsor",
+   "got": "maxso",
+   "ph": "o m a x s oː",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "בְּחַמְצָן",
+   "t": 2.03,
+   "exp": "bəxamtsan",
+   "got": "bexamtsan",
+   "ph": "oː b e x a m ts a n",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "הוּא",
+   "t": 2.63,
+   "exp": "hu",
+   "got": "hu",
+   "ph": "n h u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כַּנִּרְאֶה",
+   "t": 3.03,
+   "exp": "kanire",
+   "got": "konirer",
+   "ph": "u k o n iː r ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "דֶּרֶךְ",
+   "t": 3.44,
+   "exp": "derex",
+   "got": "derex",
+   "ph": "ɛ ɾ d e r e x",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְקָרֵר",
+   "t": 3.82,
+   "exp": "ləkarer",
+   "got": "lekorer",
+   "ph": "x l e k o r e",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֶת",
+   "t": 4.17,
+   "exp": "et",
+   "got": "et",
+   "ph": "r e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַמּוֹאַח",
+   "t": 4.25,
+   "exp": "hamoax",
+   "got": "amoax",
+   "ph": "t a m o a x",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְלָכֵן",
+   "t": 5.09,
+   "exp": "vəlaxen",
+   "got": "velaxen",
+   "ph": "v e l a x ɛ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "חַיּוֹת",
+   "t": 5.48,
+   "exp": "xajot",
+   "got": "xajjot",
+   "ph": "ɛ n x aɪ j o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עִם",
+   "t": 5.85,
+   "exp": "im",
+   "got": "i",
+   "ph": "t i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מוֹאַח",
+   "t": 5.93,
+   "exp": "moax",
+   "got": "moax",
+   "ph": "i m o a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "גָּדוֹל",
+   "t": 6.18,
+   "exp": "gadol",
+   "got": "gadol",
+   "ph": "x ɡ a d o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מְפַהֲקוֹת",
+   "t": 6.57,
+   "exp": "məfahakot",
+   "got": "mifakot",
+   "ph": "o l m i f a k o",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אָרוֹךְ",
+   "t": 7.05,
+   "exp": "arox",
+   "got": "orox",
+   "ph": "t ɔ r o",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "יוֹתֵר",
+   "t": 7.32,
+   "exp": "joter",
+   "got": "iter",
+   "ph": "x i t ɛ r",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְהוּא",
+   "t": 7.71,
+   "exp": "vəhu",
+   "got": "veu",
+   "ph": "v e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "מִדַּבֵּק",
+   "t": 8.26,
+   "exp": "midabek",
+   "got": "midebek",
+   "ph": "u m i d e b ɛ k",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בְּעִיקָּר",
+   "t": 9.21,
+   "exp": "bəikar",
+   "got": "bekar",
+   "ph": "b eː k a r",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בֵּין",
+   "t": 9.68,
+   "exp": "ben",
+   "got": "ben",
+   "ph": "r b e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֲנָשִׁים",
+   "t": 9.81,
+   "exp": "anaʃim",
+   "got": "anaʃim",
+   "ph": "e n a n a ʃ i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "קְרוֹבִים",
+   "t": 10.14,
+   "exp": "kərovim",
+   "got": "kovim",
+   "ph": "i m k o v iː m",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אוּלַי",
+   "t": 11.04,
+   "exp": "ulaj",
+   "got": "ulaj",
+   "ph": "uː l aɪ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "כְּדֵי",
+   "t": 11.39,
+   "exp": "kəde",
+   "got": "kde",
+   "ph": "k d",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁהַקְּבוּצָה",
+   "t": 11.57,
+   "exp": "ʃehakvutsa",
+   "got": "ʃakevutsa",
+   "ph": "d e ʃ a k e v u ts a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "תִּסְתַּנְכְּרֵן",
+   "t": 12.22,
+   "exp": "tistankren",
+   "got": "tistankren",
+   "ph": "a t iː s t a n k r e n",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ],
+ "13-end": [
+  {
+   "w": "יֵשׁ",
+   "t": 0.1,
+   "exp": "jeʃ",
+   "got": "jeʃ",
+   "ph": "j e ʃ",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לָכֶם",
+   "t": 0.31,
+   "exp": "laxem",
+   "got": "laxem",
+   "ph": "ʃ l a x e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שְׁאֵלָה",
+   "t": 0.57,
+   "exp": "ʃəela",
+   "got": "ʃela",
+   "ph": "m ʃ e l a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "טוֹבָה",
+   "t": 0.93,
+   "exp": "tova",
+   "got": "tova",
+   "ph": "a t o v a",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "כִּתְבוּ",
+   "t": 2.3,
+   "exp": "kitvu",
+   "got": "kitv",
+   "ph": "k i t v",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אוֹתָהּ",
+   "t": 2.64,
+   "exp": "ota",
+   "got": "ota",
+   "ph": "v o t a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "בַּתְּגוּבוֹת",
+   "t": 2.84,
+   "exp": "batguvot",
+   "got": "beteguvot",
+   "ph": "a b e t e ɡ u v o t",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אוּלַי",
+   "t": 3.94,
+   "exp": "ulaj",
+   "got": "ula",
+   "ph": "u l a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הִיא",
+   "t": 4.26,
+   "exp": "hi",
+   "got": "hi",
+   "ph": "h i",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "תִּהְיֶה",
+   "t": 4.36,
+   "exp": "tihje",
+   "got": "tej",
+   "ph": "i t e j",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַפֶּרֶק",
+   "t": 4.63,
+   "exp": "haperek",
+   "got": "aperek",
+   "ph": "a p e r e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "הַבָּא",
+   "t": 5.0,
+   "exp": "haba",
+   "got": "aba",
+   "ph": "k a b a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "וְתַעַקְבוּ",
+   "t": 5.36,
+   "exp": "vətaakvu",
+   "got": "vetakvu",
+   "ph": "v e t a k v u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "שֶׁלֹּא",
+   "t": 6.57,
+   "exp": "ʃelo",
+   "got": "ʃelo",
+   "ph": "ʃ e l o",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "תְּפַסְפְּסוּ",
+   "t": 6.9,
+   "exp": "təfaspsu",
+   "got": "tefospsu",
+   "ph": "o t e f o s p s u",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "וּבַפֶּרֶק",
+   "t": 8.53,
+   "exp": "uvaperek",
+   "got": "uvoperek",
+   "ph": "u v o p e r e",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "הַבָּא",
+   "t": 9.12,
+   "exp": "haba",
+   "got": "aba",
+   "ph": "k a b a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לָמָּה",
+   "t": 9.87,
+   "exp": "lama",
+   "got": "lemaj",
+   "ph": "l e m aː",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אִי",
+   "t": 10.19,
+   "exp": "i",
+   "got": "",
+   "ph": "aː j",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "אֶפְשָׁר",
+   "t": 10.29,
+   "exp": "efʃar",
+   "got": "efʃa",
+   "ph": "j e f ʃ a",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "לְדַגְדֵּג",
+   "t": 10.6,
+   "exp": "lədagdeg",
+   "got": "ledegdeg",
+   "ph": "l e d e ɡ d e",
+   "flag": false,
+   "flag_window": true,
+   "why": ""
+  },
+  {
+   "w": "אֶת",
+   "t": 11.02,
+   "exp": "et",
+   "got": "et",
+   "ph": "ɡ e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "עַצְמֵנוּ",
+   "t": 11.11,
+   "exp": "atsmenu",
+   "got": "etsmenu",
+   "ph": "e t e ts m e n u",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  },
+  {
+   "w": "נִתְרָאֶה",
+   "t": 12.52,
+   "exp": "nitrae",
+   "got": "nitrae",
+   "ph": "n i t r a e",
+   "flag": false,
+   "flag_window": false,
+   "why": ""
+  }
+ ]
+}

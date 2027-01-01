@@ -246,7 +246,7 @@ function sMist(lt,D){const c=(s,n=0)=>cue('mist',s,n);env('studio');board.visibl
   onion.group.visible=true;onion.group.position.set(0,0,0);onion.group.rotation.set(0,0.3,0);onion.group.scale.set(1+press*0.06,1-press*0.05,1+press*0.06);
   knife.visible=true;knife.scale.setScalar(1);knife.position.set(-1.6,lerp(2.6,1.05,press)-E.inOut(prog(lt,br,1.2))*0.9,0);knife.rotation.set(0,Math.PI/2,0.05);
   drops.visible=lt>br-0.1;spray(lt,br,V(0,1.0,0.1),{toward:V(0.2,0.6,0.9),push:2.2,slow:0.35,life:3.5});
-  cells.group.visible=lt>c('התאים')-0.3&&lt<br;if(cells.group.visible){const b=prog(lt,c('נדחסים'),1.4);cells.group.position.set(0.1,1.08,0.75);cells.group.scale.setScalar(0.055*(0.8+Math.sin(b*Math.PI)*0.35));cells.group.rotation.set(-0.5,0,0);}
+  cells.group.visible=false;if(cells.group.visible){const b=prog(lt,c('נדחסים'),1.4);cells.group.position.set(0.1,1.08,0.75);cells.group.scale.setScalar(0.055*(0.8+Math.sin(b*Math.PI)*0.35));cells.group.rotation.set(-0.5,0,0);}
   const d=cam(V(lerp(2.2,1.2,E.inOut(prog(lt,0,D))),lerp(0.4,1.1,E.inOut(prog(lt,c('התאים'),3))),lerp(5.5,3.6,E.inOut(prog(lt,0,D)))),V(0,0.9,0),30);
   X.vf.style.visibility='visible';X.vf.style.opacity=1;X.vf.querySelector('circle').setAttribute('r',Math.floor(lt*2)%2?0:16);
   X.vf.querySelector('#fc').textContent=`${String(Math.floor(lt*1000)).padStart(6,'0')}`;

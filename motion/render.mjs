@@ -17,6 +17,7 @@ const page = await browser.newPage({ viewport: { width: W, height: H }, deviceSc
 page.on('console', m => console.log('[page]', m.text())); page.on('pageerror', e => console.log('[pageerror]', e.message));
 await page.goto(`http://127.0.0.1:8123/pages/${job.page}.html?w=${W}&h=${H}${job.query ? '&' + job.query : ''}`);
 await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
+const cdp = await page.context().newCDPSession(page);
 const t0 = Date.now();
 if (job.frames) {
   for (const t of job.frames) {
@@ -30,7 +31,11 @@ if (job.frames) {
     '-vf', job.finish || 'null', '-c:v', 'libx264', '-preset', 'medium', '-crf', String(job.crf || 17), '-pix_fmt', 'yuv420p', path.join(outDir, job.out || 'video.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = 0; i < n; i++) {
     const a0 = Date.now(); await page.evaluate(t => window.__render(t), start + i / FPS); tR += Date.now() - a0;
-    const a1 = Date.now(); const buf = await page.screenshot({ type: 'jpeg', quality: 95 }); tS += Date.now() - a1;
+    const a1 = Date.now(); let buf;
+    if (job.capture === 'cdp') { const r = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92, optimizeForSpeed: true }); buf = Buffer.from(r.data, 'base64'); }
+    else if (job.capture === 'canvas') { const d = await page.evaluate(() => document.querySelector('#gl canvas, canvas').toDataURL('image/jpeg', 0.92)); buf = Buffer.from(d.slice(d.indexOf(',') + 1), 'base64'); }
+    else buf = await page.screenshot({ type: 'jpeg', quality: 95 });
+    tS += Date.now() - a1;
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 90 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t0) / 1000 / (i + 1)).toFixed(2)}s/frame`);
   }

@@ -45,6 +45,7 @@ export function makeStage({bloom=0.3,dof=true,aa=true}={}){
   composer.addPass(new OutputPass());
   return {renderer,scene,camera,composer,bokeh,bloom:bl,W,H};
 }
+const _bg={};export function setBg(scene,c1,c2){const k=c1+c2;scene.background=_bg[k]||(_bg[k]=gradientTexture(c1,c2));}
 export function gradientTexture(c1='#232a66',c2='#070818'){
   const cv=document.createElement('canvas');cv.width=512;cv.height=512;const g=cv.getContext('2d');
   const gr=g.createRadialGradient(256,200,20,256,256,420);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.fillRect(0,0,512,512);
@@ -59,10 +60,13 @@ export function softSprite(color='#ffffff'){
 const overlay=()=>document.getElementById('ui');
 export class KText{
   // words: array of {text, at, style?}; layout is RTL, one line, centered at (x,y) in px.
-  constructor({words,x=960,y=540,size=150,weight=900,color='#f7f4ea',gap=0.28,mode='rise'}){
+  constructor({words,x=960,y=540,size=150,weight=900,color='#f7f4ea',gap=0.28,mode='rise',shadow=true,plate=null,width=null}){
     this.el=document.createElement('div'); this.el.className='kt';
     Object.assign(this.el.style,{position:'absolute',left:'0',top:'0',width:'100%',textAlign:'center',direction:'rtl',
-      fontFamily:'Rubik',fontWeight:weight,fontSize:size+'px',color,lineHeight:1,whiteSpace:'nowrap',transform:`translate(0,${y-size/2}px)`});
+      fontFamily:'Rubik',fontWeight:weight,fontSize:size+'px',color,lineHeight:1.12,whiteSpace:width?'normal':'nowrap',transform:`translate(0,${y-size/2}px)`});
+    if(width){this.el.style.width=width+'px';this.el.style.left=(x-width/2)+'px';}
+    if(shadow)this.el.style.textShadow=typeof shadow==='string'?shadow:'0 6px 28px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.45)';
+    if(plate){this.plate=document.createElement('div');Object.assign(this.plate.style,{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)',width:'110%',height:'140%',background:plate,borderRadius:(size*0.35)+'px',zIndex:-1});this.el.style.isolation='isolate';this.el.appendChild(this.plate);}
     this.words=words.map(w=>{
       const span=document.createElement('span'); span.style.display='inline-block'; if(/^[0-9]/.test(w.text)) span.style.direction='ltr'; span.style.margin=`0 ${size*gap/2}px`; span.style.position='relative';
       const letters=[...w.text].map(ch=>{const l=document.createElement('span');l.textContent=ch;l.style.display='inline-block';l.style.willChange='transform';span.appendChild(l);return l;});
@@ -90,12 +94,12 @@ export class KText{
     }
     const sx=shake*noise1(t*30,1)*14, sy=shake*noise1(t*30,2)*10;
     this.el.style.translate=`${sx}px ${sy}px`;
-    this.el.style.visibility=vis?'visible':'hidden';
+    this.el.style.visibility=vis?'visible':'hidden'; if(this.plate){let pv=0;for(const w of this.words)pv=Math.max(pv,prog(t,w.at,0.3));if(out!=null)pv*=1-prog(t,out,0.3);this.plate.style.opacity=pv;}
   }
   remove(){this.el.remove();}
 }
 export class Label{ // a small tag pinned to a 3D point
-  constructor(text,{bg='#ffc93c',fg='#0e1130',size=40}={}){
+  constructor(text,{bg='#ffc93c',fg='#0e1130',size=54}={}){
     this.el=document.createElement('div');this.el.textContent=text;
     Object.assign(this.el.style,{position:'absolute',padding:`${size*0.35}px ${size*0.8}px`,borderRadius:'999px',background:bg,color:fg,
       fontFamily:'Rubik',fontWeight:800,fontSize:size+'px',direction:'rtl',whiteSpace:'nowrap',boxShadow:'0 10px 30px rgba(0,0,0,.35)',transformOrigin:'center'});

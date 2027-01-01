@@ -1,0 +1,31 @@
+{
+  "id": "003-yawn",
+  "title": "למה אנחנו מפהקים, ולמה זה מדבק?",
+  "description": "פיהוק אחד נמשך כמה שניות, הוא מתחיל עוד לפני שנולדנו, והוא כל כך מדבק שלפעמים מספיק לקרוא עליו. אבל בשביל מה בכלל צריך לפהק?\n\nבפרק הזה בודקים את הרעיון הישן שפיהוק מכניס חמצן (ניסוי מ־1987 הראה שלא), מכירים את ההסבר המוביל היום, שפיהוק עוזר לקרר את המוח, ורואים למה מוח גדול יותר מפהק ארוך יותר. ובדרך: עוברים שמפהקים ברחם, ילדים שמתחילים להידבק בגיל 4, כלבים שנדבקים מבני אדם, ואיך אפשר לעצור פיהוק מדבק.\n\nיש לכם שאלה טובה? כתבו אותה בתגובות, אולי היא תהיה הפרק הבא.\n\nפרקים:\n0:00 למה אנחנו מפהקים?\n0:21 שלושת השלבים של פיהוק\n0:37 האם חסר לנו חמצן?\n0:56 פיהוק מקרר את המוח\n1:14 שלושה רמזים\n1:41 מוח גדול, פיהוק ארוך\n2:00 פיהוקים לפני הלידה\n2:14 שאלה בשבילכם\n2:24 למה פיהוק מדבק\n2:48 ילדים וכלבים\n3:11 למה זה קורה?\n3:31 נסו בבית\n3:46 בקיצור\n\nמקורות:\nGallup & Eldakar, Frontiers for Young Minds 2017: https://kids.frontiersin.org/articles/10.3389/frym.2017.00052\nScientific American, The bigger your brain, the longer your yawn: https://www.scientificamerican.com/article/the-bigger-your-brain-the-longer-your-yawn/\nScienceDaily, Gallup & Gallup 2007: https://www.sciencedaily.com/releases/2007/06/070621161826.htm\nReissland et al., PLoS ONE 2012: https://pmc.ncbi.nlm.nih.gov/articles/PMC3503956\nNorscia & Palagi, PLoS ONE 2011: https://pmc.ncbi.nlm.nih.gov/articles/PMC3233580\nUConn Today, Helt et al. 2010: https://today.uconn.edu/2010/09/when-yawning-isnt-contagious\nJoly-Mascheroni et al., Biology Letters 2008: https://pmc.ncbi.nlm.nih.gov/articles/PMC2610100\n\n#שאלה_טובה #מדע #גוף_האדם",
+  "tags": [
+    "שאלה טובה",
+    "מדע",
+    "פיהוק",
+    "גוף האדם",
+    "מוח",
+    "הסברים"
+  ],
+  "language": "he",
+  "category": "Education",
+  "made_for_kids": false,
+  "playlist": "שאלה טובה על גוף האדם",
+  "visibility_after_publish": "public",
+  "captions": {
+    "language": "he",
+    "name": "עברית",
+    "file": "captions.he.srt",
+    "url": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/003-yawn/captions.he.srt"
+  },
+  "thumbnail": {
+    "custom_upload": false,
+    "reason": "custom thumbnails need phone verification, which this channel cannot get",
+    "pick_frame_at_seconds": 4.6,
+    "reference_image": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/003-yawn/suggested-frame.jpg"
+  },
+  "comment_to_pin": "מה השאלה הטובה שלכם לפרק הבא? כתבו כאן"
+}

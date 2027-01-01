@@ -23,7 +23,7 @@ const ENV = {
   dusk: { bg: ['#ff9a5a', '#2a1440'], key: [0xffb070, 2.4], rim: [0xff7a45, 1.8], hemi: [0xffb080, 0x201030, 0.6], exp: 0.88 },
   moon: { bg: ['#0a0a12', '#000000'], key: [0xffffff, 3.0], rim: [0x9aa0b0, 0.6], hemi: [0x303040, 0x000000, 0.2], exp: 0.9 },
   mars: { bg: ['#d9a774', '#5a3a22'], key: [0xffe2b8, 2.0], rim: [0x9ec5ff, 1.0], hemi: [0xe8c49a, 0x3a2414, 0.7], exp: 0.9 },
-  room: { bg: ['#262a3a', '#07080e'], key: [0xffffff, 0.6], rim: [0x6f7fa0, 0.8], hemi: [0x404060, 0x000000, 0.35], exp: 0.9 },
+  room: { bg: ['#262a3a', '#07080e'], key: [0xffffff, 0.35], rim: [0x6f7fa0, 0.5], hemi: [0x303048, 0x000000, 0.18], exp: 0.85 },
   brand: { bg: ['#2a3380', '#070818'], key: [0xffffff, 1.6], rim: [0xffc93c, 1.6], hemi: [0x8090ff, 0x120a20, 0.6], exp: 0.82 },
 };
 const LIGHT = { day: 1, lab: 1, skin: 1, mars: 1 };
@@ -41,8 +41,9 @@ function sky(a, b = a, t = 0, sunDir = V(0, 0.3, -1), sunK = 0, sunC = 0xfff2c0)
 const roots = []; const R = (o) => { scene.add(o); roots.push(o); return o; };
 const dome = R(skyDome(70));
 const hill = R(ground(0x5f9a3e, { size: 120, bumps: 0.9 })); hill.position.y = -1.2;
-const sea = R(new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ color: 0x1b2a4a, roughness: 0.15, metalness: 0.2, clearcoat: 1 }))); sea.rotation.x = -Math.PI / 2; sea.position.y = -1.2;
-const moonG = R(ground(0x8c8c92, { size: 90, bumps: 0.25, craters: 18 })); moonG.position.y = -1.2;
+const sea = R(new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ color: 0x2a2450, roughness: 0.25, metalness: 0.3, clearcoat: 1 })));
+const refl = R(glow('#ffb060', 1, 0.8)); sea.rotation.x = -Math.PI / 2; sea.position.y = -1.2;
+const moonG = R(ground(0x5d5d63, { size: 90, bumps: 0.25, craters: 18 })); moonG.position.y = -1.2;
 const marsG = R(ground(0xb5643a, { size: 90, bumps: 0.8 })); marsG.position.y = -1.2;
 const stars = R(starField());
 const sun = makeSun(1); R(sun.group);
@@ -73,7 +74,7 @@ const ripC = SPEC.map(() => R(rippleSet(3)));
 const glass = R(milkGlass());
 const ph = R(phone());
 const cone1 = R(lightCone(0xfff6e0, 7, 1.0));
-const wall = R(new THREE.Mesh(new THREE.PlaneGeometry(14, 8), new THREE.MeshStandardMaterial({ color: 0xe8e4dc, roughness: 0.95 })));
+const wall = R(new THREE.Mesh(new THREE.PlaneGeometry(14, 8), new THREE.MeshStandardMaterial({ color: 0x4a4852, roughness: 0.95 })));
 const spot = R(glow('#ff9a3c', 2.6, 0)); const sideGlow = R(glow('#6aa8ff', 3.2, 0));
 const table = R(new THREE.Mesh(new THREE.BoxGeometry(12, 0.3, 6), new THREE.MeshStandardMaterial({ color: 0x5a3b26, roughness: 0.7 }))); table.receiveShadow = true;
 const shadowFloor = R(new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.ShadowMaterial({ opacity: 0.45 }))); shadowFloor.rotation.x = -Math.PI / 2;
@@ -100,11 +101,11 @@ const X = {};
 // HOOK: look up at the sky; it turns violet, back to blue, then sunset orange; end on a single sunbeam
 { const c = (s, n = 0) => cue('hook', s, n);
   K('hook', { words: [{ text: 'תסתכלו', at: 0.05 }, { text: 'למעלה', at: 0.3, hl: '#ffc93c' }], y: 250, size: 150, ...DARK }).o = { out: c('לפי') - 0.15 };
-  K('hook', { words: [{ text: 'השמיים', at: c('השמיים') }, { text: 'היו', at: c('היו') }, { text: 'אמורים', at: c('אמורים') }, { text: 'להיות', at: c('להיות') }], y: 230, size: 96, weight: 800 }).o = { out: c('האוויר') - 0.2 };
-  K('hook', { words: [{ text: 'סגולים', at: c('סגולים'), slam: true, color: '#e3d4ff' }], y: 420, size: 230 }).o = { out: c('האוויר') - 0.2, shakeAt: [c('סגולים')] };
+  K('hook', { words: [{ text: 'השמיים', at: c('השמיים') }, { text: 'היו', at: c('היו') }, { text: 'אמורים', at: c('אמורים') }, { text: 'להיות', at: c('להיות') }], y: 230, size: 96, weight: 800, ...DARK }).o = { out: c('האוויר') - 0.2 };
+  K('hook', { words: [{ text: 'סגולים', at: c('סגולים'), slam: true, color: '#ffffff' }], y: 420, size: 230, shadow: '0 8px 40px rgba(40,10,90,.8), 0 2px 8px rgba(40,10,90,.7)' }).o = { out: c('האוויר') - 0.2, shakeAt: [c('סגולים')] };
   X.vs = chip('האוויר מפזר סגול יותר מכחול', '#9b3bff', '#fff', 56);
   K('hook', { words: [{ text: 'אז', at: c('אז') }, { text: 'למה', at: c('למה') }, { text: 'כחול?', at: c('כחול', 1), slam: true, color: '#ffffff', hl: '#2f7bff' }], y: 260, size: 150, ...DARK }).o = { out: c('ואיך') - 0.15 };
-  K('hook', { words: [{ text: 'ולמה', at: c('ואיך') }, { text: 'כתום', at: c('בכתום'), slam: true, color: '#ffb35c' }, { text: 'בשקיעה?', at: c('שקיעה') }], y: 260, size: 130 }).o = { out: c('כדי') - 0.15 };
+  K('hook', { words: [{ text: 'ולמה', at: c('ואיך') }, { text: 'כתום', at: c('בכתום'), slam: true, color: '#ffb35c' }, { text: 'בשקיעה?', at: c('שקיעה') }], y: 260, size: 130, shadow: '0 8px 40px rgba(60,20,0,.8), 0 2px 8px rgba(60,20,0,.7)' }).o = { out: c('כדי') - 0.15 };
   K('hook', { words: [{ text: 'קרן', at: c('קרן'), slam: true, color: '#fff4c2' }, { text: 'אור', at: c('אור', 2) }, { text: 'אחת', at: c('אחת'), hl: '#ffc93c' }], y: 230, size: 140 }).o = { out: SC.hook.D - 0.35 };
   X.path = ['שמש', 'אוויר', 'עין'].map((s, i) => chip(`${i + 1} · ${s}`, '#f7f4ea', '#0e1130', 56));
 }
@@ -142,12 +143,12 @@ function sLight(lt, D) { const c = (s, n = 0) => cue('light', s, n); env('studio
   const fanP = E.outExpo(prog(lt, c('מנסרה'), 1.4));
   fan.forEach((b, i) => { b.visible = fanP > 0 && wv < 1; const a = (i - 3) * 0.075 - 0.25; setBeam(b, V(0.35, 0, 0), V(0.35 + Math.cos(a) * 9 * fanP, Math.sin(a) * 9 * fanP, 0), 1 - wv); });
   // waves replace the fan: red long wavelength on top, violet short below
-  const ph = lt * 3; const rv = E.inOut(prog(lt, c('לאדום'), 1.2)), vv = E.inOut(prog(lt, c('ולסגול'), 1.2));
-  waves.red.visible = wv > 0; waves.red.userData.set({ x0: -6, x1: 6, amp: 0.55, wl: 3.2, phase: ph, y: 1.3, reveal: rv, scale: wv });
-  waves.violet.visible = wv > 0; waves.violet.userData.set({ x0: -6, x1: 6, amp: 0.55, wl: 1.6, phase: ph * 2, y: -1.4, reveal: vv, scale: wv });
+  const ph = lt * 3; const rv = E.inOut(prog(lt, c('כל', 1) - 0.2, 1.4)), vv = E.inOut(prog(lt, c('כל', 1) + 0.3, 1.4));
+  waves.red.visible = wv > 0; waves.red.userData.set({ x0: -6, x1: 6, amp: 0.55, wl: 3.2, phase: ph, y: 0.9, reveal: rv, scale: wv });
+  waves.violet.visible = wv > 0; waves.violet.userData.set({ x0: -6, x1: 6, amp: 0.55, wl: 1.6, phase: ph * 2, y: -1.9, reveal: vv, scale: wv });
   const d = cam(V(lerp(1.5, 0, wv), lerp(1.5, 0, wv), lerp(14, 13, wv)), V(lerp(-1, 0, wv), 0, 0)); hand(0.03, lt);
   place(X.prL, 960, 830); show(X.prL, prog(lt, c('מנסרה'), 0.4) * (1 - prog(lt, c('כל', 1) - 0.4, 0.3)));
-  at3(X.lw, V(0, 2.5, 0), prog(lt, c('לאדום'), 0.4)); at3(X.sw, V(0, -0.2, 0), prog(lt, c('ולסגול'), 0.4));
+  at3(X.lw, V(0, 0.15, 0), prog(lt, c('לאדום'), 0.4) * (1 - prog(lt, D - 0.3, 0.3))); at3(X.sw, V(0, -3.0, 0), prog(lt, c('ולסגול'), 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
   place(X.half, 960, 960); show(X.half, prog(lt, c('חצי'), 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
   return d;
 }
@@ -186,18 +187,18 @@ function sJourney(lt, D) { const c = (s, n = 0) => cue('journey', s, n); env('sp
   X.ax = chip('כמה כל צבע מתפזר', '#f7f4ea', '#0e1130', 44);
 }
 function sScatter(lt, D) { const c = (s, n = 0) => cue('scatter', s, n); env('studio'); dust.visible = true;
-  const split = E.inOut(prog(lt, c('והנה') - 0.2, 1.0)); const chart = E.inOut(prog(lt, c('אור', 1) - 0.4, 1.0));
+  const split = E.inOut(prog(lt, c('והנה') - 0.2, 1.0)); const chart = E.inOut(prog(lt, c('סגול') - 0.4, 1.0));
   const hit = c('פוגע'); const shake = prog(lt, hit, 0.2);
   molA.visible = chart < 1; molA.position.set(1.2, lerp(0, 1.5, split), 0); molA.rotation.set(0, lt * 0.5, Math.sin(lt * 40) * 0.12 * shake);
-  molA.scale.setScalar(lerp(1, 0.75, split) * (1 - chart));
-  molB.visible = split > 0 && chart < 1; molB.position.set(1.2, -1.5, 0); molB.rotation.set(0, lt * 0.5 + 1, Math.sin(lt * 20) * 0.05 * split); molB.scale.setScalar(0.75 * split * (1 - chart));
+  molA.scale.setScalar(lerp(1.5, 0.85, split) * (1 - chart));
+  molB.visible = split > 0 && chart < 1; molB.position.set(1.2, -1.5, 0); molB.rotation.set(0, lt * 0.5 + 1, Math.sin(lt * 20) * 0.05 * split); molB.scale.setScalar(0.85 * split * (1 - chart));
   // single white wave first, then violet on top and red below
   const inW = E.out(prog(lt, 0, hit)); waves.white.visible = split < 1 && chart < 1; waves.white.userData.set({ x0: -9, x1: lerp(-9, 0.6, inW), amp: 0.45, wl: 2.2, phase: lt * 4, y: 0, reveal: 1, scale: 1 - split });
   waves2.violet.visible = split > 0 && chart < 1; waves2.violet.userData.set({ x0: -9, x1: 0.6, amp: 0.35, wl: 1.0, phase: lt * 6, y: 1.5, reveal: split, scale: 1 - chart });
   waves2.red.visible = split > 0 && chart < 1; waves2.red.userData.set({ x0: -9, x1: 0.6, amp: 0.35, wl: 2.2, phase: lt * 3, y: -1.5, reveal: split, scale: 1 - chart });
   ripA.visible = shake > 0 && chart < 1; ripA.position.copy(molA.position); ripA.userData.set(lt, { color: split > 0.5 ? 0x9b3bff : 0xbcd6ff, rate: 1.1, maxR: 4, strength: shake * (1 - chart) * lerp(0.8, 1.3, split) });
   ripB.visible = split > 0 && chart < 1; ripB.position.copy(molB.position); ripB.userData.set(lt, { color: 0xff3b30, rate: 0.6, maxR: 4, strength: split * 0.18 * (1 - chart) });
-  bars.forEach((b, i) => { const s = SPEC[6 - i]; const h = rayleigh(s.nm) * 4.2; const p = E.outExpo(prog(lt, c('אור', 1) + i * 0.08, 0.9)); b.visible = chart > 0; b.scale.set(1, Math.max(0.001, h * p), 1); b.position.set((i - 3) * 1.15, -2 + h * p / 2, 0); });
+  bars.forEach((b, i) => { const s = SPEC[6 - i]; const h = rayleigh(s.nm) * 4.2; const p = E.outExpo(prog(lt, c('סגול') + i * 0.08, 0.9)); b.visible = chart > 0; b.scale.set(1, Math.max(0.001, h * p), 1); b.position.set((i - 3) * 1.15, -2 + h * p / 2, 0); });
   const d = cam(V(lerp(0, 0.5, chart), lerp(0.6, 1.2, chart), lerp(11, 11.5, chart)), V(lerp(-1, 0, split), lerp(0, 0.2, chart), 0)); hand(0.03, lt);
   place(X.x10, 1450, 330); show(X.x10, prog(lt, c('עשרה'), 0.45) * (1 - prog(lt, D - 0.3, 0.3)), { s: 1 });
   at3(X.bl, V(-2.3, 2.6, 0), prog(lt, c('והכחול'), 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
@@ -235,15 +236,16 @@ function sWhynot(lt, D) { const c = (s, n = 0) => cue('whynot', s, n); env('viol
 { const c = (s, n = 0) => cue('sun', s, n);
   K('sun', { words: [{ text: 'סיבה', at: 0.05 }, { text: '1:', at: 0.25 }, { text: 'השמש', at: 0.5, hl: '#ffc93c' }], y: 140, size: 110, ...DARK }).o = { out: SC.sun.D - 0.3 };
   X.lessV = chip('פחות סגול', '#9b3bff', '#fff', 52); X.moreB = chip('יותר כחול', '#2f7bff', '#fff', 52);
-  X.cap = chip('כמה אור השמש שולחת בכל צבע', '#0e1130', '#fff', 42);
+  X.cap = chip('כמה אור מגיע מהשמש בכל צבע', '#0e1130', '#fff', 42);
 }
 function sSun(lt, D) { const c = (s, n = 0) => cue('sun', s, n); env('lab'); shadowFloor.visible = true; shadowFloor.position.y = -2;
   sun.group.visible = true; sun.group.position.set(-5.4, 2.4, -3); sun.group.scale.setScalar(0.8);
-  let mx = 0; for (const b of specBars) mx = Math.max(mx, planck(b.userData.nm));
-  specBars.forEach((b, i) => { const h = planck(b.userData.nm) / mx * 4; const p = E.outExpo(prog(lt, 0.15 + i * 0.05, 0.8)); b.visible = true; b.scale.set(1, Math.max(0.001, h * p), 1); b.position.set((8 - i) * 0.5, -2 + h * p / 2, 0); b.castShadow = true; });
+  const SOL = [[380, 0.70], [400, 1.05], [420, 1.20], [440, 1.40], [460, 1.58], [480, 1.58], [500, 1.55], [520, 1.50], [540, 1.53], [560, 1.50], [580, 1.50], [600, 1.48], [620, 1.45], [640, 1.40], [660, 1.38], [680, 1.35], [700, 1.30]];
+  const sol = (nm) => { for (let k = 1; k < SOL.length; k++) if (nm <= SOL[k][0]) { const [a, va] = SOL[k - 1], [b, vb] = SOL[k]; return lerp(va, vb, (nm - a) / (b - a)); } return 1.3; };
+  specBars.forEach((b, i) => { const h = sol(b.userData.nm) / 1.58 * 3.3; const p = E.outExpo(prog(lt, 0.02 + i * 0.03, 0.7)); b.visible = true; b.scale.set(1, Math.max(0.001, h * p), 1); b.position.set((8 - i) * 0.5, -2 + h * p / 2, 0); b.castShadow = true; });
   const d = cam(V(lerp(-1.5, 0.5, E.inOut(prog(lt, 0, D))), 1.0, 10.5), V(0, -0.2, 0)); hand(0.02, lt);
   const hv = prog(lt, c('פחות') - 0.1, 0.4), hb = prog(lt, c('כחול') - 0.1, 0.4);
-  at3(X.lessV, V(-3.6, -0.6, 0), hv); at3(X.moreB, V(-1.8, 2.5, 0), hb);
+  at3(X.lessV, V(3.9, 0.2, 0.5), hv); at3(X.moreB, V(1.8, 1.9, 0.5), hb);
   place(X.cap, 960, 1000); show(X.cap, prog(lt, 0.6, 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
   return d;
 }
@@ -258,7 +260,7 @@ function sSun(lt, D) { const c = (s, n = 0) => cue('sun', s, n); env('lab'); sha
 function sEye(lt, D) { const c = (s, n = 0) => cue('eye', s, n); env('skin'); shadowFloor.visible = true; shadowFloor.position.y = -1.3;
   const mix = E.inOut(prog(lt, c('המוח') - 0.2, 1.0));
   const arr = [c('לאדום'), c('לירוק'), c('לכחול'), c('לסגול')];
-  cones.forEach((cn, i) => { cn.visible = mix < 1; cn.position.set((1 - i) * 2.2, -0.2, 0); cn.scale.setScalar(1 - mix * 0.7); cn.rotation.y = Math.sin(lt * 0.6 + i) * 0.2;
+  cones.forEach((cn, i) => { cn.visible = mix < 1; cn.position.set((1 - i) * (2.2 + mix * 4), -0.2 - mix * 1.5, -mix * 2); cn.scale.setScalar(Math.max(0.001, 1 - mix)); cn.rotation.y = Math.sin(lt * 0.6 + i) * 0.2;
     let lit = prog(lt, arr[i] + 0.35, 0.2) * (1 - prog(lt, arr[i] + 1.2, 0.6)); if (i === 2) lit = Math.max(lit, 0.25 * prog(lt, arr[3] + 0.35, 0.2));
     if (mix > 0) lit = Math.max(lit, (1 - mix) * 0.8 * prog(lt, c('כשכל'), 0.4));
     cn.userData.tip.material.emissiveIntensity = 0.15 + lit * 2.2; cn.userData.glow.material.opacity = lit * 0.9; });
@@ -280,7 +282,7 @@ function sGuess(lt, D) { const c = (s, n = 0) => cue('guess', s, n); env('dusk')
   sky('sunset', 'sunset', 0, V(0, 0.05, -1), 1.2, 0xffa050); sea.visible = true;
   const g = prog(lt, 0.1, 0.5) * (1 - prog(lt, D - 0.35, 0.3)); place(X.guess, 960, 520); show(X.guess, g, { s: 1 });
   const cdT = c('נסו'); const k = Math.max(0, 3 - Math.floor((lt - cdT) / ((D - 0.4 - cdT) / 3))); X.guess.querySelector('.cd').textContent = lt > cdT && k > 0 ? String(k) : '';
-  fade.style.opacity = Math.max(+fade.style.opacity || 0, g * 0.45);
+  renderer.toneMappingExposure = ENV.dusk.exp * (1 - g * 0.45);
   const d = cam(V(0, 0.4, 10), V(0, 1.5, -40), 45); hand(0.02, lt);
   return 40;
 }
@@ -289,7 +291,7 @@ function sGuess(lt, D) { const c = (s, n = 0) => cue('guess', s, n); env('dusk')
   K('sunset', { words: [{ text: 'זו', at: 0.05 }, { text: 'בדיוק', at: 0.25 }, { text: 'השקיעה', at: 0.5, hl: '#ff8a1f' }], y: 140, size: 120 }).o = { out: c('כשהשמש') + 0.2 };
   X.noon = chip('צהריים: דרך קצרה', '#f7f4ea', '#0e1130', 46); X.set = chip('שקיעה: דרך ארוכה', '#ff8a1f', '#fff', 46);
   X.bo = chip('הכחול מתפזר הצידה', '#2f7bff', '#fff', 46);
-  K('sunset', { words: [{ text: 'צהוב', at: c('הצהוב'), color: '#ffd60a' }, { text: 'כתום', at: c('הכתום'), color: '#ff8a1f' }, { text: 'אדום', at: c('והאדום'), color: '#ff3b30' }], y: 170, size: 130 }).o = { out: c('ואחרי') - 0.1 };
+  K('sunset', { words: [{ text: 'צהוב', at: c('הצהוב'), color: '#ffe14a' }, { text: 'כתום', at: c('הכתום'), color: '#ff9a3a' }, { text: 'אדום', at: c('והאדום'), color: '#ff4a3a' }], y: 170, size: 130, shadow: '0 8px 40px rgba(30,10,40,.85), 0 2px 8px rgba(30,10,40,.8)' }).o = { out: c('ואחרי') - 0.1 };
   X.volc = chip('חלקיקים מהר געש: שקיעות חזקות יותר', '#0e1130', '#fff', 46);
 }
 function sSunset(lt, D) { const c = (s, n = 0) => cue('sunset', s, n);
@@ -312,6 +314,7 @@ function sSunset(lt, D) { const c = (s, n = 0) => cue('sunset', s, n);
   env('dusk'); const lt2 = lt - c('הצהוב'); const sink = E.inOut(prog(lt, c('הצהוב') - 0.35, D));
   sky('sunset', 'sunset', 0, V(0, lerp(0.08, 0.0, sink), -1), 1.5, 0xffa050); sea.visible = true;
   sun.group.visible = true; sun.group.position.set(0, lerp(3.2, -0.6, sink), -60); sun.group.scale.setScalar(3.2); sun.core.material.color.setHex(0xffb05a);
+  refl.visible = true; refl.position.set(0, -1.1, -40); refl.scale.set(5, 0.6, 1); refl.material.opacity = 0.8;
   [cloud2, cloud3].forEach((cl, i) => { cl.visible = true; cl.position.set(i ? 18 : -16, 7 + i * 2, -50); cl.scale.setScalar(3.0); });
   const d = cam(V(0, 0.6, 12 - sink * 1.5), V(0, lerp(2.2, 1.2, sink), -40), 42); hand(0.02, lt);
   place(X.volc, 960, 900); show(X.volc, prog(lt, c('ואחרי'), 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
@@ -321,17 +324,17 @@ function sSunset(lt, D) { const c = (s, n = 0) => cue('sunset', s, n);
 { const c = (s, n = 0) => cue('clouds', s, n);
   K('clouds', { words: [{ text: 'ולמה', at: 0.05 }, { text: 'עננים', at: 0.3, hl: '#ffffff' }, { text: 'לבנים?', at: 0.55 }], y: 150, size: 120, ...DARK }).o = { out: c('טיפות') + 0.2 };
   X.big = chip('טיפה גדולה בהרבה מגל האור', '#f7f4ea', '#0e1130', 46);
-  K('clouds', { words: [{ text: 'כל', at: c('וכל') }, { text: 'הצבעים', at: c('הצבעים', 1) }, { text: '=', at: c('זה') }, { text: 'לבן', at: c('לבן'), slam: true, color: '#ffffff' }], y: 160, size: 130, ...DARK }).o = { out: SC.clouds.D - 0.3 };
+  K('clouds', { words: [{ text: 'כל', at: c('וכל') }, { text: 'הצבעים', at: c('הצבעים', 1) }, { text: '=', at: c('זה') }, { text: 'לבן', at: c('לבן'), slam: true, color: '#ffffff' }], y: 160, size: 130 }).o = { out: SC.clouds.D - 0.3 };
 }
-function sClouds(lt, D) { const c = (s, n = 0) => cue('clouds', s, n); env('day');
-  sky('blue', 'blue', 0, V(0.6, 0.6, -1), 0.5);
+function sClouds(lt, D) { const c = (s, n = 0) => cue('clouds', s, n);
   const zoom = E.inOut(prog(lt, c('טיפות') - 0.3, 1.4));
-  cloud.visible = zoom < 1; cloud.position.set(0, 0, 0); cloud.scale.setScalar(1.6); cloud.rotation.y = lt * 0.1;
+  if (zoom < 0.5) { env('day'); sky('blue', 'blue', 0, V(0.6, 0.6, -1), 0.5); key.position.set(6, 4, 3); } else { env('studio'); dust.visible = true; }
+  cloud.visible = zoom < 0.5; cloud.position.set(0, 0.2, 0); cloud.scale.setScalar(1.15); cloud.rotation.y = lt * 0.1;
   droplet.visible = zoom > 0; droplet.position.set(0, 0, 0); droplet.scale.setScalar(Math.max(0.001, zoom));
   const rip = prog(lt, c('מפזרות') - 0.2, 0.6);
   ripC.forEach((r, i) => { r.visible = rip > 0; r.position.set(0, 0, 0); r.userData.set(lt + i * 0.13, { color: SPEC[i].c, rate: 0.9, maxR: 5, strength: rip * 0.7 }); });
   const inW = E.out(prog(lt, c('מהגלים') - 0.3, 1.0)); waves.white.visible = zoom > 0.5; waves.white.userData.set({ x0: -9, x1: lerp(-9, -1.6, inW), amp: 0.12, wl: 0.4, phase: lt * 8, y: 0, reveal: 1, scale: 0.6 });
-  const d = cam(V(lerp(0, 0.8, zoom), lerp(0.5, 0.3, zoom), lerp(12, 9, zoom)), V(0, 0.3, 0)); hand(0.02, lt);
+  const d = cam(V(lerp(0, 0.8, zoom), lerp(0.5, 0.3, zoom), lerp(16, 9, zoom)), V(0, 0.3, 0)); hand(0.02, lt);
   place(X.big, 960, 900); show(X.big, prog(lt, c('גדולות'), 0.4) * (1 - prog(lt, c('וכל') - 0.2, 0.3)));
   return d;
 }
@@ -377,7 +380,7 @@ function sTips(lt, D) { const c = (s, n = 0) => cue('tips', s, n); env('room');
   cone1.rotation.set(0, lerp(Math.PI, Math.PI / 2, through), 0); cone1.material.opacity = 0.14 * sideOn;
   const blu = sideOn * (1 - through * 0.8); sideGlow.visible = true; sideGlow.position.set(0, -0.1, 0.4); sideGlow.material.opacity = blu * 0.55; glass.userData.water.material.emissiveIntensity = blu * 0.5;
   const sp = prog(lt, c('הכתם') - 0.2, 0.6); spot.visible = true; spot.position.set(0, 0.4, -3.1); spot.material.opacity = sp * through;
-  key.intensity = 0.5;
+  key.intensity = 0.35; sideGlow.scale.setScalar(3.6); spot.scale.setScalar(3.0);
   const d = cam(V(lerp(-2.5, -3.5, through), lerp(1.4, 1.8, through), lerp(7, 7.5, through)), V(0, lerp(0, 0.4, through), lerp(0, -1.4, through))); hand(0.02, lt);
   X.steps.forEach((el, i) => { place(el, 960 + (1 - i) * 420, 960); show(el, prog(lt, [c('מלאו'), c('חלב'), c('פנס')][i], 0.4) * (1 - prog(lt, c('ועכשיו') - 0.3, 0.3)), { y: 50 }); });
   at3(X.bluish, V(0, 1.6, 0), prog(lt, c('כחלחלים') - 0.2, 0.4) * (1 - prog(lt, c('ועכשיו'), 0.3)));

@@ -1,0 +1,1 @@
+frames=40 render_ms=1037 screenshot_ms=184178

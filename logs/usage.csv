@@ -2,3 +2,4 @@ episode,phase,start_utc,end_utc,week_pct_start,week_pct_end,five_hour_pct_start,
 001-onion,narration+render,2026-12-31T22:28:48Z,2026-12-31T22:47:00Z,27,27,0,0,254,,,rendered in the container not on Actions; usage line did not move so per-episode usage is unknown (work may not be counted there)
 001-onion-v2,narration+render,2026-12-31T23:03:00Z,2026-12-31T23:40:00Z,27,27,0,0,285,,,rendered in the container not on Actions; usage line did not move so per-episode usage is unknown
 style-reel-v3,render,2027-01-01T05:50Z,2027-01-01T06:40Z,27,27,0,0,27.5,64,4.0,browser 3D engine on Actions; 99% of frame time is page capture; usage line did not move (unknown)
+001-onion-v3,render,2027-01-01T09:33Z,2027-01-01T11:36Z,27,27,0,0,283.1,353,3.1,8 parts (6 at a time) plus re-assembly; ~2h wall; usage line did not move (unknown); first assembly failed on 100MB file limit

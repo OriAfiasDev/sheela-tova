@@ -33,7 +33,8 @@ const ENV = {
 const LIGHT = { day: 1, lab: 1, skin: 1, mars: 1, peach: 1, mint: 1 };
 function env(n) { const e = ENV[n]; if (S.bloom) S.bloom.strength = LIGHT[n] ? 0.06 : 0.32; setBg(scene, ...e.bg); key.color.setHex(e.key[0]); key.intensity = e.key[1]; rim.color.setHex(e.rim[0]); rim.intensity = e.rim[1];
   hemi.color.setHex(e.hemi[0]); hemi.groundColor.setHex(e.hemi[1]); hemi.intensity = e.hemi[2]; renderer.toneMappingExposure = e.exp; }
-function cam(p, l, fov = 35) { camera.position.copy(p); camera.lookAt(l); if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); } camera.updateMatrixWorld(true); return p.distanceTo(l); }
+let DRIFT_T = 0;
+function cam(p, l, fov = 35) { const dd = p.distanceTo(l); camera.position.copy(p).add(V(Math.sin(DRIFT_T * 0.31) * 0.05 * dd, Math.sin(DRIFT_T * 0.23 + 1) * 0.025 * dd, 0)).lerp(l, Math.min(DRIFT_T, 24) * 0.0035); camera.lookAt(l); if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); } camera.updateMatrixWorld(true); return p.distanceTo(l); }
 function hand(amt = 0.03, t = 0) { camera.position.x += noise1(t * 0.7, 3) * amt; camera.position.y += noise1(t * 0.6, 4) * amt; camera.updateMatrixWorld(true); }
 const C = (h) => new THREE.Color(h);
 const SKY = { blue: [C(0x2f6fd6), C(0x7fb8ff), C(0xd9ecff)], violet: [C(0x4a23a8), C(0x8d5cff), C(0xe3d4ff)], sunset: [C(0x24306e), C(0xff7040), C(0xffc36b)],
@@ -159,7 +160,7 @@ function sCool(lt, D) { const c = (s, n = 0) => cue('cool', s, n); env('night');
 }
 function sEvidence(lt, D) { const c = (s, n = 0) => cue('evidence', s, n); env('mint'); shadowFloor.visible = true; shadowFloor.position.y = -1.7;
   const ts = [c('חולדות'), c('סטודנטים'), c('רמז', 1)];
-  cards.forEach((m, i) => { const p = E.outExpo(prog(lt, ts[i] - 0.3, 0.9)); m.visible = p > 0.01; m.position.set((1 - i) * 2.9, lerp(-4, 0, p), 0); m.rotation.set(0, lerp(Math.PI, 0, E.back(prog(lt, ts[i] - 0.3, 1.0))) + Math.sin(lt + i) * 0.05, 0);
+  cards.forEach((m, i) => { const p = E.outExpo(prog(lt, 0.05 + i * 0.15, 0.9)); m.visible = p > 0.01; m.position.set((1 - i) * 2.9, lerp(-4, 0, p), 0); m.rotation.set(0, lerp(Math.PI, 0, E.back(prog(lt, ts[i] - 0.3, 1.0))) + Math.sin(lt + i) * 0.05, 0);
     const act = i === 2 ? prog(lt, ts[2], 0.3) : prog(lt, ts[i], 0.3) * (1 - prog(lt, ts[i + 1], 0.3)); m.scale.setScalar(1 + act * 0.08); });
   const d = cam(V(0, 0.3, lerp(11.5, 10.8, E.inOut(prog(lt, 0, D)))), V(0, 0, 0)); hand(0.02, lt);
   place(X.stack, 960, 960); show(X.stack, prog(lt, c('משוכנעים') - 0.5, 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
@@ -167,6 +168,7 @@ function sEvidence(lt, D) { const c = (s, n = 0) => cue('evidence', s, n); env('
 }
 // BRAIN SIZE: a mouse and a person yawn; bars 0.8 s and 6.5 s
 { const c = (s, n = 0) => cue('brain', s, n);
+  K('brain', { words: [{ text: 'גילוי', at: 0.05 }, { text: 'מפתיע', at: 0.25, hl: '#ffc93c' }], y: 150, size: 120 }).o = { out: c('שככל') - 0.15 };
   K('brain', { words: [{ text: 'מוח', at: c('שככל') }, { text: 'גדול', at: c('גדול') }, { text: '=', at: c('הפיהוק') }, { text: 'פיהוק', at: c('ארוך') }, { text: 'ארוך', at: c('ארוך') + 0.15, hl: '#ffc93c' }], y: 150, size: 110 }).o = { out: SC.brain.D - 0.3 };
   X.st = chip('19 מיני יונקים · 2016', '#f7f4ea', '#0e1130', 50);
   X.mv = div('left:0;top:0;text-align:center;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6)', '<div style="font:900 90px Rubik;direction:ltr">0.8</div><div style="font:800 40px Rubik">שניות · עכבר</div>');
@@ -178,7 +180,7 @@ function sBrain(lt, D) { const c = (s, n = 0) => cue('brain', s, n); env('studio
   const bp = prog(lt, c('עכבר') - 0.2, 0.01);
   bars.forEach((b, i) => { b.visible = i < 2 && bp > 0; const val = [0.8, 6.5][i]; const h = val / 6.5 * 2.6 * E.outExpo(prog(lt, i ? c('ואדם') : c('עכבר'), 0.9)); b.material.color.setHex(i ? 0xffc93c : 0xbfb6c8); b.scale.set(0.9, Math.max(0.001, h), 0.9); b.position.set(i ? 4.3 : -0.9, -1.4 + h / 2, -0.5); });
   const d = cam(V(0.6, 0.6, 10.5), V(0.6, 0.4, 0)); hand(0.02, lt);
-  place(X.st, 960, 960); show(X.st, prog(lt, c('תשעה') - 0.2, 0.4) * (1 - prog(lt, c('עכבר') - 0.3, 0.3)));
+  place(X.st, 960, 960); show(X.st, prog(lt, c('בשנת') - 0.2, 0.4) * (1 - prog(lt, c('עכבר') - 0.3, 0.3)));
   at3(X.mv, V(-0.9, 1.0, -0.5), prog(lt, c('עכבר') + 0.4, 0.4)); at3(X.hv, V(4.3, 1.9, -0.5), prog(lt, c('ואדם') + 0.5, 0.4));
   return d;
 }
@@ -191,7 +193,7 @@ function sBrain(lt, D) { const c = (s, n = 0) => cue('brain', s, n); env('studio
 }
 function sWomb(lt, D) { const c = (s, n = 0) => cue('womb', s, n); env('night');
   const ch = E.inOut(prog(lt, c('ככל') - 0.4, 0.9));
-  us.visible = ch < 1; us.position.set(0, 0.1, 0); us.scale.setScalar(lerp(1.15, 0.6, ch)); us.position.x = lerp(0, -4.2, ch);
+  us.visible = ch < 1; us.position.set(0, 0.1, 0); us.scale.setScalar(lerp(1.15 + 0.08 * E.inOut(prog(lt, 0, 8)), 0.6, ch)); us.rotation.z = Math.sin(lt * 0.6) * 0.02; us.position.x = lerp(0, -4.2, ch);
   const vals = [1.93, 1.40, 0.73, 0.0];
   bars.forEach((b, i) => { b.visible = i < 4 && ch > 0; const h = Math.max(0.04, vals[i] / 1.93 * 3.0 * E.outExpo(prog(lt, c('ככל') + i * 0.35, 0.8))); b.material.color.setHex(0xff9ec2); b.scale.set(0.9, h, 0.9); b.position.set((i - 1.5) * 1.5 + 1.6, -1.6 + h / 2, 0); });
   const d = cam(V(0, 0.2, 8.5), V(0, 0, 0)); hand(0.015, lt);
@@ -207,7 +209,7 @@ function sWomb(lt, D) { const c = (s, n = 0) => cue('womb', s, n); env('night');
 }
 function sGuess(lt, D) { const c = (s, n = 0) => cue('guess', s, n); env('violet'); dust.visible = true;
   qmark.visible = false; qmark.position.set(0, 0, -3); qmark.scale.setScalar(2.2); qmark.rotation.set(0, Math.sin(lt) * 0.3, 0);
-  const g = prog(lt, 0.1, 0.5) * (1 - prog(lt, D - 0.35, 0.3)); place(X.guess, 960, 520); show(X.guess, g, { s: 1 });
+  const g = prog(lt, 0.1, 0.5) * (1 - prog(lt, D - 0.35, 0.3)); place(X.guess, 960, 520 + Math.sin(lt * 1.3) * 10); show(X.guess, g, { s: 1 });
   const cdT = c('נסו'); const k = Math.max(0, 3 - Math.floor((lt - cdT) / ((D - 0.4 - cdT) / 3))); X.guess.querySelector('.cd').textContent = lt > cdT && k > 0 ? String(k) : '';
   renderer.toneMappingExposure = ENV.violet.exp * (1 - g * 0.4);
   return cam(V(0, 0, 9), V(0, 0, -3));
@@ -246,8 +248,8 @@ function sKids(lt, D) { const c = (s, n = 0) => cue('kidsdogs', s, n);
     const vals = [0, 1, 2, 7, 8];
     bars.forEach((b, i) => { b.visible = i < 5; const h = Math.max(0.05, vals[i] / 20 * 8 * E.outExpo(prog(lt, c('ילדים') + i * 0.25, 0.8))); b.material.color.setHex(i >= 3 ? 0x2ec4b6 : 0x9fdccf); b.scale.set(1.1, h, 1.1); b.position.set((2 - i) * 1.7, -1.6 + h / 2, 0); });
     const d = cam(V(0, 0.8, 10), V(0, 0.2, 0)); hand(0.02, lt);
-    X.ages.forEach((el, i) => { const sp = V((2 - i) * 1.7, -2.05, 0.6).project(camera); place(el, (sp.x * 0.5 + 0.5) * W, (-sp.y * 0.5 + 0.5) * H); show(el, prog(lt, c('ילדים') + i * 0.25, 0.4) * (1 - dg * 2), { s: 1 }); });
-    place(X.acap, 960, 150); show(X.acap, prog(lt, c('ילדים'), 0.4) * (1 - dg * 2));
+    X.ages.forEach((el, i) => { const sp = V((2 - i) * 1.7, -2.05, 0.6).project(camera); place(el, (sp.x * 0.5 + 0.5) * W, (-sp.y * 0.5 + 0.5) * H); show(el, prog(lt, 0.1 + i * 0.1, 0.4) * (1 - dg * 2), { s: 1 }); });
+    place(X.acap, 960, 150); show(X.acap, prog(lt, 0.3, 0.4) * (1 - dg * 2));
     place(X.uc, 960, 960); show(X.uc, prog(lt, c('מאוניברסיטת') - 0.2, 0.4) * (1 - prog(lt, c('ילדים'), 0.3)));
     return d; }
   env('night'); dust.visible = true; shadowFloor.visible = true; shadowFloor.position.y = -0.95;
@@ -280,7 +282,7 @@ function sWhy(lt, D) { const c = (s, n = 0) => cue('why', s, n); env('night'); d
 }
 function sTips(lt, D) { const c = (s, n = 0) => cue('tips', s, n); env('peach'); shadowFloor.visible = true; shadowFloor.position.y = -1.45;
   const w = E.inOut(prog(lt, c('ואם') - 0.3, 0.8));
-  watch.visible = w < 1; watch.position.set(0, -0.25, 0); watch.scale.setScalar(lerp(1.15, 0.001, w) + 0.001); watch.userData.set(clamp((lt - c('ספרו')) / 6));
+  watch.visible = w < 1; watch.position.set(0, -0.25, 0); watch.scale.setScalar(lerp(1.15, 0.001, w) + 0.001); watch.userData.set(lt / 8);
   headA.visible = w > 0; headA.position.set(0, -0.1, 0); headA.rotation.set(0, Math.sin(lt * 0.3) * 0.2, 0); headA.scale.setScalar(w); headA.userData.set(yawnAt(lt, c('ואם') + 0.2, 2.2) * 0.35, blinkAt(lt));
   const d = cam(V(0, 0.2, 7.5), V(0, 0, 0)); hand(0.02, lt);
   place(X.t1, 960, 940); show(X.t1, prog(lt, c('ספרו') - 0.2, 0.4) * (1 - w));
@@ -296,7 +298,7 @@ function sTips(lt, D) { const c = (s, n = 0) => cue('tips', s, n); env('peach');
 function sRecap(lt, D) { const c = (s, n = 0) => cue('recap', s, n); env('brand'); gridFloor.visible = true;
   const ts = [c('פיהוק'), c('כנראה'), c('ולכן'), c('מדבק')];
   const cols = [0x7fd3ff, 0x2f8fff, 0xffc93c, 0xff6b3c];
-  nodes.forEach((n, i) => { n.visible = true; const p = 0.45 + 0.55 * E.outExpo(prog(lt, ts[i] - 0.2, 0.6)); n.scale.setScalar(Math.max(0.001, p * E.outExpo(prog(lt, 0.05 + i * 0.08, 0.5)))); n.position.set((1.5 - i) * 3.2, 0.3, 0);
+  nodes.forEach((n, i) => { n.visible = true; const p = 0.45 + 0.55 * E.outExpo(prog(lt, ts[i] - 0.2, 0.6)); n.scale.setScalar(Math.max(0.001, p)); n.position.set((1.5 - i) * 3.2, 0.3, 0);
     n.material.color.setHex(prog(lt, ts[i], 0.2) > 0 ? cols[i] : 0x2b3370); });
   const grow = E.inOut(prog(lt, ts[0], ts[3] - ts[0] + 0.3)); chainLine.visible = grow > 0; chainLine.scale.set(1, Math.max(0.001, grow * 9.6), 1); chainLine.rotation.set(0, 0, Math.PI / 2); chainLine.position.set(4.8 - grow * 4.8, 0.3, 0);
   const trk = E.inOut(prog(lt, ts[0] - 0.5, ts[3] - ts[0] + 1.2));
@@ -335,6 +337,7 @@ window.__render = (t) => {
   allDom().forEach(e => { e.style.visibility = 'hidden'; });
   fade.style.opacity = 0; dust.visible = false;
   for (const [id, arr] of Object.entries(T)) arr.forEach(k => { if (id !== cur.id) k.update(-5); else { let sh = 0; for (const a of k.o?.shakeAt || []) sh = Math.max(sh, prog(lt, a, 0.08) * (1 - prog(lt, a + 0.1, 0.3))); k.update(lt, { out: k.o?.out ?? null, shake: sh }); } });
+  DRIFT_T = lt; dust.rotation.y = t * 0.012; dust.position.y = Math.sin(t * 0.2) * 0.3;
   const f = SCENES[cur.id](lt, cur.D);
   if (bokeh) bokeh.uniforms.focus.value = f;
   const fl = (1 - prog(lt, 0, 0.18)) * 0.3; flash.style.opacity = fl;

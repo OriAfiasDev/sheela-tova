@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: true
-      max-parallel: 20
+      max-parallel: 6
       matrix:
         idx: ${{ fromJson(needs.plan.outputs.chunks) }}
     steps:

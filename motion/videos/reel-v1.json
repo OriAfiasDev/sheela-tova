@@ -1,0 +1,3 @@
+{"page":"reel","duration":26,"fps":30,"chunks":10,
+ "finish":"eq=contrast=1.05:saturation=1.06,vignette=PI/5,noise=alls=6:allf=t+u",
+ "audio":"motion/audio/reel.m4a"}

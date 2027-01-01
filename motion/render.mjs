@@ -25,16 +25,17 @@ if (job.frames) {
   }
 } else {
   const dur = job.duration || await page.evaluate(() => window.__duration);
-  const start = job.start || 0; const n = job.count || Math.round(dur * FPS);
+  let tR = 0, tS = 0; const start = job.start || 0; const n = job.count || Math.round(dur * FPS);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(FPS), '-i', '-',
     '-vf', job.finish || 'null', '-c:v', 'libx264', '-preset', 'medium', '-crf', String(job.crf || 17), '-pix_fmt', 'yuv420p', path.join(outDir, job.out || 'video.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = 0; i < n; i++) {
-    await page.evaluate(t => window.__render(t), start + i / FPS);
-    const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
+    const a0 = Date.now(); await page.evaluate(t => window.__render(t), start + i / FPS); tR += Date.now() - a0;
+    const a1 = Date.now(); const buf = await page.screenshot({ type: 'jpeg', quality: 95 }); tS += Date.now() - a1;
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 90 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t0) / 1000 / (i + 1)).toFixed(2)}s/frame`);
   }
   ff.stdin.end(); await new Promise(r => ff.on('close', r));
+  fs.writeFileSync(path.join(outDir, 'split.txt'), `frames=${n} render_ms=${tR} screenshot_ms=${tS}\n`); console.log(`split render=${tR}ms shot=${tS}ms over ${n}`);
 }
 console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 fs.writeFileSync(path.join(outDir, 'timing.txt'), `seconds=${((Date.now() - t0) / 1000).toFixed(1)}\n`);

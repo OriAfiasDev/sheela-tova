@@ -33,7 +33,7 @@ function ringsTexture(){ // cut face: concentric onion layers following the prof
   for(let i=0;i<N;i++){const k=1-i/N*0.92;
     g.beginPath();ONION_PROFILE.forEach(([r,y],j)=>{const [x,yy]=map(r,y,k);j?g.lineTo(x,yy):g.moveTo(x,yy);});
     [...ONION_PROFILE].reverse().forEach(([r,y])=>{const [x,yy]=map(-r,y,k);g.lineTo(x,yy);});g.closePath();
-    g.fillStyle=i===0?'#9a5fb5':(i%2?'#fbf1fb':'#ecd3f2');g.fill();g.strokeStyle='rgba(170,110,190,0.9)';g.lineWidth=5;g.stroke();}
+    g.fillStyle=i===0?'#8e4fab':(i%2?'#eedcf0':'#d9b6e4');g.fill();g.strokeStyle='rgba(170,110,190,0.9)';g.lineWidth=5;g.stroke();}
   const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
 export function makeCutFace(){

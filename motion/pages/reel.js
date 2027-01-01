@@ -37,7 +37,10 @@ const mol=makeMolecule();scene.add(mol.group);
 const k1=new KText({words:[{text:'הבצל',at:0.5,slam:true,dur:0.5},{text:'יורה',at:1.35,slam:true,dur:0.45},{text:'עליכם.',at:2.1,hl:'#ff6b6b',stagger:0.05}],y:470,size:190});
 const k2=new KText({words:[{text:'40',at:4.0,mode:'pop',color:'#ffc93c'},{text:'מטר',at:4.35},{text:'בשנייה',at:4.55}],y:700,size:96,weight:800});
 const k3=new KText({words:[{text:'אלפי',at:2.6},{text:'תאים',at:2.85,hl:'#2ec4b6'}],y:170,size:110});
-const k4=new KText({words:[{text:'שאלה',at:4.9,slam:true},{text:'טובה',at:5.2,slam:true,color:'#ffc93c'}],y:520,size:180});
+const k4=new KText({words:[{text:'שאלה',at:5.25,slam:true},{text:'טובה',at:5.5,slam:true,color:'#ffc93c'}],y:700,size:170});
+const bub=document.createElement('div');bub.style.cssText='position:absolute;left:0;top:0;border-radius:50%;background:#ffc93c;display:flex;align-items:center;justify-content:center;font:900 10px Rubik;color:#0e1130;transform-origin:50% 50%;opacity:0;box-shadow:0 30px 80px rgba(0,0,0,.45)';
+const tail=document.createElement('div');tail.style.cssText='position:absolute;width:28%;height:28%;background:#ffc93c;left:12%;bottom:2%;transform:rotate(35deg) skewX(12deg);border-radius:0 0 0 18%;z-index:-1';
+const qm=document.createElement('span');qm.textContent='?';bub.append(tail,qm);document.getElementById('ui').appendChild(bub);
 const labels=[new Label('פחמן',{bg:'#3b4058',fg:'#f7f4ea'}),new Label('גופרית'),new Label('חמצן',{bg:'#ff6b6b'})];
 const knifeLabel=new Label('פי 2 משיעול',{bg:'#ff6b6b',size:34});
 window.__duration=26;
@@ -95,18 +98,25 @@ window.__render=(t)=>{
     k3.update(lt,{out:5.9});
   } else k3.update(-1);
   if(sid==='s4'){
-    mol.group.visible=true;
     const intro=E.outExpo(prog(lt,0,1.6));
-    mol.group.rotation.set(0.25,Math.sin(lt*0.55)*0.55,0.05);mol.group.scale.setScalar(lerp(0.2,1,intro));
-    const end=E.inOut(prog(lt,4.4,1.2));
-    camera.position.set(lerp(0,0,end),lerp(0.6,0.2,end),lerp(9,11,end));camera.lookAt(0,0,0);
-    mol.group.position.set(0,lerp(0,0.5,end),-end*4);
-    focus=camera.position.distanceTo(mol.group.position);
+    const sAtom=mol.atoms.find(a=>a.el==='S').mesh;
+    mol.group.visible=lt<4.9;
+    mol.group.rotation.set(0.25,Math.sin(lt*0.55)*0.55,0.05);mol.group.scale.setScalar(lerp(0.2,1,intro));mol.group.position.set(0,0,0);
+    mol.group.updateMatrixWorld(true);const sp=sAtom.getWorldPosition(V(0,0,0));
+    const dive=E.inExpo(prog(lt,3.7,1.2));
+    const base=V(0,0.6,9);const tgt=sp.clone().add(V(0,0,0.62));
+    camera.position.copy(base.clone().lerp(tgt,dive));camera.lookAt(V(0,0,0).lerp(sp,Math.min(1,dive*1.6)));
+    focus=camera.position.distanceTo(dive>0.3?sp:mol.group.position);
     const names=['C','S','O'];
     labels.forEach((lb,i)=>{const at=mol.atoms.find(a=>a.el===names[i]);const wp=at.mesh.getWorldPosition(V(0,0,0));
-      lb.at3D(wp,camera,W,H,prog(lt,1.4+i*0.5,0.4)*(1-prog(lt,4.3,0.3)),[-90,90,-90][i]);});
-    k4.update(lt,{});
-  } else { labels.forEach(l=>l.place(0,0,0)); k4.update(-1); }
+      lb.at3D(wp,camera,W,H,prog(lt,1.4+i*0.5,0.4)*(1-prog(lt,3.5,0.3)),[-90,90,-90][i]);});
+    // match cut: yellow sulfur fills frame -> becomes the logo bubble
+    const m=prog(lt,4.9,0.75);const sz=lerp(2600,300,E.outExpo(m));
+    bub.style.opacity=lt>=4.9?1:0;bub.style.width=bub.style.height=sz+'px';
+    bub.style.transform=`translate(${960-sz/2}px,${lerp(540,380,E.outExpo(m))-sz/2}px) rotate(${lerp(-20,0,E.back(m))}deg)`;
+    qm.style.fontSize=(sz*0.62)+'px';qm.style.opacity=prog(lt,5.0,0.3);tail.style.opacity=prog(lt,5.2,0.2);
+    k4.update(lt,{shake:prog(lt,5.25,0.12)*(1-prog(lt,5.4,0.25))});
+  } else { labels.forEach(l=>l.place(0,0,0)); k4.update(-1); bub.style.opacity=0; }
   if(bokeh){bokeh.uniforms.focus.value=focus;}
   fadeBlack(t,[[0,0.6,-1],[25.2,0.8,1]]);
   composer.render();

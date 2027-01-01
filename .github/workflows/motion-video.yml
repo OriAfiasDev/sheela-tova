@@ -58,7 +58,7 @@ jobs:
           cat /tmp/chunk.json
           node motion/render.mjs /tmp/chunk.json /tmp/seg
           mv /tmp/seg/seg.mp4 /tmp/seg/seg-$(printf %03d ${{ matrix.idx }}).mp4
-          mv /tmp/seg/timing.txt /tmp/seg/timing-$(printf %03d ${{ matrix.idx }}).txt
+          mv /tmp/seg/timing.txt /tmp/seg/timing-$(printf %03d ${{ matrix.idx }}).txt; mv /tmp/seg/split.txt /tmp/seg/split-$(printf %03d ${{ matrix.idx }}).txt || true
       - uses: actions/upload-artifact@v4
         with: { name: "seg-${{ matrix.idx }}", path: /tmp/seg/, retention-days: 2 }
   assemble:
@@ -82,7 +82,7 @@ jobs:
             ffmpeg -y -v error -i /tmp/raw.mp4 -vf "$fin" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p $O/video.mp4
           fi
           cat /tmp/segs/timing-*.txt | awk -F= '{s+=$2; if($2>m)m=$2} END{printf "render_seconds_total=%.1f\nrender_seconds_longest_chunk=%.1f\n",s,m}' > $O/timing.txt
-          cat $O/timing.txt
+          cat /tmp/segs/split-*.txt >> $O/timing.txt || true; cat $O/timing.txt
           cd $O && git init -q && git checkout -q -b "renders/$name" && git add -A && \
             git -c user.name=render-bot -c user.email=render-bot@users.noreply.github.com commit -qm "render $name" && \
             git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "renders/$name"

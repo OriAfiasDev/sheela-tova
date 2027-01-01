@@ -141,7 +141,7 @@ function sOxygen(lt, D) { const c = (s, n = 0) => cue('oxygen', s, n); env('nigh
 function sCool(lt, D) { const c = (s, n = 0) => cue('cool', s, n); env('night'); dust.visible = true;
   const swap = E.inOut(prog(lt, c('הדם') - 0.3, D - c('הדם'))); const tmp = lerp(1, 0.15, swap);
   brain.visible = true; brain.position.set(-0.6, 0.3, 0); brain.rotation.set(0.1, lt * 0.35, 0); brain.scale.setScalar(1.6);
-  brain.material.emissive.setHex(0xff3b30).lerp(new THREE.Color(0x2f8fff), 1 - tmp); brain.material.emissiveIntensity = 0.55 + 0.08 * Math.sin(lt * 4);
+  brain.material.emissive.setHex(0xff2a1a).lerp(new THREE.Color(0x1f7fff), 1 - tmp); brain.material.color.setHex(0xe8705a).lerp(new THREE.Color(0x8fc8ff), 1 - tmp); brain.material.emissiveIntensity = 0.7 + 0.08 * Math.sin(lt * 4);
   thermo.visible = true; thermo.position.set(3.2, 0.2, 0); thermo.userData.set(lerp(0.9, 0.35, swap), new THREE.Color(0xff3b30).lerp(new THREE.Color(0x2f8fff), 1 - tmp).getHex());
   const fl = prog(lt, c('הדם') - 0.3, 0.4); warm.visible = cool.visible = fl > 0;
   flowv.forEach((b, i) => { const k = ((lt * 0.5 * b.s + b.d) % 1); const pw = V(-0.6 + Math.cos(b.a) * 0.6, 0.3 - k * 3.2, Math.sin(b.a) * 0.6); _m.compose(pw, _q, V(1, 1, 1).multiplyScalar(fl * Math.sin(k * Math.PI) * 1.4)); warm.setMatrixAt(i, _m);
@@ -252,7 +252,7 @@ function sKids(lt, D) { const c = (s, n = 0) => cue('kidsdogs', s, n);
     return d; }
   env('night'); dust.visible = true; shadowFloor.visible = true; shadowFloor.position.y = -0.95;
   const lit = prog(lt, c('עשרים') - 0.2, 1.6);
-  dogs.forEach((dgm, i) => { const col = i % 8, row = Math.floor(i / 8); dgm.visible = true; dgm.position.set((col - 3.5) * 1.35, 0, (row - 1.5) * 1.6); dgm.rotation.set(0, -Math.PI / 2 + 0.3, 0); dgm.scale.setScalar(0.42);
+  dogs.forEach((dgm, i) => { const col = i % 8, row = Math.floor(i / 8); dgm.visible = true; dgm.position.set((col - 3.5) * 1.35 + 0.9, 0, (row - 1.5) * 1.6); dgm.rotation.set(0, -Math.PI / 2 + 0.3, 0); dgm.scale.setScalar(0.42);
     const on = i < 21 && lit * 21 > i; dogGlow[i].visible = on; dogGlow[i].position.copy(dgm.position).add(V(0, 0.5, 0)); dogGlow[i].material.opacity = on ? 0.35 : 0; dogGlow[i].scale.setScalar(1.1); });
   const d = cam(V(0, 7.2, 10.5), V(0, -0.6, 0.6)); hand(0.02, lt);
   place(X.d21, 960, 170); show(X.d21, prog(lt, c('עשרים') - 0.2, 0.5) * (1 - prog(lt, c('כשהאדם') - 0.2, 0.3)), { s: 1 });

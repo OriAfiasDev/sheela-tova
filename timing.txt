@@ -1,0 +1,4 @@
+render_seconds_total=654.0
+render_seconds_longest_chunk=390.1
+frames=252 render_ms=1530 screenshot_ms=386526
+frames=252 render_ms=1158 screenshot_ms=261187

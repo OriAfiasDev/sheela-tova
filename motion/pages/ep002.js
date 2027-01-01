@@ -33,7 +33,7 @@ function cam(p, l, fov = 35) { camera.position.copy(p); camera.lookAt(l); if (ca
 function hand(amt = 0.03, t = 0) { camera.position.x += noise1(t * 0.7, 3) * amt; camera.position.y += noise1(t * 0.6, 4) * amt; camera.updateMatrixWorld(true); }
 const C = (h) => new THREE.Color(h);
 const SKY = { blue: [C(0x2f6fd6), C(0x7fb8ff), C(0xd9ecff)], violet: [C(0x4a23a8), C(0x8d5cff), C(0xe3d4ff)], sunset: [C(0x24306e), C(0xff7040), C(0xffc36b)],
-  night: [C(0x000000), C(0x020208), C(0x05050c)], mars: [C(0x7a5a3c), C(0xc99a62), C(0xe6c48e)], pale: [C(0x5f8fe0), C(0xa9ccff), C(0xeef6ff)] };
+  night: [C(0x02030f), C(0x060a24), C(0x0d1440)], mars: [C(0x7a5a3c), C(0xc99a62), C(0xe6c48e)], pale: [C(0x5f8fe0), C(0xa9ccff), C(0xeef6ff)] };
 function sky(a, b = a, t = 0, sunDir = V(0, 0.3, -1), sunK = 0, sunC = 0xfff2c0) { const u = dome.material.uniforms;
   u.top.value.lerpColors(SKY[a][0], SKY[b][0], t); u.mid.value.lerpColors(SKY[a][1], SKY[b][1], t); u.bot.value.lerpColors(SKY[a][2], SKY[b][2], t);
   u.sun.value.copy(sunDir); u.sunK.value = sunK; u.sunC.value.setHex(sunC); dome.visible = true; }
@@ -105,7 +105,7 @@ const X = {};
   K('hook', { words: [{ text: 'סגולים', at: c('סגולים'), slam: true, color: '#ffffff' }], y: 420, size: 230, shadow: '0 8px 40px rgba(40,10,90,.8), 0 2px 8px rgba(40,10,90,.7)' }).o = { out: c('האוויר') - 0.2, shakeAt: [c('סגולים')] };
   X.vs = chip('האוויר מפזר סגול יותר מכחול', '#9b3bff', '#fff', 56);
   K('hook', { words: [{ text: 'אז', at: c('אז') }, { text: 'למה', at: c('למה') }, { text: 'כחול?', at: c('כחול', 1), slam: true, color: '#ffffff', hl: '#2f7bff' }], y: 260, size: 150, ...DARK }).o = { out: c('ואיך') - 0.15 };
-  K('hook', { words: [{ text: 'ולמה', at: c('ואיך') }, { text: 'כתום', at: c('בכתום'), slam: true, color: '#ffb35c' }, { text: 'בשקיעה?', at: c('שקיעה') }], y: 260, size: 130, shadow: '0 8px 40px rgba(60,20,0,.8), 0 2px 8px rgba(60,20,0,.7)' }).o = { out: c('כדי') - 0.15 };
+  K('hook', { words: [{ text: 'ולמה', at: c('ואיך') }, { text: 'כתום', at: c('בכתום'), slam: true, color: '#ffb35c' }, { text: 'בשקיעה?', at: c('שקיעה') }], y: 260, size: 130, shadow: '0 8px 40px rgba(60,20,0,.8), 0 2px 8px rgba(60,20,0,.7)' }).o = { out: c('קרן') - 0.3 };
   K('hook', { words: [{ text: 'קרן', at: c('קרן'), slam: true, color: '#fff4c2' }, { text: 'אור', at: c('אור', 2) }, { text: 'אחת', at: c('אחת'), hl: '#ffc93c' }], y: 230, size: 140 }).o = { out: SC.hook.D - 0.35 };
   X.path = ['שמש', 'אוויר', 'עין'].map((s, i) => chip(`${i + 1} · ${s}`, '#f7f4ea', '#0e1130', 56));
 }
@@ -116,7 +116,7 @@ function sHook(lt, D) { const c = (s, n = 0) => cue('hook', s, n); env('day');
   if (sn > 0) sky('blue', 'sunset', sn, V(0, lerp(0.35, 0.04, sn), -1), lerp(0.4, 1.4, sn), 0xffb070); else sky('blue', 'violet', vi, V(0.3, 0.45, -1), 0.5);
   if (space > 0) { const u = dome.material.uniforms; u.top.value.lerp(SKY.night[0], space); u.mid.value.lerp(SKY.night[1], space); u.bot.value.lerp(SKY.night[2], space); }
   hill.visible = true; hill.material.color.setHex(0x5f9a3e).lerp(C(0x3a2a40), sn * 0.6); stars.visible = space > 0.2; stars.material.opacity = space;
-  [cloud2, cloud3].forEach((cl, i) => { cl.visible = true; cl.position.set(i ? 14 : -12, 14 + i * 3, -34 - i * 6); cl.scale.setScalar(2.6); cl.rotation.y = lt * 0.02; });
+  [cloud2, cloud3].forEach((cl, i) => { cl.visible = space < 0.6; cl.position.set(i ? 14 : -12, 14 + i * 3 - space * 30, -34 - i * 6); cl.scale.setScalar(2.6); cl.rotation.y = lt * 0.02; });
   // camera: tilt up to the sky, drift, then rise toward the sun for the last beat
   const up = E.out(prog(lt, 0, 2.5)); const rise = E.inExpo(prog(lt, D - 2.4, 2.4));
   const p = V(Math.sin(lt * 0.05) * 1.2, lerp(0.4, 1.2, up), 9).lerp(V(0, 6, -20), rise * 0.5);
@@ -148,8 +148,8 @@ function sLight(lt, D) { const c = (s, n = 0) => cue('light', s, n); env('studio
   waves.violet.visible = wv > 0; waves.violet.userData.set({ x0: -6, x1: 6, amp: 0.55, wl: 1.6, phase: ph * 2, y: -1.9, reveal: vv, scale: wv });
   const d = cam(V(lerp(1.5, 0, wv), lerp(1.5, 0, wv), lerp(14, 13, wv)), V(lerp(-1, 0, wv), 0, 0)); hand(0.03, lt);
   place(X.prL, 960, 830); show(X.prL, prog(lt, c('מנסרה'), 0.4) * (1 - prog(lt, c('כל', 1) - 0.4, 0.3)));
-  at3(X.lw, V(0, 0.15, 0), prog(lt, c('לאדום'), 0.4) * (1 - prog(lt, D - 0.3, 0.3))); at3(X.sw, V(0, -3.0, 0), prog(lt, c('ולסגול'), 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
-  place(X.half, 960, 960); show(X.half, prog(lt, c('חצי'), 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
+  at3(X.lw, V(4.6, 1.95, 0), prog(lt, c('לאדום'), 0.4) * (1 - prog(lt, D - 0.3, 0.3))); at3(X.sw, V(4.6, -0.85, 0), prog(lt, c('ולסגול'), 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
+  place(X.half, 960, 1000); show(X.half, prog(lt, c('חצי'), 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
   return d;
 }
 // JOURNEY: the beam crosses space for eight minutes, enters the air, and meets the molecules
@@ -245,7 +245,7 @@ function sSun(lt, D) { const c = (s, n = 0) => cue('sun', s, n); env('lab'); sha
   specBars.forEach((b, i) => { const h = sol(b.userData.nm) / 1.58 * 3.3; const p = E.outExpo(prog(lt, 0.02 + i * 0.03, 0.7)); b.visible = true; b.scale.set(1, Math.max(0.001, h * p), 1); b.position.set((8 - i) * 0.5, -2 + h * p / 2, 0); b.castShadow = true; });
   const d = cam(V(lerp(-1.5, 0.5, E.inOut(prog(lt, 0, D))), 1.0, 10.5), V(0, -0.2, 0)); hand(0.02, lt);
   const hv = prog(lt, c('פחות') - 0.1, 0.4), hb = prog(lt, c('כחול') - 0.1, 0.4);
-  at3(X.lessV, V(3.9, 0.2, 0.5), hv); at3(X.moreB, V(1.8, 1.9, 0.5), hb);
+  at3(X.lessV, V(3.9, 0.2, 0.5), hv); at3(X.moreB, V(1.8, 1.0, 0.8), hb);
   place(X.cap, 960, 1000); show(X.cap, prog(lt, 0.6, 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
   return d;
 }
@@ -314,7 +314,7 @@ function sSunset(lt, D) { const c = (s, n = 0) => cue('sunset', s, n);
   env('dusk'); const lt2 = lt - c('הצהוב'); const sink = E.inOut(prog(lt, c('הצהוב') - 0.35, D));
   sky('sunset', 'sunset', 0, V(0, lerp(0.08, 0.0, sink), -1), 1.5, 0xffa050); sea.visible = true;
   sun.group.visible = true; sun.group.position.set(0, lerp(3.2, -0.6, sink), -60); sun.group.scale.setScalar(3.2); sun.core.material.color.setHex(0xffb05a);
-  refl.visible = true; refl.position.set(0, -1.1, -40); refl.scale.set(5, 0.6, 1); refl.material.opacity = 0.8;
+  refl.visible = true; refl.position.set(0, -1.15, -30); refl.scale.set(18, 2.2, 1); refl.material.opacity = 0.75 * (1 - sink * 0.5);
   [cloud2, cloud3].forEach((cl, i) => { cl.visible = true; cl.position.set(i ? 18 : -16, 7 + i * 2, -50); cl.scale.setScalar(3.0); });
   const d = cam(V(0, 0.6, 12 - sink * 1.5), V(0, lerp(2.2, 1.2, sink), -40), 42); hand(0.02, lt);
   place(X.volc, 960, 900); show(X.volc, prog(lt, c('ואחרי'), 0.4) * (1 - prog(lt, D - 0.3, 0.3)));
@@ -374,17 +374,22 @@ function sTips(lt, D) { const c = (s, n = 0) => cue('tips', s, n); env('room');
   glass.visible = true; glass.position.set(0, 0, 0);
   const milk = prog(lt, c('טיפות') - 0.2, 1.2); glass.userData.water.material.color.setHex(0xcfe6ff).lerp(C(0xf2f2ee), milk * 0.7); glass.userData.water.material.opacity = 0.55 + milk * 0.3;
   const sideOn = prog(lt, c('האירו') - 0.1, 0.5); const through = E.inOut(prog(lt, c('ועכשיו') - 0.2, 1.2));
-  ph.visible = sideOn > 0 || through > 0; const pp = V(3.2, 0.1, 0).lerp(V(0.2, 0.3, 3.2), through); ph.position.copy(pp);
-  ph.rotation.set(0, lerp(-Math.PI / 2, Math.PI, through), 0);
-  cone1.visible = sideOn > 0; const cpos = V(2.9, 0.15, 0).lerp(V(0.2, 0.3, 2.9), through); cone1.position.copy(cpos);
-  cone1.rotation.set(0, lerp(Math.PI, Math.PI / 2, through), 0); cone1.material.opacity = 0.14 * sideOn;
-  const blu = sideOn * (1 - through * 0.8); sideGlow.visible = true; sideGlow.position.set(0, -0.1, 0.4); sideGlow.material.opacity = blu * 0.55; glass.userData.water.material.emissiveIntensity = blu * 0.5;
-  const sp = prog(lt, c('הכתם') - 0.2, 0.6); spot.visible = true; spot.position.set(0, 0.4, -3.1); spot.material.opacity = sp * through;
+  ph.visible = sideOn > 0; const pp = V(2.6, 0.1, 0.2).lerp(V(-1.1, 0.35, 3.0), through); ph.position.copy(pp);
+  ph.rotation.set(0, lerp(-Math.PI / 2, Math.PI * 0.85, through), 0);
+  cone1.visible = false;
+  const blu = sideOn * (1 - through * 0.85); sideGlow.visible = true; sideGlow.position.set(0.2, -0.1, 0.5); sideGlow.material.opacity = blu * 0.7;
+  glass.userData.water.material.emissive.setHex(0x3d7bff); glass.userData.water.material.emissiveIntensity = blu * 1.1;
+  // side beam (white) while lit from the side; through-beam white before the glass, orange after it
+  raySet.visible = sideOn > 0 && through < 0.5; setBeam(raySet, V(2.4, 0.15, 0.2), V(0.9, 0.0, 0.1), 2.2); raySet.material.opacity = 0.35 * sideOn;
+  const bt = E.out(prog(lt, c('דרך') - 0.2, 0.8));
+  rayNoon.visible = through > 0.5; setBeam(rayNoon, V(-1.0, 0.35, 2.9), V(-1.0, 0.35, 2.9).lerp(V(0, 0.1, 0), bt), 2); rayNoon.material.opacity = 0.35;
+  raySet2.visible = through > 0.5 && bt > 0.9; setBeam(raySet2, V(0.1, 0.1, -0.2), V(1.7, 0.7, -3.1), 2.6); raySet2.material.opacity = 0.45;
+  const sp = prog(lt, c('הכתם') - 0.2, 0.6); spot.visible = true; spot.position.set(1.7, 0.7, -3.1); spot.material.opacity = sp * through;
   key.intensity = 0.35; sideGlow.scale.setScalar(3.6); spot.scale.setScalar(3.0);
   const d = cam(V(lerp(-2.5, -3.5, through), lerp(1.4, 1.8, through), lerp(7, 7.5, through)), V(0, lerp(0, 0.4, through), lerp(0, -1.4, through))); hand(0.02, lt);
   X.steps.forEach((el, i) => { place(el, 960 + (1 - i) * 420, 960); show(el, prog(lt, [c('מלאו'), c('חלב'), c('פנס')][i], 0.4) * (1 - prog(lt, c('ועכשיו') - 0.3, 0.3)), { y: 50 }); });
   at3(X.bluish, V(0, 1.6, 0), prog(lt, c('כחלחלים') - 0.2, 0.4) * (1 - prog(lt, c('ועכשיו'), 0.3)));
-  at3(X.orange, V(0, 1.7, -3.1), sp * through * (1 - prog(lt, c('עם') - 0.2, 0.3)));
+  at3(X.orange, V(1.7, 1.9, -3.1), sp * through * (1 - prog(lt, c('עם') - 0.2, 0.3)));
   place(X.tyn, 1500, 320); show(X.tyn, prog(lt, c('טינדל') - 0.2, 0.5) * (1 - prog(lt, D - 0.3, 0.3)), { s: 1 });
   return d;
 }
@@ -433,7 +438,7 @@ window.__render = (t) => {
   let cur = TL.scenes[0]; for (const s of TL.scenes) if (t >= s.start) cur = s; const lt = t - cur.start;
   roots.forEach(o => o.visible = false);
   sun.core.material.color.setHex(0xfff4c2); sun.halo.material.color.setHex(0xffd76a); sun.halo.material.opacity = 0.9; sun.group.scale.setScalar(1); planet.group.scale.setScalar(1); planet.atm.material.uniforms.k.value = 1;
-  key.position.set(3, 5, 4);
+  key.position.set(3, 5, 4); [rayNoon, raySet, raySet2].forEach(b => b.material.opacity = 0.9);
   allDom().forEach(e => { e.style.visibility = 'hidden'; });
   fade.style.opacity = 0; dust.visible = false;
   for (const [id, arr] of Object.entries(T)) arr.forEach(k => { if (id !== cur.id) k.update(-5); else { let sh = 0; for (const a of k.o?.shakeAt || []) sh = Math.max(sh, prog(lt, a, 0.08) * (1 - prog(lt, a + 0.1, 0.3))); k.update(lt, { out: k.o?.out ?? null, shake: sh }); } });

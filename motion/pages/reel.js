@@ -1,19 +1,19 @@
 import { THREE, PAL, makeStage, softSprite, KText, Label, E, prog, lerp, clamp, noise1, fadeBlack } from '../lib/core.js';
 import { makeOnion, makeCutFace, makeKnife, makeCellField, makeMolecule } from '../lib/assets.js';
 await document.fonts.load('900 100px Rubik'); await document.fonts.load('800 40px Rubik'); await document.fonts.ready;
-const S=makeStage({bloom:0.5});
+const S=makeStage({bloom:0.3});
 const {scene,camera,composer,bokeh,W,H}=S;
 // lights: key, rim, fill
-const key=new THREE.DirectionalLight(0xfff1e0,2.2);key.position.set(3,5,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;scene.add(key);
-const rim=new THREE.DirectionalLight(0x8fa8ff,3.0);rim.position.set(-4,2,-5);scene.add(rim);
+const key=new THREE.DirectionalLight(0xfff1e0,1.7);key.position.set(3,5,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;scene.add(key);
+const rim=new THREE.DirectionalLight(0x8fa8ff,2.4);rim.position.set(-4,2,-5);scene.add(rim);
 const fill=new THREE.HemisphereLight(0x8090ff,0x120a20,0.6);scene.add(fill);
 // floor (reflective dark)
-const floor=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshPhysicalMaterial({color:0x0b0d22,roughness:0.35,metalness:0.2,clearcoat:0.6}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.13;floor.receiveShadow=true;scene.add(floor);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.ShadowMaterial({opacity:0.55}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.13;floor.receiveShadow=true;scene.add(floor);
 // background bokeh dust
-const dustGeo=new THREE.BufferGeometry();const N=260;const dp=new Float32Array(N*3);let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const dustGeo=new THREE.BufferGeometry();const N=70;const dp=new Float32Array(N*3);let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
 for(let i=0;i<N;i++){dp[i*3]=(rnd()-0.5)*40;dp[i*3+1]=(rnd()-0.3)*18;dp[i*3+2]=-6-rnd()*25;}
 dustGeo.setAttribute('position',new THREE.BufferAttribute(dp,3));
-const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({map:softSprite('#7f8cff'),size:0.9,transparent:true,opacity:0.35,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dust);
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({map:softSprite('#7f8cff'),size:3.2,transparent:true,opacity:0.16,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dust);
 // onion + halves
 const onion=makeOnion();scene.add(onion.group);
 const leftHalf=new THREE.Group(),rightHalf=new THREE.Group();
@@ -71,7 +71,7 @@ window.__render=(t)=>{
     const whole=lt<2.55;onion.group.visible=whole;leftHalf.visible=rightHalf.visible=!whole;
     onion.group.rotation.y=0;onion.group.position.set(0,0,0);
     leftHalf.position.set(-split*0.9,0,0);leftHalf.rotation.z=split*0.06;
-    rightHalf.position.set(split*1.6,0,split*0.6);rightHalf.rotation.z=-split*0.12;
+    rightHalf.position.set(split*3.2,0,-split*2.5);rightHalf.rotation.z=-split*0.2;
     const kd=E.inOut(prog(lt,1.2,1.3));knife.position.set(-0.9,lerp(2.6,-0.9,kd),0);knife.rotation.set(0,Math.PI/2,lerp(-0.15,0,kd));
     knife.visible=lt<3.2;
     const orbit=E.inOut(prog(lt,0,6.5));

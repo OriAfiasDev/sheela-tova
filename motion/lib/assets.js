@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 export const ONION_PROFILE=[[0.0,-1.02],[0.18,-1.0],[0.42,-0.93],[0.72,-0.74],[0.93,-0.45],[1.0,-0.1],[0.96,0.22],[0.82,0.5],[0.6,0.74],[0.36,0.92],[0.18,1.08],[0.09,1.3],[0.05,1.52],[0.0,1.62]];
 function veinTexture(){
   const cv=document.createElement('canvas');cv.width=1024;cv.height=512;const g=cv.getContext('2d');
-  const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#e7c6ee');gr.addColorStop(0.18,'#c48ad6');gr.addColorStop(0.6,'#a86bc1');gr.addColorStop(1,'#d9b7c9');
+  const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#d7a9e6');gr.addColorStop(0.2,'#9b52b8');gr.addColorStop(0.6,'#7a3896');gr.addColorStop(1,'#b98aa8');
   g.fillStyle=gr;g.fillRect(0,0,1024,512);
   let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
   for(let i=0;i<90;i++){const x=rnd()*1024,w=1+rnd()*3;g.strokeStyle=`rgba(${90+rnd()*40},${40+rnd()*30},${110+rnd()*40},${0.25+rnd()*0.35})`;g.lineWidth=w;
@@ -15,7 +15,7 @@ function veinTexture(){
 export function makeOnion(){
   const pts=ONION_PROFILE.map(([r,y])=>new THREE.Vector2(r,y));
   const geo=new THREE.LatheGeometry(pts,160);
-  const mat=()=>new THREE.MeshPhysicalMaterial({map:veinTexture(),roughness:0.38,clearcoat:0.6,clearcoatRoughness:0.35,sheen:0.6,sheenColor:new THREE.Color(0xffd6ff),sheenRoughness:0.4,side:THREE.DoubleSide});
+  const mat=()=>new THREE.MeshPhysicalMaterial({map:veinTexture(),roughness:0.45,clearcoat:0.45,clearcoatRoughness:0.4,envMapIntensity:0.6,sheen:0.5,sheenColor:new THREE.Color(0xffd6ff),sheenRoughness:0.4,side:THREE.DoubleSide});
   const group=new THREE.Group();
   const whole=new THREE.Mesh(geo,mat());whole.castShadow=true;group.add(whole);
   // sprout and roots
@@ -52,10 +52,14 @@ export function makeKnife(){
   return g;
 }
 export function makeCellField(cols=14,rows=9){
-  const geo=new RoundedBoxGeometry(1,0.72,0.5,5,0.22);
-  const mat=new THREE.MeshPhysicalMaterial({color:0xb27dd0,roughness:0.3,clearcoat:1,clearcoatRoughness:0.25,transparent:true,opacity:0.78,sheen:0.5,sheenColor:new THREE.Color(0xffc8ff)});
+  const geo=new THREE.SphereGeometry(0.5,40,24); geo.scale(1.02,0.74,0.42);
+  const mat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.42,clearcoat:0.35,clearcoatRoughness:0.5,transparent:true,opacity:0.86,envMapIntensity:0.45,sheen:0.6,sheenColor:new THREE.Color(0xf2b8ff)});
   const inst=new THREE.InstancedMesh(geo,mat,cols*rows);const m=new THREE.Matrix4();let i=0;const centers=[];
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=(c-(cols-1)/2)*1.1+(r%2?0.55:0),y=(r-(rows-1)/2)*0.82;m.makeTranslation(x,y,0);inst.setMatrixAt(i++,m);centers.push(new THREE.Vector3(x,y,0));}
+  let s0=5;const rr=()=>{s0=(s0*16807)%2147483647;return s0/2147483647};const col=new THREE.Color();
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=(c-(cols-1)/2)*1.08+(r%2?0.54:0)+(rr()-0.5)*0.06,y=(r-(rows-1)/2)*0.8+(rr()-0.5)*0.05;
+    const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,0,(rr()-0.5)*0.25));const sc=0.94+rr()*0.12;
+    m.compose(new THREE.Vector3(x,y,(rr()-0.5)*0.08),q,new THREE.Vector3(sc,sc,1));inst.setMatrixAt(i,m);
+    col.setHSL(0.78+(rr()-0.5)*0.04,0.42+rr()*0.15,0.42+rr()*0.1);inst.setColorAt(i,col);i++;centers.push(new THREE.Vector3(x,y,0));}
   const vacMat=new THREE.MeshPhysicalMaterial({color:0xd7b5ea,roughness:0.15,clearcoat:1,transparent:true,opacity:0.55});
   const vac=new THREE.InstancedMesh(new THREE.SphereGeometry(0.2,24,16),vacMat,cols*rows);
   const mol=new THREE.InstancedMesh(new THREE.SphereGeometry(0.045,12,8),new THREE.MeshStandardMaterial({color:PAL.yel,emissive:PAL.yel,emissiveIntensity:0.8}),cols*rows*5);
@@ -70,9 +74,9 @@ const MOL=[["C",[-2.4,0.3,0]],["C",[-1.2,-0.4,0.15]],["C",[0.0,0.3,0]],["S",[1.3
  ["H",[-3.2,-0.2,0.7]],["H",[-2.6,1.2,-0.4]],["H",[-2.5,0.6,-1.0]],["H",[-1.2,-1.1,0.9]],["H",[-1.1,-0.9,-0.8]],["H",[0.0,1.3,0.2]]];
 const BONDS=[[0,1,1],[1,2,1],[2,3,2],[3,4,2],[0,5,1],[0,6,1],[0,7,1],[1,8,1],[1,9,1],[2,10,1]];
 export function makeMolecule(){
-  const col={C:0x3b4058,S:PAL.yel,O:PAL.coral,H:0xf2f2f8},rad={C:0.42,S:0.52,O:0.44,H:0.24};
+  const col={C:0x2c3047,S:0xf0b429,O:0xe85a5a,H:0xc9cfdf},rad={C:0.42,S:0.52,O:0.44,H:0.24};
   const g=new THREE.Group();const atoms=[];
-  for(const [el,p] of MOL){const m=new THREE.Mesh(new THREE.SphereGeometry(rad[el],48,32),new THREE.MeshPhysicalMaterial({color:col[el],roughness:0.22,clearcoat:1,clearcoatRoughness:0.1,metalness:0.05}));m.position.set(...p);m.castShadow=true;g.add(m);atoms.push({el,mesh:m});}
+  for(const [el,p] of MOL){const m=new THREE.Mesh(new THREE.SphereGeometry(rad[el],48,32),new THREE.MeshPhysicalMaterial({color:col[el],roughness:0.3,clearcoat:1,clearcoatRoughness:0.15,metalness:0.0,envMapIntensity:0.7}));m.position.set(...p);m.castShadow=true;g.add(m);atoms.push({el,mesh:m});}
   const bm=new THREE.MeshPhysicalMaterial({color:0xcfd5e6,roughness:0.3,metalness:0.3,clearcoat:1});
   for(const [a,b,order] of BONDS){const A=atoms[a].mesh.position,B=atoms[b].mesh.position;
     const dir=B.clone().sub(A);const len=dir.length();

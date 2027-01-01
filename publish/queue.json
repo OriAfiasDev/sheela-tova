@@ -6,13 +6,13 @@
   "entries": [
     {
       "id": "001-onion",
-      "status": "draft",
-      "publish_at": null,
+      "status": "ready",
+      "publish_at": "2027-01-01T19:00:00+02:00",
       "meta": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/001-onion/meta.json",
       "video": {
-        "url": null,
+        "url": "https://github.com/OriAfiasDev/sheela-tova/releases/download/render-ep001-v3/video.mp4",
         "max_mb": 200,
-        "note": "filled in when the final render is attached to a release"
+        "size_mb": 144
       }
     }
   ]

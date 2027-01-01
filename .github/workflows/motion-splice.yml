@@ -1,0 +1,32 @@
+name: motion-splice
+# Replace a stretch of a finished render with a re-rendered patch, then publish the result as a release.
+on:
+  workflow_dispatch:
+    inputs:
+      base: { description: "release tag of the full render, e.g. render-ep002-v1", required: true }
+      patch: { description: "release tag of the patch render, e.g. render-ep002-patch1", required: true }
+      start: { description: "patch start in seconds", required: true }
+      end: { description: "patch end in seconds", required: true }
+      audio: { description: "audio file in the repo", required: true }
+      out: { description: "name of the result, e.g. ep002-v2", required: true }
+permissions:
+  contents: write
+jobs:
+  splice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: splice
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -e
+          gh release download "${{ inputs.base }}" -p video.mp4 -O /tmp/base.mp4 -R ${{ github.repository }}
+          gh release download "${{ inputs.patch }}" -p video.mp4 -O /tmp/patch.mp4 -R ${{ github.repository }}
+          S=${{ inputs.start }}; E=${{ inputs.end }}
+          ffmpeg -y -v error -i /tmp/base.mp4 -i /tmp/patch.mp4 -i "${{ inputs.audio }}" -filter_complex \
+            "[0:v]trim=end=$S,setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[0:v]trim=start=$E,setpts=PTS-STARTPTS[c];[a][b][c]concat=n=3:v=1:a=0[v]" \
+            -map "[v]" -map 2:a -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest /tmp/video.mp4
+          ffprobe -v error -show_entries format=duration,size -of compact /tmp/video.mp4
+          gh release delete "render-${{ inputs.out }}" --yes --cleanup-tag -R ${{ github.repository }} 2>/dev/null || true
+          gh release create "render-${{ inputs.out }}" /tmp/video.mp4 --prerelease --target main --title "render ${{ inputs.out }}" --notes "${{ inputs.base }} with ${{ inputs.start }}-${{ inputs.end }} s replaced by ${{ inputs.patch }}" -R ${{ github.repository }}

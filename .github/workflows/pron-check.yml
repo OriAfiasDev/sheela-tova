@@ -21,6 +21,7 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: hf-wav2vec2-xlsr-53-espeak-cv-ft
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install "transformers>=4.40" huggingface_hub numpy
       - run: python tools/pron_check.py ${{ inputs.jobs }}

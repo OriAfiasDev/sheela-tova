@@ -29,7 +29,15 @@ async def main():
         outdir.mkdir(parents=True, exist_ok=True)
         for item in json.loads(job.read_text())["items"]:
             try:
-                await synth(item, outdir)
+                for attempt in range(3):
+                    try:
+                        await asyncio.wait_for(synth(item, outdir), timeout=150)
+                        break
+                    except asyncio.TimeoutError:
+                        (outdir / f"{item['name']}.mp3").unlink(missing_ok=True)
+                        print("timeout, retry", job.stem, item["name"], attempt + 1)
+                else:
+                    raise RuntimeError("voice service timed out 3 times")
                 print("ok", job.stem, item["name"])
             except Exception as e:
                 print("fail", job.stem, item["name"], e)

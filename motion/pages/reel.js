@@ -43,7 +43,7 @@ const tail=document.createElement('div');tail.style.cssText='position:absolute;w
 const qm=document.createElement('span');qm.textContent='?';bub.append(tail,qm);document.getElementById('ui').appendChild(bub);
 const labels=[new Label('פחמן',{bg:'#3b4058',fg:'#f7f4ea'}),new Label('גופרית'),new Label('חמצן',{bg:'#ff6b6b'})];
 const knifeLabel=new Label('פי 2 משיעול',{bg:'#ff6b6b',size:34});
-window.__duration=26;
+window.__duration=27.5;
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 function shot(t){ // returns which shot and local time
   if(t<6.5)return['s1',t];if(t<13)return['s2',t-6.5];if(t<19.5)return['s3',t-13];return['s4',t-19.5];
@@ -103,8 +103,8 @@ window.__render=(t)=>{
     mol.group.visible=lt<4.9;
     mol.group.rotation.set(0.25,Math.sin(lt*0.55)*0.55,0.05);mol.group.scale.setScalar(lerp(0.2,1,intro));mol.group.position.set(0,0,0);
     mol.group.updateMatrixWorld(true);const sp=sAtom.getWorldPosition(V(0,0,0));
-    const dive=E.inExpo(prog(lt,3.7,1.2));
-    const base=V(0,0.6,9);const tgt=sp.clone().add(V(0,0,0.62));
+    const dv0=prog(lt,3.5,1.38);const dive=dv0*dv0*dv0;
+    const base=V(0,0.6,9);const tgt=sp.clone().add(V(0,0.05,0.78));
     camera.position.copy(base.clone().lerp(tgt,dive));camera.lookAt(V(0,0,0).lerp(sp,Math.min(1,dive*1.6)));
     focus=camera.position.distanceTo(dive>0.3?sp:mol.group.position);
     const names=['C','S','O'];
@@ -118,7 +118,7 @@ window.__render=(t)=>{
     k4.update(lt,{shake:prog(lt,5.25,0.12)*(1-prog(lt,5.4,0.25))});
   } else { labels.forEach(l=>l.place(0,0,0)); k4.update(-1); bub.style.opacity=0; }
   if(bokeh){bokeh.uniforms.focus.value=focus;}
-  fadeBlack(t,[[0,0.6,-1],[25.2,0.8,1]]);
+  fadeBlack(t,[[0,0.6,-1],[26.6,0.8,1]]);
   composer.render();
 };
 window.__ready=true;

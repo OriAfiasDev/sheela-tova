@@ -52,7 +52,7 @@ jobs:
           fps=v.get('fps',30); n=round(v['duration']*fps); per=math.ceil(n/k)
           a=i*per; b=min(n,a+per)
           c={x:v[x] for x in ('page','width','height','fps','query') if x in v}
-          c.update(start=a/fps,count=max(0,b-a),out='seg.mp4',crf=14)
+          c.update(start=v.get('start',0)+a/fps,count=max(0,b-a),out='seg.mp4',crf=14)
           print(json.dumps(c))
           PY
           cat /tmp/chunk.json

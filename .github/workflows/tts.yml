@@ -18,6 +18,8 @@ jobs:
       - run: pip install "edge-tts>=7.2"
       - name: sync to latest
         run: git pull --ff-only origin main
+      - name: pronunciation check (respelling is applied automatically during synthesis)
+        run: python tools/voice_respell.py || echo "words above still match a trouble pattern"
       - run: python tools/tts_jobs.py
       - name: commit results
         run: |

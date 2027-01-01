@@ -1,7 +1,9 @@
 """Synthesize every job in tts/jobs/*.json that has no output yet.
 Job format: {"items":[{"name":"a","voice":"he-IL-HilaNeural","rate":"-5%","pitch":"+0Hz","text":"..."}]}
 Writes tts/out/<job>/<name>.mp3 and <name>.json (word timings)."""
-import asyncio, json, pathlib, edge_tts
+import asyncio, json, pathlib, sys, edge_tts
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from voice_respell import respell
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 async def synth(item, outdir):
     mp3 = outdir / f"{item['name']}.mp3"
@@ -9,9 +11,10 @@ async def synth(item, outdir):
         return
     kw = dict(rate=item.get("rate", "+0%"), pitch=item.get("pitch", "+0Hz"))
     try:
-        com = edge_tts.Communicate(item["text"], item["voice"], boundary="WordBoundary", **kw)
+        text = respell(item["text"]) if item.get("respell", True) else item["text"]
+        com = edge_tts.Communicate(text, item["voice"], boundary="WordBoundary", **kw)
     except TypeError:
-        com = edge_tts.Communicate(item["text"], item["voice"], **kw)
+        com = edge_tts.Communicate(text, item["voice"], **kw)
     words = []
     with open(mp3, "wb") as f:
         async for ch in com.stream():

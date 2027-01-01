@@ -30,8 +30,8 @@ const ENV={
 const LIGHT={lilac:1,lab:1,skin:1,sky:1};
 function env(n){const e=ENV[n];if(S.bloom)S.bloom.strength=LIGHT[n]?0.04:(n==='kitchen'?0.18:0.28);setBg(scene,...e.bg);key.color.setHex(e.key[0]);key.intensity=e.key[1];rim.color.setHex(e.rim[0]);rim.intensity=e.rim[1];
   hemi.color.setHex(e.hemi[0]);hemi.groundColor.setHex(e.hemi[1]);hemi.intensity=e.hemi[2];renderer.toneMappingExposure=e.exp;}
-function cam(p,l,fov=35){camera.position.copy(p);camera.lookAt(l);if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}return p.distanceTo(l);}
-function hand(amt=0.03,t=0){camera.position.x+=noise1(t*0.7,3)*amt;camera.position.y+=noise1(t*0.6,4)*amt;}
+function cam(p,l,fov=35){camera.position.copy(p);camera.lookAt(l);if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}camera.updateMatrixWorld(true);return p.distanceTo(l);}
+function hand(amt=0.03,t=0){camera.position.x+=noise1(t*0.7,3)*amt;camera.position.y+=noise1(t*0.6,4)*amt;camera.updateMatrixWorld(true);}
 // ---------- shared objects ----------
 const roots=[];const R=(o)=>{scene.add(o);roots.push(o);return o;};
 const shadowFloor=R(new THREE.Mesh(new THREE.CircleGeometry(14,64),new THREE.ShadowMaterial({opacity:0.5})));shadowFloor.rotation.x=-Math.PI/2;
@@ -237,7 +237,7 @@ function sMol(lt,D){const c=(s,n=0)=>cue('molecule',s,n);env('teal');
 // MIST: high-speed footage look
 {const c=(s,n=0)=>cue('mist',s,n);
  X.vf=div('left:0;top:0;width:1920px;height:1080px;transform:none',`<svg width="1920" height="1080" style="position:absolute;inset:0"><g stroke="#fff" stroke-width="5" fill="none" opacity=".85"><path d="M90 200V90H200M1720 90H1830V200M1830 880V990H1720M200 990H90V880"/></g><circle cx="140" cy="140" r="0" fill="#ff3b3b"/></svg><div style="position:absolute;top:118px;left:190px;color:#fff;font:800 40px Rubik;direction:rtl">● צילום מהיר</div><div id="fc" style="position:absolute;bottom:110px;left:150px;color:#fff;font:500 38px Rubik;direction:ltr"></div>`);
- K('mist',{words:[{text:'2025',at:c('אלפיים'),slam:true,color:'#ffc93c'},{text:'·',at:c('עשרים')},{text:'קורנל',at:c('קורנל')}],y:220,size:140}).o={out:c('הם')-0.2};
+ K('mist',{words:[{text:'2025',at:c('אלפיים'),slam:true,color:'#ffc93c'},{text:'·',at:c('עשרים')},{text:'קורנל',at:c('קורנל')}],y:150,size:120}).o={out:c('הם')-0.2};
  K('mist',{words:[{text:'כמו',at:c('כמו')},{text:'בלונים',at:c('בלונים'),hl:'#2ec4b6'}],y:200,size:120}).o={out:c('וברגע')};
  K('mist',{words:[{text:'ערפל',at:c('ערפל'),slam:true},{text:'של',at:c('של')},{text:'טיפות',at:c('טיפות'),color:'#b8f07a'}],y:200,size:130}).o={out:SC.mist.D-0.3};
 }
@@ -246,7 +246,7 @@ function sMist(lt,D){const c=(s,n=0)=>cue('mist',s,n);env('studio');board.visibl
   onion.group.visible=true;onion.group.position.set(0,0,0);onion.group.rotation.set(0,0.3,0);onion.group.scale.set(1+press*0.06,1-press*0.05,1+press*0.06);
   knife.visible=true;knife.scale.setScalar(1);knife.position.set(-1.6,lerp(2.6,1.05,press)-E.inOut(prog(lt,br,1.2))*0.9,0);knife.rotation.set(0,Math.PI/2,0.05);
   drops.visible=lt>br-0.1;spray(lt,br,V(0,1.0,0.1),{toward:V(0.2,0.6,0.9),push:2.2,slow:0.35,life:3.5});
-  cells.group.visible=lt>c('התאים')-0.3&&lt<br;if(cells.group.visible){const b=prog(lt,c('נדחסים'),1.4);cells.group.position.set(0,1.25,1.1);cells.group.scale.setScalar(0.16*(0.8+Math.sin(b*Math.PI)*0.25));cells.group.rotation.set(-1.2,0,0);}
+  cells.group.visible=lt>c('התאים')-0.3&&lt<br;if(cells.group.visible){const b=prog(lt,c('נדחסים'),1.4);cells.group.position.set(0.1,1.08,0.75);cells.group.scale.setScalar(0.055*(0.8+Math.sin(b*Math.PI)*0.35));cells.group.rotation.set(-0.5,0,0);}
   const d=cam(V(lerp(2.2,1.2,E.inOut(prog(lt,0,D))),lerp(0.4,1.1,E.inOut(prog(lt,c('התאים'),3))),lerp(5.5,3.6,E.inOut(prog(lt,0,D)))),V(0,0.9,0),30);
   X.vf.style.visibility='visible';X.vf.style.opacity=1;X.vf.querySelector('circle').setAttribute('r',Math.floor(lt*2)%2?0:16);
   X.vf.querySelector('#fc').textContent=`${String(Math.floor(lt*1000)).padStart(6,'0')}`;
@@ -320,7 +320,7 @@ function sTears(lt,D){const c=(s,n=0)=>cue('tears3',s,n);env('sky');
 function sTrap(lt,D){const c=(s,n=0)=>cue('trap',s,n);env('earth');soil.visible=true;shadowFloor.visible=true;shadowFloor.position.y=-1.04;
   onion.group.visible=true;onion.group.position.set(0,-0.05,0);onion.group.scale.setScalar(1);onion.group.rotation.set(0,lt*0.2,0);
   const bite=c('שנוגסים');teeth.visible=lt>bite-1.2&&lt<c('סכין')-0.1;const tz=E.outExpo(prog(lt,bite-1.2,0.8));
-  teeth.position.set(0,0.2,lerp(6,1.3,tz));teeth.rotation.set(0,Math.PI,0);teeth.scale.setScalar(0.8);
+  teeth.position.set(0,0.35,lerp(6,1.35,tz));teeth.rotation.set(0.6,Math.PI,0);teeth.scale.setScalar(0.85);
   const chomp=Math.abs(Math.sin(Math.max(0,lt-bite+0.2)*9))*(lt>bite-0.2&&lt<bite+0.9?1:0);teeth.children.forEach(j=>{j.position.y=j.userData.s*(0.9-chomp*0.55);});
   gas.visible=lt>c('משחרר')-0.3;gas.material.color.setHex(0xb8f07a);gas.material.emissive.setHex(0x7ac943);
   for(let i=0;i<gasN;i++){const gv=gasV[i];const tt=Math.max(0,lt-c('משחרר')+0.3-gv.d*0.3);const s=tt>0?(1-clamp(tt/3))*gv.s*1.5:0;_m.compose(V(gv.x*2+Math.sin(tt*2+gv.w)*0.6*tt,0.6+tt*1.0,0.8+gv.z*2+tt*0.8),_q,V(s,s,s));gas.setMatrixAt(i,_m);}gas.instanceMatrix.needsUpdate=true;
@@ -337,9 +337,9 @@ function sTrap(lt,D){const c=(s,n=0)=>cue('trap',s,n);env('earth');soil.visible=
 }
 function sTips(lt,D){const c=(s,n=0)=>cue('tips',s,n);env('kitchen');shadowFloor.visible=true;shadowFloor.position.y=-1.4;
   const ts=[c('סכין'),c('לחתוך'),c('בצל'),c('משקפי')];
-  cards.forEach((m,i)=>{m.visible=true;const p=E.outExpo(prog(lt,ts[i]-0.2,0.9));m.position.set((1.5-i)*2.15,lerp(-4,0,p),0);m.visible=p>0.01;m.rotation.set(0,lerp(Math.PI,0,E.back(prog(lt,ts[i]-0.2,1.0)))+Math.sin(lt+i)*0.05,0);
+  cards.forEach((m,i)=>{m.visible=true;const p=E.outExpo(prog(lt,ts[i]-0.2,0.9));m.position.set((1.5-i)*2.6,lerp(-4,0,p),0);m.visible=p>0.01;m.rotation.set(0,lerp(Math.PI,0,E.back(prog(lt,ts[i]-0.2,1.0)))+Math.sin(lt+i)*0.05,0);
     const act=i===3?prog(lt,ts[3],0.3):prog(lt,ts[i],0.3)*(1-prog(lt,ts[i+1],0.3));m.scale.setScalar(1+act*0.08);});
-  const d=cam(V(0,0.4,lerp(9.5,8.6,E.inOut(prog(lt,0,D)))),V(0,0,0));
+  const d=cam(V(0,0.3,lerp(11.5,10.6,E.inOut(prog(lt,0,D)))),V(0,0,0));
   return d;
 }
 // RECAP: four-step chain

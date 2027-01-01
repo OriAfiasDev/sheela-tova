@@ -90,14 +90,14 @@ export function makeTrophy(){
   const h2=h1.clone();h2.position.x=-0.72;h2.rotation.z=Math.PI/2;
   const g=new THREE.Group();g.add(m,h1,h2);return g;
 }
-export function textCard(lines,{w=1.8,h=2.3,bg='#f7f4ea',fg='#0e1130',accent='#ffc93c',icon=null}={}){
+export function textCard(lines,{w=2.2,h=2.8,bg='#f7f4ea',fg='#0e1130',accent='#ffc93c',icon=null}={}){
   const cv=document.createElement('canvas');cv.width=720;cv.height=920;const g=cv.getContext('2d');
   g.fillStyle=bg;g.fillRect(0,0,720,920);g.fillStyle=accent;g.fillRect(0,0,720,26);
   if(icon)icon(g,360,330);
   g.direction='rtl';g.textAlign='center';g.fillStyle=fg;
-  lines.forEach((l,i)=>{g.font=`${i?500:900} ${i?52:84}px Rubik`;g.fillText(l,360,650+i*80);});
+  lines.forEach((l,i)=>{g.font=`${i?700:900} ${i?60:104}px Rubik`;g.fillText(l,360,660+i*100);});
   const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
-  const box=new THREE.Mesh(new RoundedBoxGeometry(w,h,0.08,4,0.08),[0,1,2,3].map(()=>phys({color:bg,roughness:0.4})).concat([phys({map:t,roughness:0.35,clearcoat:0.3}),phys({color:bg,roughness:0.4})]));
+  const box=new THREE.Mesh(new RoundedBoxGeometry(w,h,0.08,4,0.08),[0,1,2,3].map(()=>phys({color:bg,roughness:0.4})).concat([new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:0.55,roughness:0.5}),phys({color:bg,roughness:0.4})]));
   box.castShadow=true;return box;
 }
 export const ICONS={

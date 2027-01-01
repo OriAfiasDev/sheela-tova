@@ -1,0 +1,4590 @@
+{
+ "00-hook": [
+  {
+   "w": "הַבָּצָל",
+   "t": 0.1,
+   "exp": "aaa",
+   "got": "eea",
+   "ph": "h ɛ b ɛ ts aː",
+   "flag": false
+  },
+  {
+   "w": "יוֹרֶה",
+   "t": 0.69,
+   "exp": "oe",
+   "got": "ioe",
+   "ph": "l i o r e",
+   "flag": false
+  },
+  {
+   "w": "עֲלֵיכֶם",
+   "t": 0.98,
+   "exp": "aee",
+   "got": "eaee",
+   "ph": "e a l e x e m",
+   "flag": false
+  },
+  {
+   "w": "מַמָּשׁ",
+   "t": 1.58,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "m a m a ʃ",
+   "flag": false
+  },
+  {
+   "w": "כְּשֶׁאַתֶּם",
+   "t": 3.15,
+   "exp": "eae",
+   "got": "aee",
+   "ph": "k ʃ a t e ɛ",
+   "flag": false
+  },
+  {
+   "w": "חוֹתְכִים",
+   "t": 3.76,
+   "exp": "oi",
+   "got": "eoi",
+   "ph": "ɛ m x o t ʁ i",
+   "flag": false
+  },
+  {
+   "w": "בָּצָל",
+   "t": 4.08,
+   "exp": "aa",
+   "got": "iea",
+   "ph": "i m b e ts a l",
+   "flag": true
+  },
+  {
+   "w": "הוּא",
+   "t": 4.82,
+   "exp": "u",
+   "got": "",
+   "ph": "v",
+   "flag": false
+  },
+  {
+   "w": "מְשַׁגֵּר",
+   "t": 4.94,
+   "exp": "ae",
+   "got": "uiee",
+   "ph": "v u m i ʃ ɛ ɡ ɛ",
+   "flag": true
+  },
+  {
+   "w": "אֲלֵיכֶם",
+   "t": 5.39,
+   "exp": "aee",
+   "got": "aee",
+   "ph": "r a l e x ɛ",
+   "flag": false
+  },
+  {
+   "w": "עֲרָפֶל",
+   "t": 5.76,
+   "exp": "aae",
+   "got": "ae",
+   "ph": "m a r ə f ɛ",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 6.13,
+   "exp": "e",
+   "got": "e",
+   "ph": "l ʃ e",
+   "flag": false
+  },
+  {
+   "w": "טִפּוֹת",
+   "t": 6.26,
+   "exp": "io",
+   "got": "eio",
+   "ph": "e l t iː p o",
+   "flag": false
+  },
+  {
+   "w": "זְעִירוֹת",
+   "t": 6.58,
+   "exp": "io",
+   "got": "o",
+   "ph": "t z r o t",
+   "flag": false
+  },
+  {
+   "w": "בִּמְהִירוּת",
+   "t": 7.44,
+   "exp": "iiu",
+   "got": "iiu",
+   "ph": "b i m iː r u",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 7.89,
+   "exp": "e",
+   "got": "e",
+   "ph": "tʃ e",
+   "flag": false
+  },
+  {
+   "w": "עַד",
+   "t": 8.01,
+   "exp": "a",
+   "got": "ea",
+   "ph": "e l a",
+   "flag": false
+  },
+  {
+   "w": "אַרְבָּעִים",
+   "t": 8.18,
+   "exp": "aai",
+   "got": "i",
+   "ph": "d r b aɪ iː",
+   "flag": false
+  },
+  {
+   "w": "מֶטֶר",
+   "t": 8.49,
+   "exp": "ee",
+   "got": "iee",
+   "ph": "iː m e t ɛ",
+   "flag": false
+  },
+  {
+   "w": "בַּשְּׁנִיָּה",
+   "t": 8.75,
+   "exp": "aia",
+   "got": "eei",
+   "ph": "ɛ b e ʃ n iː",
+   "flag": true
+  },
+  {
+   "w": "זֶה",
+   "t": 9.3,
+   "exp": "e",
+   "got": "e",
+   "ph": "z e",
+   "flag": false
+  },
+  {
+   "w": "פִּי",
+   "t": 9.48,
+   "exp": "i",
+   "got": "ei",
+   "ph": "e p i",
+   "flag": false
+  },
+  {
+   "w": "שְׁנַיִם",
+   "t": 9.63,
+   "exp": "ai",
+   "got": "ia",
+   "ph": "i ʃ a n aɪ",
+   "flag": true
+  },
+  {
+   "w": "מִמְּהִירוּת",
+   "t": 10.0,
+   "exp": "iiu",
+   "got": "iiu",
+   "ph": "m i m iː r u",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 10.38,
+   "exp": "e",
+   "got": "ue",
+   "ph": "u tʃ e",
+   "flag": false
+  },
+  {
+   "w": "שִׁעוּל",
+   "t": 10.5,
+   "exp": "iu",
+   "got": "eiu",
+   "ph": "e ʃ i u l",
+   "flag": false
+  },
+  {
+   "w": "וְאַחֲרֵי",
+   "t": 10.96,
+   "exp": "aae",
+   "got": "eae",
+   "ph": "l v ɛ x ɑ r e",
+   "flag": false
+  },
+  {
+   "w": "כַּמָּה",
+   "t": 11.73,
+   "exp": "aa",
+   "got": "eaa",
+   "ph": "e k a m a",
+   "flag": false
+  },
+  {
+   "w": "שְׁנִיּוֹת",
+   "t": 11.99,
+   "exp": "io",
+   "got": "aio",
+   "ph": "a ʃ n i o t",
+   "flag": false
+  },
+  {
+   "w": "דְּמָעוֹת",
+   "t": 12.77,
+   "exp": "ao",
+   "got": "eao",
+   "ph": "d e m a o t",
+   "flag": true
+  },
+  {
+   "w": "אֲבָל",
+   "t": 13.47,
+   "exp": "aa",
+   "got": "a",
+   "ph": "a v",
+   "flag": false
+  },
+  {
+   "w": "אֵיךְ",
+   "t": 13.63,
+   "exp": "e",
+   "got": "ee",
+   "ph": "v ɛ l ɛ",
+   "flag": false
+  },
+  {
+   "w": "בְּדִיּוּק",
+   "t": 13.79,
+   "exp": "iu",
+   "got": "eiu",
+   "ph": "x b e d iː uː",
+   "flag": false
+  },
+  {
+   "w": "יָרָק",
+   "t": 14.17,
+   "exp": "aa",
+   "got": "ia",
+   "ph": "k iː ʁ a",
+   "flag": false
+  },
+  {
+   "w": "אֶחָד",
+   "t": 14.45,
+   "exp": "ea",
+   "got": "ea",
+   "ph": "ɡ e x a",
+   "flag": false
+  },
+  {
+   "w": "מַצְלִיחַ",
+   "t": 14.71,
+   "exp": "aia",
+   "got": "aea",
+   "ph": "d m a ts l eː a",
+   "flag": false
+  },
+  {
+   "w": "לִגְרוֹם",
+   "t": 15.14,
+   "exp": "io",
+   "got": "io",
+   "ph": "x l i ɡ r o",
+   "flag": false
+  },
+  {
+   "w": "לָנוּ",
+   "t": 15.43,
+   "exp": "au",
+   "got": "e",
+   "ph": "m n e n",
+   "flag": true
+  },
+  {
+   "w": "לִבְכּוֹת",
+   "t": 15.61,
+   "exp": "io",
+   "got": "uio",
+   "ph": "n u l i f k o",
+   "flag": false
+  },
+  {
+   "w": "מִמֶּרְחָק",
+   "t": 15.98,
+   "exp": "iea",
+   "got": "iea",
+   "ph": "t m i m e l x a",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 16.41,
+   "exp": "e",
+   "got": "",
+   "ph": "k ʃ",
+   "flag": false
+  },
+  {
+   "w": "חֲצִי",
+   "t": 16.53,
+   "exp": "ai",
+   "got": "ea",
+   "ph": "ʃ e x a ts",
+   "flag": true
+  },
+  {
+   "w": "מֶטֶר",
+   "t": 16.82,
+   "exp": "ee",
+   "got": "iee",
+   "ph": "i m e t e",
+   "flag": false
+  },
+  {
+   "w": "הַתְּשׁוּבָה",
+   "t": 18.14,
+   "exp": "aua",
+   "got": "au",
+   "ph": "h a t ə ʃ uː v",
+   "flag": false
+  },
+  {
+   "w": "הִיא",
+   "t": 18.77,
+   "exp": "i",
+   "got": "a",
+   "ph": "a h",
+   "flag": false
+  },
+  {
+   "w": "שַׁרְשֶׁרֶת",
+   "t": 18.9,
+   "exp": "aee",
+   "got": "ioee",
+   "ph": "h iː ɔ l ʃ e r e",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 19.4,
+   "exp": "e",
+   "got": "e",
+   "ph": "e tʃ",
+   "flag": false
+  },
+  {
+   "w": "אַרְבָּעָה",
+   "t": 19.51,
+   "exp": "aaa",
+   "got": "oea",
+   "ph": "l ɔ r b ɛ a",
+   "flag": true
+  },
+  {
+   "w": "צְעָדִים",
+   "t": 19.86,
+   "exp": "ai",
+   "got": "aei",
+   "ph": "a ts e d iː m",
+   "flag": false
+  },
+  {
+   "w": "וְחֵלֶק",
+   "t": 20.84,
+   "exp": "ee",
+   "got": "eee",
+   "ph": "v e x e l ɛ",
+   "flag": false
+  },
+  {
+   "w": "מֵהֶם",
+   "t": 21.26,
+   "exp": "ee",
+   "got": "ee",
+   "ph": "k m e h ɛ",
+   "flag": false
+  },
+  {
+   "w": "הִתְגַּלּוּ",
+   "t": 21.5,
+   "exp": "iau",
+   "got": "eiau",
+   "ph": "ɛ m h i t ɡ a l uː",
+   "flag": false
+  },
+  {
+   "w": "רַק",
+   "t": 22.01,
+   "exp": "a",
+   "got": "ua",
+   "ph": "uː r a",
+   "flag": false
+  },
+  {
+   "w": "בַּשָּׁנִים",
+   "t": 22.24,
+   "exp": "aai",
+   "got": "aei",
+   "ph": "k b a ʃ e n i",
+   "flag": false
+  },
+  {
+   "w": "הָאַחֲרוֹנוֹת",
+   "t": 22.65,
+   "exp": "aaaoo",
+   "got": "iaaoo",
+   "ph": "i m a x a r o n o t",
+   "flag": false
+  }
+ ],
+ "01-zoom": [
+  {
+   "w": "כְּדֵי",
+   "t": 0.1,
+   "exp": "e",
+   "got": "e",
+   "ph": "k d eː",
+   "flag": false
+  },
+  {
+   "w": "לְהָבִין",
+   "t": 0.46,
+   "exp": "ai",
+   "got": "eai",
+   "ph": "eː l a v i",
+   "flag": false
+  },
+  {
+   "w": "אֶת",
+   "t": 0.81,
+   "exp": "e",
+   "got": "e",
+   "ph": "n e",
+   "flag": false
+  },
+  {
+   "w": "זֶה",
+   "t": 0.92,
+   "exp": "e",
+   "got": "ee",
+   "ph": "e z e",
+   "flag": false
+  },
+  {
+   "w": "צָרִיךְ",
+   "t": 1.49,
+   "exp": "ai",
+   "got": "i",
+   "ph": "ts ə r i",
+   "flag": false
+  },
+  {
+   "w": "לְהִכָּנֵס",
+   "t": 1.82,
+   "exp": "iae",
+   "got": "iae",
+   "ph": "x l i k a n ɛ s",
+   "flag": false
+  },
+  {
+   "w": "לְתוֹךְ",
+   "t": 2.31,
+   "exp": "o",
+   "got": "eo",
+   "ph": "s l e t o",
+   "flag": false
+  },
+  {
+   "w": "הַבָּצָל",
+   "t": 2.55,
+   "exp": "aaa",
+   "got": "oa",
+   "ph": "x o b ts a l",
+   "flag": true
+  },
+  {
+   "w": "מַמָּשׁ",
+   "t": 3.19,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "m a m a ʃ",
+   "flag": false
+  },
+  {
+   "w": "לְתוֹךְ",
+   "t": 3.66,
+   "exp": "o",
+   "got": "o",
+   "ph": "ʃ t o",
+   "flag": false
+  },
+  {
+   "w": "הַתָּאִים",
+   "t": 3.9,
+   "exp": "aai",
+   "got": "aei",
+   "ph": "x a t ɛ ɾ iː",
+   "flag": false
+  },
+  {
+   "w": "שֶׁלּוֹ",
+   "t": 4.3,
+   "exp": "eo",
+   "got": "eo",
+   "ph": "m ʃ e l o",
+   "flag": false
+  }
+ ],
+ "02-cell": [
+  {
+   "w": "כָּל",
+   "t": 0.1,
+   "exp": "a",
+   "got": "a",
+   "ph": "k a",
+   "flag": false
+  },
+  {
+   "w": "תָּא",
+   "t": 0.42,
+   "exp": "a",
+   "got": "a",
+   "ph": "l t a",
+   "flag": false
+  },
+  {
+   "w": "בַּבָּצָל",
+   "t": 0.62,
+   "exp": "aaa",
+   "got": "aea",
+   "ph": "a b ə b e ts a l",
+   "flag": false
+  },
+  {
+   "w": "הוּא",
+   "t": 1.17,
+   "exp": "u",
+   "got": "u",
+   "ph": "l h u",
+   "flag": false
+  },
+  {
+   "w": "כְּמוֹ",
+   "t": 1.5,
+   "exp": "o",
+   "got": "uo",
+   "ph": "u k m ɔ",
+   "flag": false
+  },
+  {
+   "w": "עֶרְכַּת",
+   "t": 1.75,
+   "exp": "ea",
+   "got": "oea",
+   "ph": "ɔ r e k a",
+   "flag": false
+  },
+  {
+   "w": "כִּימְיָה",
+   "t": 2.15,
+   "exp": "ia",
+   "got": "iia",
+   "ph": "t k iː m i a",
+   "flag": false
+  },
+  {
+   "w": "עִם",
+   "t": 2.64,
+   "exp": "i",
+   "got": "i",
+   "ph": "iː m",
+   "flag": false
+  },
+  {
+   "w": "שְׁנֵי",
+   "t": 2.84,
+   "exp": "e",
+   "got": "e",
+   "ph": "m ʃ n eː",
+   "flag": false
+  },
+  {
+   "w": "תָּאִים",
+   "t": 3.12,
+   "exp": "ai",
+   "got": "ai",
+   "ph": "t a iː",
+   "flag": false
+  },
+  {
+   "w": "נִפְרָדִים",
+   "t": 3.4,
+   "exp": "iai",
+   "got": "oi",
+   "ph": "m f ɔ d iː m",
+   "flag": false
+  },
+  {
+   "w": "בַּצַּד",
+   "t": 4.94,
+   "exp": "aa",
+   "got": "ea",
+   "ph": "b e ts a",
+   "flag": false
+  },
+  {
+   "w": "אֶחָד",
+   "t": 5.28,
+   "exp": "ea",
+   "got": "ea",
+   "ph": "l e x a",
+   "flag": false
+  },
+  {
+   "w": "יֵשׁ",
+   "t": 5.6,
+   "exp": "e",
+   "got": "ie",
+   "ph": "l i e",
+   "flag": false
+  },
+  {
+   "w": "חוֹמֶר",
+   "t": 5.79,
+   "exp": "oe",
+   "got": "oe",
+   "ph": "ʃ x o m e",
+   "flag": false
+  },
+  {
+   "w": "שֶׁמֵּכִיל",
+   "t": 6.19,
+   "exp": "eei",
+   "got": "ei",
+   "ph": "ʃ ə m e x i",
+   "flag": false
+  },
+  {
+   "w": "גָּפְרִית",
+   "t": 6.63,
+   "exp": "ai",
+   "got": "ei",
+   "ph": "l ɡ ɛ r iː t",
+   "flag": false
+  },
+  {
+   "w": "בַּצַּד",
+   "t": 8.21,
+   "exp": "aa",
+   "got": "ea",
+   "ph": "b ɛ ts a",
+   "flag": false
+  },
+  {
+   "w": "הַשֵּׁנִי",
+   "t": 8.6,
+   "exp": "aei",
+   "got": "aae",
+   "ph": "a l a ʃ e n",
+   "flag": false
+  },
+  {
+   "w": "יֵשׁ",
+   "t": 8.97,
+   "exp": "e",
+   "got": "ie",
+   "ph": "n iː e",
+   "flag": false
+  },
+  {
+   "w": "אַנְזִים",
+   "t": 9.16,
+   "exp": "ai",
+   "got": "i",
+   "ph": "ʃ ə n z i m",
+   "flag": false
+  },
+  {
+   "w": "מֵעֵין",
+   "t": 10.06,
+   "exp": "ee",
+   "got": "ee",
+   "ph": "m ɛ eː",
+   "flag": false
+  },
+  {
+   "w": "מִסְפָּרַיִם",
+   "t": 10.36,
+   "exp": "iaai",
+   "got": "i",
+   "ph": "n m i s b ə r aɪ",
+   "flag": false
+  },
+  {
+   "w": "זְעִירִים",
+   "t": 10.87,
+   "exp": "ii",
+   "got": "eii",
+   "ph": "m z e iː r iː m",
+   "flag": false
+  },
+  {
+   "w": "שֶׁחוֹתְכִים",
+   "t": 11.35,
+   "exp": "eoi",
+   "got": "ioi",
+   "ph": "m ɪ ʃ ə x o t i",
+   "flag": false
+  },
+  {
+   "w": "חֳמָרִים",
+   "t": 11.85,
+   "exp": "oai",
+   "got": "ioi",
+   "ph": "i m x o m r iː",
+   "flag": true
+  },
+  {
+   "w": "אֲחֵרִים",
+   "t": 12.26,
+   "exp": "aei",
+   "got": "ai",
+   "ph": "m a x ə r i m",
+   "flag": false
+  },
+  {
+   "w": "כָּל",
+   "t": 13.72,
+   "exp": "a",
+   "got": "a",
+   "ph": "k a",
+   "flag": false
+  },
+  {
+   "w": "עוֹד",
+   "t": 14.09,
+   "exp": "o",
+   "got": "o",
+   "ph": "l ɔ",
+   "flag": false
+  },
+  {
+   "w": "הַתָּא",
+   "t": 14.34,
+   "exp": "aa",
+   "got": "ea",
+   "ph": "d t e a",
+   "flag": false
+  },
+  {
+   "w": "שָׁלֵם",
+   "t": 14.67,
+   "exp": "ae",
+   "got": "aee",
+   "ph": "a ʃ e l e m",
+   "flag": false
+  },
+  {
+   "w": "הַשְּׁנַיִם",
+   "t": 15.52,
+   "exp": "aai",
+   "got": "a",
+   "ph": "h a ʃ n aɪ",
+   "flag": false
+  },
+  {
+   "w": "לֹא",
+   "t": 16.04,
+   "exp": "o",
+   "got": "",
+   "ph": "m l",
+   "flag": false
+  },
+  {
+   "w": "נִפְגָּשִׁים",
+   "t": 16.15,
+   "exp": "iai",
+   "got": "oiei",
+   "ph": "l o n i f ɡ eː ʃ iː",
+   "flag": false
+  },
+  {
+   "w": "זֶה",
+   "t": 17.81,
+   "exp": "e",
+   "got": "",
+   "ph": "z",
+   "flag": false
+  },
+  {
+   "w": "כְּמוֹ",
+   "t": 18.07,
+   "exp": "o",
+   "got": "e",
+   "ph": "ɛ k m",
+   "flag": false
+  },
+  {
+   "w": "דֶּבֶק",
+   "t": 18.26,
+   "exp": "ee",
+   "got": "oeee",
+   "ph": "m o d e ɛ v ɛ",
+   "flag": true
+  },
+  {
+   "w": "שֶׁל",
+   "t": 18.66,
+   "exp": "e",
+   "got": "",
+   "ph": "k ʃ ə",
+   "flag": false
+  },
+  {
+   "w": "שְׁתֵּי",
+   "t": 18.8,
+   "exp": "e",
+   "got": "e",
+   "ph": "ə l ʃ t eː",
+   "flag": false
+  },
+  {
+   "w": "שְׁפוֹפָרוֹת",
+   "t": 19.08,
+   "exp": "oao",
+   "got": "uoo",
+   "ph": "ʃ f ʊ f ɔ r o t",
+   "flag": true
+  },
+  {
+   "w": "כָּל",
+   "t": 20.14,
+   "exp": "a",
+   "got": "a",
+   "ph": "k a",
+   "flag": false
+  },
+  {
+   "w": "אַחַת",
+   "t": 20.34,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "a l a x",
+   "flag": false
+  },
+  {
+   "w": "לְבַד",
+   "t": 20.62,
+   "exp": "a",
+   "got": "e",
+   "ph": "t l ə v ɛ",
+   "flag": false
+  },
+  {
+   "w": "לֹא",
+   "t": 20.88,
+   "exp": "o",
+   "got": "",
+   "ph": "d l",
+   "flag": false
+  },
+  {
+   "w": "עוֹשָׂה",
+   "t": 21.01,
+   "exp": "oa",
+   "got": "oa",
+   "ph": "l oː s a",
+   "flag": false
+  },
+  {
+   "w": "כְּלוּם",
+   "t": 21.25,
+   "exp": "u",
+   "got": "au",
+   "ph": "a k l u m",
+   "flag": false
+  },
+  {
+   "w": "וּבָרֶגַע",
+   "t": 22.0,
+   "exp": "uaea",
+   "got": "ue",
+   "ph": "u v ə r ɛ ɡ",
+   "flag": false
+  },
+  {
+   "w": "שֶׁמְּעַרְבְּבִים",
+   "t": 22.52,
+   "exp": "eai",
+   "got": "aeaei",
+   "ph": "ɡ a ʃ e m a l b e v i m",
+   "flag": false
+  },
+  {
+   "w": "מַשֶּׁהוּ",
+   "t": 23.6,
+   "exp": "aeu",
+   "got": "a",
+   "ph": "m a ʃ",
+   "flag": false
+  },
+  {
+   "w": "מַתְחִיל",
+   "t": 23.91,
+   "exp": "ai",
+   "got": "uai",
+   "ph": "uː m a t x i",
+   "flag": false
+  },
+  {
+   "w": "לִקְרוֹת",
+   "t": 24.22,
+   "exp": "io",
+   "got": "iio",
+   "ph": "i l i k o t",
+   "flag": false
+  }
+ ],
+ "03-knife": [
+  {
+   "w": "וְאָז",
+   "t": 0.13,
+   "exp": "a",
+   "got": "ea",
+   "ph": "v ɛ ɾ a z",
+   "flag": false
+  },
+  {
+   "w": "מַגִּיעָה",
+   "t": 0.48,
+   "exp": "aia",
+   "got": "aea",
+   "ph": "z m a ɡ eː a",
+   "flag": false
+  },
+  {
+   "w": "הַסַּכִּין",
+   "t": 0.98,
+   "exp": "aai",
+   "got": "aai",
+   "ph": "a h s a k iː n",
+   "flag": false
+  },
+  {
+   "w": "הִיא",
+   "t": 2.54,
+   "exp": "i",
+   "got": "i",
+   "ph": "h iː",
+   "flag": false
+  },
+  {
+   "w": "קוֹרַעַת",
+   "t": 2.72,
+   "exp": "oaa",
+   "got": "iua",
+   "ph": "iː k u r aː",
+   "flag": false
+  },
+  {
+   "w": "אֶת",
+   "t": 3.11,
+   "exp": "e",
+   "got": "",
+   "ph": "t ə",
+   "flag": false
+  },
+  {
+   "w": "הַקִּירוֹת",
+   "t": 3.19,
+   "exp": "aio",
+   "got": "eo",
+   "ph": "ə t k eː r o t",
+   "flag": false
+  },
+  {
+   "w": "הַחוֹמֶר",
+   "t": 4.09,
+   "exp": "aoe",
+   "got": "aoe",
+   "ph": "h a x oː m eː",
+   "flag": false
+  },
+  {
+   "w": "וְהָאַנְזִים",
+   "t": 4.6,
+   "exp": "aai",
+   "got": "ei",
+   "ph": "v e h aɪ n z iː",
+   "flag": false
+  },
+  {
+   "w": "נִפְגָּשִׁים",
+   "t": 5.09,
+   "exp": "iai",
+   "got": "iei",
+   "ph": "m f i ɡ ɛ ʃ iː m",
+   "flag": false
+  },
+  {
+   "w": "וְתוֹךְ",
+   "t": 6.22,
+   "exp": "o",
+   "got": "io",
+   "ph": "v ɪ ɾ t ɔ",
+   "flag": false
+  },
+  {
+   "w": "שַׁבְרִיר",
+   "t": 6.52,
+   "exp": "ai",
+   "got": "i",
+   "ph": "x ʃ ə v r iː",
+   "flag": false
+  },
+  {
+   "w": "שְׁנִיָּה",
+   "t": 6.9,
+   "exp": "ia",
+   "got": "ia",
+   "ph": "ʁ ʃ ə n iː aː",
+   "flag": false
+  },
+  {
+   "w": "הַמִּסְפָּרַיִם",
+   "t": 7.32,
+   "exp": "aiaai",
+   "got": "ai",
+   "ph": "aː m iː s b ə r aɪ",
+   "flag": false
+  },
+  {
+   "w": "חוֹתְכִים",
+   "t": 7.93,
+   "exp": "oi",
+   "got": "oi",
+   "ph": "m x o t ʁ iː",
+   "flag": false
+  },
+  {
+   "w": "אֶת",
+   "t": 8.3,
+   "exp": "e",
+   "got": "ii",
+   "ph": "iː m i",
+   "flag": true
+  },
+  {
+   "w": "הַחוֹמֶר",
+   "t": 8.38,
+   "exp": "aoe",
+   "got": "ioe",
+   "ph": "i t ə x o m ɛ",
+   "flag": false
+  },
+  {
+   "w": "וְנוֹצָר",
+   "t": 9.28,
+   "exp": "oa",
+   "got": "eoa",
+   "ph": "v e n o ts a",
+   "flag": true
+  },
+  {
+   "w": "חוֹמֶר",
+   "t": 9.77,
+   "exp": "oe",
+   "got": "oe",
+   "ph": "l x o m eː",
+   "flag": false
+  },
+  {
+   "w": "בֵּינַיִם",
+   "t": 10.14,
+   "exp": "eai",
+   "got": "",
+   "ph": "l b aɪ n aɪ",
+   "flag": true
+  },
+  {
+   "w": "חָדָשׁ",
+   "t": 10.55,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "m x a d a ʃ",
+   "flag": false
+  }
+ ],
+ "04-enzyme2": [
+  {
+   "w": "בְּמֶשֶׁךְ",
+   "t": 0.1,
+   "exp": "ee",
+   "got": "eee",
+   "ph": "b e m ɛ ʃ e",
+   "flag": false
+  },
+  {
+   "w": "שָׁנִים",
+   "t": 0.56,
+   "exp": "ai",
+   "got": "eei",
+   "ph": "e ʁ ʃ e n iː m",
+   "flag": true
+  },
+  {
+   "w": "חָשְׁבוּ",
+   "t": 0.92,
+   "exp": "au",
+   "got": "u",
+   "ph": "m x ə ʃ v u",
+   "flag": false
+  },
+  {
+   "w": "שֶׁזֶּה",
+   "t": 1.29,
+   "exp": "ee",
+   "got": "u",
+   "ph": "u ə z",
+   "flag": true
+  },
+  {
+   "w": "הַסּוֹף",
+   "t": 1.55,
+   "exp": "ao",
+   "got": "eo",
+   "ph": "z ɛ s o f",
+   "flag": false
+  },
+  {
+   "w": "וְשֶׁמִּכָּאן",
+   "t": 2.49,
+   "exp": "eia",
+   "got": "eeia",
+   "ph": "v e ʃ e m i k a",
+   "flag": false
+  },
+  {
+   "w": "הַחוֹמֶר",
+   "t": 3.05,
+   "exp": "aoe",
+   "got": "aoe",
+   "ph": "n a x o m e",
+   "flag": false
+  },
+  {
+   "w": "הוֹפֵךְ",
+   "t": 3.48,
+   "exp": "oe",
+   "got": "oe",
+   "ph": "l h o f e x",
+   "flag": false
+  },
+  {
+   "w": "לְבַד",
+   "t": 3.85,
+   "exp": "a",
+   "got": "ea",
+   "ph": "x l e v a",
+   "flag": false
+  },
+  {
+   "w": "לַגַּז",
+   "t": 4.13,
+   "exp": "aa",
+   "got": "ee",
+   "ph": "d l e ɡ ɛ",
+   "flag": true
+  },
+  {
+   "w": "הַמְּדַמֵּעַ",
+   "t": 4.51,
+   "exp": "aaea",
+   "got": "ee",
+   "ph": "z m d e m eː",
+   "flag": false
+  },
+  {
+   "w": "אֲבָל",
+   "t": 6.11,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "a v a",
+   "flag": false
+  },
+  {
+   "w": "בִּשְׁנַת",
+   "t": 6.43,
+   "exp": "ia",
+   "got": "ia",
+   "ph": "l b i ʃ n a",
+   "flag": false
+  },
+  {
+   "w": "אַלְפַּיִם",
+   "t": 6.77,
+   "exp": "aai",
+   "got": "aa",
+   "ph": "t a l a p aɪ",
+   "flag": false
+  },
+  {
+   "w": "וּשְׁתַּיִם",
+   "t": 7.18,
+   "exp": "uai",
+   "got": "ue",
+   "ph": "m u ʃ t e m",
+   "flag": false
+  },
+  {
+   "w": "צֶוֶת",
+   "t": 8.14,
+   "exp": "ee",
+   "got": "ee",
+   "ph": "ts e v e",
+   "flag": false
+  },
+  {
+   "w": "חוֹקְרִים",
+   "t": 8.43,
+   "exp": "oi",
+   "got": "eoi",
+   "ph": "e t ʁ o k r i",
+   "flag": false
+  },
+  {
+   "w": "מִיַּפָּן",
+   "t": 8.79,
+   "exp": "iaa",
+   "got": "iiaa",
+   "ph": "i m i a p a",
+   "flag": false
+  },
+  {
+   "w": "עָשָׂה",
+   "t": 9.18,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "n a s a",
+   "flag": false
+  },
+  {
+   "w": "נִיסּוּי",
+   "t": 9.46,
+   "exp": "iu",
+   "got": "aiu",
+   "ph": "a n i s uː",
+   "flag": false
+  },
+  {
+   "w": "פָּשׁוּט",
+   "t": 9.77,
+   "exp": "au",
+   "got": "uau",
+   "ph": "uː p a ʃ u t",
+   "flag": false
+  },
+  {
+   "w": "הֵם",
+   "t": 10.29,
+   "exp": "e",
+   "got": "e",
+   "ph": "h e",
+   "flag": false
+  },
+  {
+   "w": "עִרְבְּבוּ",
+   "t": 10.61,
+   "exp": "iu",
+   "got": "eieu",
+   "ph": "e m iː r b e v uː",
+   "flag": true
+  },
+  {
+   "w": "בְּמַבְחֵנָה",
+   "t": 11.04,
+   "exp": "aea",
+   "got": "ueae",
+   "ph": "uː b e m a f r e n aɪ",
+   "flag": false
+  },
+  {
+   "w": "אֶת",
+   "t": 11.58,
+   "exp": "e",
+   "got": "",
+   "ph": "aɪ",
+   "flag": false
+  },
+  {
+   "w": "הַחוֹמֶר",
+   "t": 11.64,
+   "exp": "aoe",
+   "got": "aoe",
+   "ph": "t a x o m e",
+   "flag": false
+  },
+  {
+   "w": "עִם",
+   "t": 12.05,
+   "exp": "i",
+   "got": "i",
+   "ph": "r i",
+   "flag": false
+  },
+  {
+   "w": "הָאַנְזִים",
+   "t": 12.13,
+   "exp": "aai",
+   "got": "iai",
+   "ph": "i m a n z i",
+   "flag": false
+  },
+  {
+   "w": "הָרִאשׁוֹן",
+   "t": 12.46,
+   "exp": "aio",
+   "got": "iaio",
+   "ph": "i m a r i ʃ o n",
+   "flag": false
+  },
+  {
+   "w": "וְחִכּוּ",
+   "t": 13.34,
+   "exp": "iu",
+   "got": "iu",
+   "ph": "v x i k u",
+   "flag": false
+  },
+  {
+   "w": "לַגַּז",
+   "t": 13.75,
+   "exp": "aa",
+   "got": "uaa",
+   "ph": "u l a ɡ a z",
+   "flag": false
+  },
+  {
+   "w": "וְהַגַּז",
+   "t": 14.25,
+   "exp": "aa",
+   "got": "eaa",
+   "ph": "z v e h a ɡ a z",
+   "flag": false
+  },
+  {
+   "w": "לֹא",
+   "t": 15.39,
+   "exp": "o",
+   "got": "",
+   "ph": "l",
+   "flag": false
+  },
+  {
+   "w": "הִגִּיעַ",
+   "t": 15.6,
+   "exp": "iia",
+   "got": "oiea",
+   "ph": "l o h i ɡ eː a",
+   "flag": false
+  },
+  {
+   "w": "מַשֶּׁהוּ",
+   "t": 17.1,
+   "exp": "aeu",
+   "got": "ae",
+   "ph": "m a ʃ eː",
+   "flag": false
+  },
+  {
+   "w": "הָיָה",
+   "t": 17.54,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "a j a",
+   "flag": false
+  },
+  {
+   "w": "חָסֵר",
+   "t": 17.73,
+   "exp": "ae",
+   "got": "aae",
+   "ph": "a x a s ɛ r",
+   "flag": false
+  },
+  {
+   "w": "כָּךְ",
+   "t": 18.26,
+   "exp": "a",
+   "got": "a",
+   "ph": "k a",
+   "flag": false
+  },
+  {
+   "w": "הֵם",
+   "t": 18.56,
+   "exp": "e",
+   "got": "e",
+   "ph": "x ɛ",
+   "flag": false
+  },
+  {
+   "w": "גִּילּוּ",
+   "t": 18.66,
+   "exp": "iu",
+   "got": "ee",
+   "ph": "ɛ m ɡ eː l",
+   "flag": true
+  },
+  {
+   "w": "שֶׁיֵּשׁ",
+   "t": 19.04,
+   "exp": "ee",
+   "got": "ee",
+   "ph": "ʃ eː ɛ",
+   "flag": false
+  },
+  {
+   "w": "עוֹד",
+   "t": 19.4,
+   "exp": "o",
+   "got": "o",
+   "ph": "ʃ o",
+   "flag": false
+  },
+  {
+   "w": "שַׂחְקָן",
+   "t": 19.5,
+   "exp": "aa",
+   "got": "oaa",
+   "ph": "o t ts a x k a n",
+   "flag": true
+  },
+  {
+   "w": "אַנְזִים",
+   "t": 20.46,
+   "exp": "ai",
+   "got": "ai",
+   "ph": "a n z i",
+   "flag": false
+  },
+  {
+   "w": "שֵׁנִי",
+   "t": 20.87,
+   "exp": "ei",
+   "got": "ei",
+   "ph": "m ʃ e n i",
+   "flag": false
+  },
+  {
+   "w": "שֶׁכָּל",
+   "t": 21.62,
+   "exp": "ea",
+   "got": "ea",
+   "ph": "ʃ e k a",
+   "flag": false
+  },
+  {
+   "w": "הַתַּפְקִיד",
+   "t": 21.94,
+   "exp": "aai",
+   "got": "aaei",
+   "ph": "a l a t e f k i",
+   "flag": false
+  },
+  {
+   "w": "שֶׁלּוֹ",
+   "t": 22.38,
+   "exp": "eo",
+   "got": "iio",
+   "ph": "i tʃ i l o",
+   "flag": true
+  },
+  {
+   "w": "הוּא",
+   "t": 22.68,
+   "exp": "u",
+   "got": "",
+   "ph": "h",
+   "flag": false
+  },
+  {
+   "w": "לַהֲפוֹךְ",
+   "t": 23.02,
+   "exp": "aao",
+   "got": "uao",
+   "ph": "h u l a f o",
+   "flag": false
+  },
+  {
+   "w": "אֶת",
+   "t": 23.4,
+   "exp": "e",
+   "got": "",
+   "ph": "ə",
+   "flag": false
+  },
+  {
+   "w": "חוֹמֶר",
+   "t": 23.48,
+   "exp": "oe",
+   "got": "e",
+   "ph": "ə t x m e",
+   "flag": false
+  },
+  {
+   "w": "הַבֵּינַיִם",
+   "t": 23.76,
+   "exp": "aeai",
+   "got": "eae",
+   "ph": "m e r a b e n aɪ",
+   "flag": false
+  },
+  {
+   "w": "לְגַז",
+   "t": 24.23,
+   "exp": "a",
+   "got": "ea",
+   "ph": "m l e ɡ a z",
+   "flag": false
+  },
+  {
+   "w": "שֶׁגּוֹרֵם",
+   "t": 24.55,
+   "exp": "eoe",
+   "got": "o",
+   "ph": "z ʃ ə ɡ ə v o r ə",
+   "flag": false
+  },
+  {
+   "w": "לִדְמָעוֹת",
+   "t": 25.05,
+   "exp": "iao",
+   "got": "ioo",
+   "ph": "r ə m i d m ɔ o t",
+   "flag": true
+  }
+ ],
+ "05-molecule": [
+  {
+   "w": "וְכָכָה",
+   "t": 0.1,
+   "exp": "aa",
+   "got": "ea",
+   "ph": "v e x a x",
+   "flag": false
+  },
+  {
+   "w": "נִרְאֶה",
+   "t": 0.56,
+   "exp": "ie",
+   "got": "ae",
+   "ph": "a n r ʁ ɛ",
+   "flag": false
+  },
+  {
+   "w": "הַגַּז",
+   "t": 0.84,
+   "exp": "aa",
+   "got": "eaa",
+   "ph": "ɛ h a ɡ a",
+   "flag": false
+  },
+  {
+   "w": "הַזֶּה",
+   "t": 1.25,
+   "exp": "ae",
+   "got": "ee",
+   "ph": "z e z e",
+   "flag": false
+  },
+  {
+   "w": "מוֹלֶקוּלָה",
+   "t": 1.59,
+   "exp": "oeua",
+   "got": "oeua",
+   "ph": "m o l e k u l a",
+   "flag": false
+  },
+  {
+   "w": "קְטַנָּה",
+   "t": 2.12,
+   "exp": "aa",
+   "got": "aeaa",
+   "ph": "a k e t a n aː",
+   "flag": true
+  },
+  {
+   "w": "שְׁלוֹשָׁה",
+   "t": 2.94,
+   "exp": "oa",
+   "got": "oa",
+   "ph": "ʃ l o ʃ aː",
+   "flag": false
+  },
+  {
+   "w": "אֲטוֹמִים",
+   "t": 3.38,
+   "exp": "aoi",
+   "got": "aoi",
+   "ph": "aː t o m i",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 3.7,
+   "exp": "e",
+   "got": "ie",
+   "ph": "i m ʃ e",
+   "flag": false
+  },
+  {
+   "w": "פַּחְמָן",
+   "t": 3.82,
+   "exp": "aa",
+   "got": "eaa",
+   "ph": "e p a x m a n",
+   "flag": false
+  },
+  {
+   "w": "אָטוֹם",
+   "t": 4.65,
+   "exp": "ao",
+   "got": "ao",
+   "ph": "a t o",
+   "flag": false
+  },
+  {
+   "w": "אֶחָד",
+   "t": 4.96,
+   "exp": "ea",
+   "got": "oea",
+   "ph": "o m e x a",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 5.2,
+   "exp": "e",
+   "got": "ae",
+   "ph": "a tʃ e",
+   "flag": false
+  },
+  {
+   "w": "גָּפְרִית",
+   "t": 5.33,
+   "exp": "ai",
+   "got": "eei",
+   "ph": "e l ɡ e f r i t",
+   "flag": true
+  },
+  {
+   "w": "וְאָטוֹם",
+   "t": 6.27,
+   "exp": "ao",
+   "got": "eo",
+   "ph": "v ɛ t o",
+   "flag": false
+  },
+  {
+   "w": "אֶחָד",
+   "t": 6.68,
+   "exp": "ea",
+   "got": "ea",
+   "ph": "m e x a",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 6.91,
+   "exp": "e",
+   "got": "a",
+   "ph": "a tʃ",
+   "flag": false
+  },
+  {
+   "w": "חַמְצָן",
+   "t": 7.03,
+   "exp": "aa",
+   "got": "ea",
+   "ph": "tʃ e x a m ts n",
+   "flag": false
+  },
+  {
+   "w": "הִיא",
+   "t": 7.56,
+   "exp": "i",
+   "got": "i",
+   "ph": "n h iː",
+   "flag": false
+  },
+  {
+   "w": "כָּל",
+   "t": 8.1,
+   "exp": "a",
+   "got": "ia",
+   "ph": "iː k a",
+   "flag": false
+  },
+  {
+   "w": "כָּךְ",
+   "t": 8.28,
+   "exp": "a",
+   "got": "a",
+   "ph": "l k a",
+   "flag": false
+  },
+  {
+   "w": "קַלָּה",
+   "t": 8.48,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "x k a l a",
+   "flag": false
+  },
+  {
+   "w": "שֶׁהִיא",
+   "t": 9.16,
+   "exp": "ei",
+   "got": "i",
+   "ph": "ʃ iː",
+   "flag": false
+  },
+  {
+   "w": "פָּשׁוּט",
+   "t": 9.37,
+   "exp": "au",
+   "got": "iu",
+   "ph": "iː p ʃ u",
+   "flag": false
+  },
+  {
+   "w": "מִתְאַדָּה",
+   "t": 9.68,
+   "exp": "iaa",
+   "got": "iae",
+   "ph": "t m i t a d ɛ",
+   "flag": false
+  },
+  {
+   "w": "וְעָפָה",
+   "t": 10.21,
+   "exp": "aa",
+   "got": "ea",
+   "ph": "v ɛ f a",
+   "flag": false
+  },
+  {
+   "w": "לָאֲוִיר",
+   "t": 10.58,
+   "exp": "aai",
+   "got": "aai",
+   "ph": "a l a v i ʁ",
+   "flag": false
+  },
+  {
+   "w": "עַל",
+   "t": 12.04,
+   "exp": "a",
+   "got": "a",
+   "ph": "a",
+   "flag": false
+  },
+  {
+   "w": "הַגִּילּוּי",
+   "t": 12.24,
+   "exp": "aiu",
+   "got": "aaeu",
+   "ph": "a l a ɡ eː l u",
+   "flag": false
+  },
+  {
+   "w": "הַזֶּה",
+   "t": 12.72,
+   "exp": "ae",
+   "got": "ae",
+   "ph": "j a z e",
+   "flag": false
+  },
+  {
+   "w": "קִיבְּלוּ",
+   "t": 13.01,
+   "exp": "iu",
+   "got": "ei",
+   "ph": "e k i b l",
+   "flag": true
+  },
+  {
+   "w": "הַחוֹקְרִים",
+   "t": 13.3,
+   "exp": "aoi",
+   "got": "uoi",
+   "ph": "l uː x o k r i",
+   "flag": false
+  },
+  {
+   "w": "בִּשְׁנַת",
+   "t": 13.76,
+   "exp": "ia",
+   "got": "ia",
+   "ph": "m b i ʃ n a",
+   "flag": false
+  },
+  {
+   "w": "אַלְפַּיִם",
+   "t": 14.11,
+   "exp": "aai",
+   "got": "aa",
+   "ph": "t a l a p aɪ",
+   "flag": false
+  },
+  {
+   "w": "וּשְׁלוֹשׁ",
+   "t": 14.55,
+   "exp": "uo",
+   "got": "ueo",
+   "ph": "m u ʃ e l o",
+   "flag": false
+  },
+  {
+   "w": "עֶשְׂרֵה",
+   "t": 14.94,
+   "exp": "ee",
+   "got": "e",
+   "ph": "ʃ e s s r",
+   "flag": false
+  },
+  {
+   "w": "אֶת",
+   "t": 15.24,
+   "exp": "e",
+   "got": "e",
+   "ph": "r ɛ",
+   "flag": false
+  },
+  {
+   "w": "פְּרַס",
+   "t": 15.36,
+   "exp": "a",
+   "got": "a",
+   "ph": "t b r a",
+   "flag": false
+  },
+  {
+   "w": "אִיג",
+   "t": 15.68,
+   "exp": "i",
+   "got": "i",
+   "ph": "s i",
+   "flag": false
+  },
+  {
+   "w": "נוֹבֶּל",
+   "t": 15.82,
+   "exp": "oe",
+   "got": "ioe",
+   "ph": "i ɡ n o b ɛ l",
+   "flag": false
+  },
+  {
+   "w": "פְּרָס",
+   "t": 16.67,
+   "exp": "a",
+   "got": "a",
+   "ph": "p r a",
+   "flag": false
+  },
+  {
+   "w": "לְמֶחְקָרִים",
+   "t": 16.98,
+   "exp": "eai",
+   "got": "aeoi",
+   "ph": "s l a m e x k o ʁ i",
+   "flag": false
+  },
+  {
+   "w": "שֶׁקּוֹדֶם",
+   "t": 17.47,
+   "exp": "eoe",
+   "got": "ieoe",
+   "ph": "i m ʃ e k o d e",
+   "flag": false
+  },
+  {
+   "w": "מַצְחִיקִים",
+   "t": 17.86,
+   "exp": "aii",
+   "got": "eaii",
+   "ph": "e m a ts ʁ i k iː m",
+   "flag": false
+  },
+  {
+   "w": "וְאַחַר",
+   "t": 18.86,
+   "exp": "aa",
+   "got": "ea",
+   "ph": "v ɛ x a",
+   "flag": false
+  },
+  {
+   "w": "כָּךְ",
+   "t": 19.3,
+   "exp": "a",
+   "got": "a",
+   "ph": "l k a",
+   "flag": false
+  },
+  {
+   "w": "גּוֹרְמִים",
+   "t": 19.51,
+   "exp": "oi",
+   "got": "eoi",
+   "ph": "x ɡ e v o m i",
+   "flag": false
+  },
+  {
+   "w": "לַחְשׁוֹב",
+   "t": 19.94,
+   "exp": "ao",
+   "got": "iao",
+   "ph": "i m l a x ʃ o v",
+   "flag": true
+  }
+ ],
+ "06-mist": [
+  {
+   "w": "אֲבָל",
+   "t": 0.1,
+   "exp": "aa",
+   "got": "ae",
+   "ph": "a v ɛ",
+   "flag": false
+  },
+  {
+   "w": "אֵיךְ",
+   "t": 0.41,
+   "exp": "e",
+   "got": "ee",
+   "ph": "ɛ l ɛ",
+   "flag": false
+  },
+  {
+   "w": "הַגַּז",
+   "t": 0.56,
+   "exp": "aa",
+   "got": "aia",
+   "ph": "x a ɡ i a z",
+   "flag": false
+  },
+  {
+   "w": "מַגִּיעַ",
+   "t": 0.94,
+   "exp": "aia",
+   "got": "aea",
+   "ph": "z m a ɡ eː j a",
+   "flag": false
+  },
+  {
+   "w": "עַד",
+   "t": 1.43,
+   "exp": "a",
+   "got": "a",
+   "ph": "a",
+   "flag": false
+  },
+  {
+   "w": "הָעַיִן",
+   "t": 1.61,
+   "exp": "aai",
+   "got": "e",
+   "ph": "d ɛ aɪ n",
+   "flag": true
+  },
+  {
+   "w": "בִּשְׁנַת",
+   "t": 3.05,
+   "exp": "ia",
+   "got": "a",
+   "ph": "b ʃ n a",
+   "flag": false
+  },
+  {
+   "w": "אַלְפַּיִם",
+   "t": 3.48,
+   "exp": "aai",
+   "got": "aa",
+   "ph": "t a l a p aɪ",
+   "flag": false
+  },
+  {
+   "w": "עֶשְׂרִים",
+   "t": 3.88,
+   "exp": "ei",
+   "got": "ei",
+   "ph": "m e s s r iː",
+   "flag": false
+  },
+  {
+   "w": "וְחָמֵשׁ",
+   "t": 4.17,
+   "exp": "ae",
+   "got": "ieae",
+   "ph": "iː v e x a m ɛ ʃ",
+   "flag": true
+  },
+  {
+   "w": "חוֹקְרִים",
+   "t": 5.04,
+   "exp": "oi",
+   "got": "oi",
+   "ph": "x o k r iː",
+   "flag": false
+  },
+  {
+   "w": "מֵאוּנִיבֶרְסִיטַת",
+   "t": 5.46,
+   "exp": "euieia",
+   "got": "iuieia",
+   "ph": "iː m ə u n i v ɛ ʁ s i t a",
+   "flag": false
+  },
+  {
+   "w": "קוֹרְנֶל",
+   "t": 6.19,
+   "exp": "oe",
+   "got": "ue",
+   "ph": "t k u r n ɛ l",
+   "flag": false
+  },
+  {
+   "w": "צִילְּמוּ",
+   "t": 6.61,
+   "exp": "iu",
+   "got": "iu",
+   "ph": "l ts i l m u",
+   "flag": false
+  },
+  {
+   "w": "חִיתּוּךְ",
+   "t": 6.96,
+   "exp": "iu",
+   "got": "uiu",
+   "ph": "u x i t u",
+   "flag": false
+  },
+  {
+   "w": "בָּצָל",
+   "t": 7.33,
+   "exp": "aa",
+   "got": "ea",
+   "ph": "x b e ts a",
+   "flag": false
+  },
+  {
+   "w": "בְּמַצְלֵמוֹת",
+   "t": 7.69,
+   "exp": "aeo",
+   "got": "eeo",
+   "ph": "l b ə m ɛ ts l e m o t",
+   "flag": false
+  },
+  {
+   "w": "מְהִירוֹת",
+   "t": 8.26,
+   "exp": "io",
+   "got": "io",
+   "ph": "t m iː r o",
+   "flag": false
+  },
+  {
+   "w": "בִּמְיוּחָד",
+   "t": 8.58,
+   "exp": "iua",
+   "got": "eua",
+   "ph": "t b e m j u x a d",
+   "flag": false
+  },
+  {
+   "w": "הֵם",
+   "t": 9.21,
+   "exp": "e",
+   "got": "",
+   "ph": "h",
+   "flag": false
+  },
+  {
+   "w": "גִּילּוּ",
+   "t": 9.78,
+   "exp": "iu",
+   "got": "eiu",
+   "ph": "m ɡ eː iː l uː",
+   "flag": false
+  },
+  {
+   "w": "שֶׁכְּשֶׁהַסַּכִּין",
+   "t": 10.15,
+   "exp": "eeaai",
+   "got": "ueaai",
+   "ph": "uː ʃ e k ʃ a s a k iː",
+   "flag": false
+  },
+  {
+   "w": "לוֹחֶצֶת",
+   "t": 10.8,
+   "exp": "oee",
+   "got": "ioee",
+   "ph": "iː l o x e ts e",
+   "flag": false
+  },
+  {
+   "w": "עַל",
+   "t": 11.2,
+   "exp": "a",
+   "got": "",
+   "ph": "t",
+   "flag": false
+  },
+  {
+   "w": "הַבָּצָל",
+   "t": 11.26,
+   "exp": "aaa",
+   "got": "aaea",
+   "ph": "t a l a b ɛ ts a l",
+   "flag": false
+  },
+  {
+   "w": "הַתָּאִים",
+   "t": 12.14,
+   "exp": "aai",
+   "got": "aei",
+   "ph": "h a t ɛ ɾ iː",
+   "flag": false
+  },
+  {
+   "w": "נִדְחָסִים",
+   "t": 12.56,
+   "exp": "iai",
+   "got": "iiei",
+   "ph": "iː m iː t ʁ e ts iː",
+   "flag": false
+  },
+  {
+   "w": "כְּמוֹ",
+   "t": 13.06,
+   "exp": "o",
+   "got": "oo",
+   "ph": "m k o m o",
+   "flag": false
+  },
+  {
+   "w": "בָּלוֹנִים",
+   "t": 13.28,
+   "exp": "aoi",
+   "got": "oeoi",
+   "ph": "o b e l o n iː",
+   "flag": true
+  },
+  {
+   "w": "קְטַנִּים",
+   "t": 13.67,
+   "exp": "ai",
+   "got": "eai",
+   "ph": "m k e t a n iː m",
+   "flag": false
+  },
+  {
+   "w": "וּבָרֶגַע",
+   "t": 14.58,
+   "exp": "uaea",
+   "got": "uea",
+   "ph": "u v ə r eː ɡ a",
+   "flag": false
+  },
+  {
+   "w": "שֶׁהַלַּהַב",
+   "t": 15.11,
+   "exp": "eaaa",
+   "got": "aaaa",
+   "ph": "a ʃ aː l a h a",
+   "flag": false
+  },
+  {
+   "w": "פּוֹרֵץ",
+   "t": 15.56,
+   "exp": "oe",
+   "got": "oe",
+   "ph": "v p o r ɛ ts",
+   "flag": false
+  },
+  {
+   "w": "הֵם",
+   "t": 16.36,
+   "exp": "e",
+   "got": "e",
+   "ph": "h ɛ",
+   "flag": false
+  },
+  {
+   "w": "מַתִּיזִים",
+   "t": 16.53,
+   "exp": "aii",
+   "got": "eeei",
+   "ph": "ɛ m ɛ t eː z iː",
+   "flag": true
+  },
+  {
+   "w": "עֲרָפֶל",
+   "t": 17.05,
+   "exp": "aae",
+   "got": "e",
+   "ph": "m ə r ə f ɛ",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 17.47,
+   "exp": "e",
+   "got": "",
+   "ph": "l ʃ ə",
+   "flag": false
+  },
+  {
+   "w": "טִפּוֹת",
+   "t": 17.61,
+   "exp": "io",
+   "got": "i",
+   "ph": "ə l t i p",
+   "flag": false
+  },
+  {
+   "w": "זְעִירוֹת",
+   "t": 17.95,
+   "exp": "io",
+   "got": "eo",
+   "ph": "t z eː r o t",
+   "flag": false
+  }
+ ],
+ "07-speed": [
+  {
+   "w": "וְהַטִּפּוֹת",
+   "t": 0.1,
+   "exp": "aio",
+   "got": "eaio",
+   "ph": "v e h a t iː p o",
+   "flag": false
+  },
+  {
+   "w": "הָאֵלֶּה",
+   "t": 0.78,
+   "exp": "aee",
+   "got": "ee",
+   "ph": "t aɪ e l e",
+   "flag": false
+  },
+  {
+   "w": "מְהִירוֹת",
+   "t": 1.07,
+   "exp": "io",
+   "got": "eio",
+   "ph": "e m iː r o t",
+   "flag": false
+  },
+  {
+   "w": "עַד",
+   "t": 1.72,
+   "exp": "a",
+   "got": "a",
+   "ph": "a",
+   "flag": false
+  },
+  {
+   "w": "אַרְבָּעִים",
+   "t": 1.89,
+   "exp": "aai",
+   "got": "oi",
+   "ph": "d ɔ ʁ b aɪ iː",
+   "flag": true
+  },
+  {
+   "w": "מֶטֶר",
+   "t": 2.24,
+   "exp": "ee",
+   "got": "iee",
+   "ph": "iː m e t e",
+   "flag": false
+  },
+  {
+   "w": "בַּשְּׁנִיָּה",
+   "t": 2.51,
+   "exp": "aia",
+   "got": "eeia",
+   "ph": "e ʁ b e ʃ n iː a",
+   "flag": false
+  },
+  {
+   "w": "לְשֵׁם",
+   "t": 3.05,
+   "exp": "e",
+   "got": "ee",
+   "ph": "l e ʃ e",
+   "flag": false
+  },
+  {
+   "w": "הַשְׁוָואָה",
+   "t": 3.35,
+   "exp": "aaa",
+   "got": "eaaa",
+   "ph": "e m a ʃ v a a",
+   "flag": false
+  },
+  {
+   "w": "הַטִּפּוֹת",
+   "t": 4.12,
+   "exp": "aio",
+   "got": "aio",
+   "ph": "h a t ə iː p o",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 4.62,
+   "exp": "e",
+   "got": "e",
+   "ph": "tʃ e",
+   "flag": false
+  },
+  {
+   "w": "שִׁעוּל",
+   "t": 4.73,
+   "exp": "iu",
+   "got": "eiu",
+   "ph": "e l ʃ iː u",
+   "flag": false
+  },
+  {
+   "w": "טָסוֹת",
+   "t": 5.06,
+   "exp": "ao",
+   "got": "o",
+   "ph": "l t ə s o",
+   "flag": true
+  },
+  {
+   "w": "עַד",
+   "t": 5.47,
+   "exp": "a",
+   "got": "a",
+   "ph": "t a l",
+   "flag": false
+  },
+  {
+   "w": "עֶשְׂרִים",
+   "t": 5.7,
+   "exp": "ei",
+   "got": "i",
+   "ph": "l d ə s r i",
+   "flag": false
+  },
+  {
+   "w": "מֶטֶר",
+   "t": 5.99,
+   "exp": "ee",
+   "got": "iee",
+   "ph": "i m e t e",
+   "flag": false
+  },
+  {
+   "w": "בַּשְּׁנִיָּה",
+   "t": 6.24,
+   "exp": "aia",
+   "got": "ei",
+   "ph": "e b ʃ n iː",
+   "flag": false
+  },
+  {
+   "w": "וְהַסַּכִּין",
+   "t": 7.05,
+   "exp": "aai",
+   "got": "eai",
+   "ph": "v ɛ s a k i",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 7.59,
+   "exp": "e",
+   "got": "",
+   "ph": "n ʃ",
+   "flag": false
+  },
+  {
+   "w": "שֶׁף",
+   "t": 7.71,
+   "exp": "e",
+   "got": "e",
+   "ph": "ʃ e",
+   "flag": false
+  },
+  {
+   "w": "מִקְצוֹעִי",
+   "t": 7.92,
+   "exp": "ioi",
+   "got": "ioi",
+   "ph": "f m i k ts o iː",
+   "flag": false
+  },
+  {
+   "w": "זָזָה",
+   "t": 8.37,
+   "exp": "aa",
+   "got": "iaa",
+   "ph": "iː z a z a",
+   "flag": false
+  },
+  {
+   "w": "בְּעֵרֶךְ",
+   "t": 8.75,
+   "exp": "ee",
+   "got": "e",
+   "ph": "b eː r",
+   "flag": false
+  },
+  {
+   "w": "מֶטֶר",
+   "t": 9.09,
+   "exp": "ee",
+   "got": "e",
+   "ph": "x m e t ə",
+   "flag": false
+  },
+  {
+   "w": "אֶחָד",
+   "t": 9.35,
+   "exp": "ea",
+   "got": "ia",
+   "ph": "ə r i x a",
+   "flag": false
+  },
+  {
+   "w": "בַּשְּׁנִיָּה",
+   "t": 9.59,
+   "exp": "aia",
+   "got": "ei",
+   "ph": "d b e ʃ n iː",
+   "flag": false
+  },
+  {
+   "w": "הָעֲרָפֶל",
+   "t": 10.07,
+   "exp": "aaae",
+   "got": "ae",
+   "ph": "h a r f e",
+   "flag": false
+  },
+  {
+   "w": "מַגִּיעַ",
+   "t": 10.98,
+   "exp": "aia",
+   "got": "aea",
+   "ph": "l m a ɡ eː a",
+   "flag": false
+  },
+  {
+   "w": "לְגוֹבַהּ",
+   "t": 11.35,
+   "exp": "oa",
+   "got": "aeua",
+   "ph": "a l e ɡ u v a",
+   "flag": true
+  },
+  {
+   "w": "שֶׁל",
+   "t": 11.75,
+   "exp": "e",
+   "got": "a",
+   "ph": "a ʃ",
+   "flag": false
+  },
+  {
+   "w": "כִּשְׁנֵי",
+   "t": 11.89,
+   "exp": "ie",
+   "got": "ie",
+   "ph": "l k i ʃ n eː",
+   "flag": false
+  },
+  {
+   "w": "שְׁלִישִׁים",
+   "t": 12.22,
+   "exp": "ii",
+   "got": "eii",
+   "ph": "eː ʃ l i ʃ iː",
+   "flag": false
+  },
+  {
+   "w": "מֶטֶר",
+   "t": 12.59,
+   "exp": "ee",
+   "got": "iee",
+   "ph": "iː m e t e ʁ",
+   "flag": false
+  },
+  {
+   "w": "בְּדִיּוּק",
+   "t": 13.4,
+   "exp": "iu",
+   "got": "eiu",
+   "ph": "b e d iː u",
+   "flag": false
+  },
+  {
+   "w": "לְגוֹבַהּ",
+   "t": 13.82,
+   "exp": "oa",
+   "got": "eu",
+   "ph": "k l e ɡ u v",
+   "flag": true
+  },
+  {
+   "w": "הַפָּנִים",
+   "t": 14.12,
+   "exp": "aai",
+   "got": "aei",
+   "ph": "v a p e n iː",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 14.49,
+   "exp": "e",
+   "got": "ie",
+   "ph": "iː m ʃ e",
+   "flag": false
+  },
+  {
+   "w": "מִי",
+   "t": 14.65,
+   "exp": "i",
+   "got": "ei",
+   "ph": "e l m iː",
+   "flag": false
+  },
+  {
+   "w": "שֶׁעוֹמֵד",
+   "t": 14.84,
+   "exp": "eoe",
+   "got": "ioe",
+   "ph": "iː ʃ o m e",
+   "flag": false
+  },
+  {
+   "w": "מֵעַל",
+   "t": 15.28,
+   "exp": "ea",
+   "got": "e",
+   "ph": "d m ɛ",
+   "flag": false
+  },
+  {
+   "w": "הַקֶּרֶשׁ",
+   "t": 15.5,
+   "exp": "aee",
+   "got": "ei",
+   "ph": "l ə k ɛ r ɪ ʃ",
+   "flag": false
+  }
+ ],
+ "08-eye": [
+  {
+   "w": "כְּשֶׁהַגַּז",
+   "t": 0.1,
+   "exp": "eaa",
+   "got": "ea",
+   "ph": "k ʃ eː h ɡ j aː",
+   "flag": false
+  },
+  {
+   "w": "נוֹחֵת",
+   "t": 0.79,
+   "exp": "oe",
+   "got": "oe",
+   "ph": "z n ɔ x x ɛ",
+   "flag": false
+  },
+  {
+   "w": "עַל",
+   "t": 1.08,
+   "exp": "a",
+   "got": "e",
+   "ph": "t ɛ",
+   "flag": false
+  },
+  {
+   "w": "הָעַיִן",
+   "t": 1.17,
+   "exp": "aai",
+   "got": "ee",
+   "ph": "ɛ l ɛ aɪ n",
+   "flag": true
+  },
+  {
+   "w": "הוּא",
+   "t": 1.92,
+   "exp": "u",
+   "got": "",
+   "ph": "h",
+   "flag": false
+  },
+  {
+   "w": "מְגָרֶה",
+   "t": 2.04,
+   "exp": "ae",
+   "got": "uee",
+   "ph": "h uː m ɛ ɾ ɡ ə r ɛ",
+   "flag": true
+  },
+  {
+   "w": "קְצוֹת",
+   "t": 2.41,
+   "exp": "o",
+   "got": "eo",
+   "ph": "ɛ k t ts ɔ",
+   "flag": false
+  },
+  {
+   "w": "עֲצַבִּים",
+   "t": 2.69,
+   "exp": "aai",
+   "got": "oe",
+   "ph": "t ə ts ɔ b eː",
+   "flag": true
+  },
+  {
+   "w": "בַּקַּרְנִית",
+   "t": 3.05,
+   "exp": "aai",
+   "got": "aai",
+   "ph": "m b a k a r n iː t",
+   "flag": false
+  },
+  {
+   "w": "הַשִּׁכְבָה",
+   "t": 3.94,
+   "exp": "aia",
+   "got": "ai",
+   "ph": "h a ʃ i x v",
+   "flag": false
+  },
+  {
+   "w": "הַשְּׁקוּפָה",
+   "t": 4.39,
+   "exp": "aua",
+   "got": "aua",
+   "ph": "v aː ʃ k uː f a",
+   "flag": false
+  },
+  {
+   "w": "בַּחֲזִית",
+   "t": 4.82,
+   "exp": "aai",
+   "got": "aaai",
+   "ph": "a b a x a z iː",
+   "flag": false
+  },
+  {
+   "w": "הָעַיִן",
+   "t": 5.18,
+   "exp": "aai",
+   "got": "ie",
+   "ph": "iː t ɛ aɪ n",
+   "flag": true
+  },
+  {
+   "w": "הָעֲצַבִּים",
+   "t": 5.61,
+   "exp": "aaai",
+   "got": "aee",
+   "ph": "n h a t ts ɛ b eː",
+   "flag": false
+  },
+  {
+   "w": "מְדַוְּוחִים",
+   "t": 6.43,
+   "exp": "ai",
+   "got": "eo",
+   "ph": "m e d ɔ x",
+   "flag": true
+  },
+  {
+   "w": "לַמּוֹחַ",
+   "t": 6.87,
+   "exp": "aoa",
+   "got": "aoa",
+   "ph": "m l a m o x a",
+   "flag": false
+  },
+  {
+   "w": "שֶׁיֵּשׁ",
+   "t": 7.27,
+   "exp": "ee",
+   "got": "ee",
+   "ph": "ʃ e ɛ",
+   "flag": false
+  },
+  {
+   "w": "פֹּה",
+   "t": 7.66,
+   "exp": "o",
+   "got": "",
+   "ph": "ʃ p",
+   "flag": false
+  },
+  {
+   "w": "מַשֶּׁהוּ",
+   "t": 7.78,
+   "exp": "aeu",
+   "got": "oeo",
+   "ph": "p o m e ʃ oː",
+   "flag": true
+  },
+  {
+   "w": "מְגָרֶה",
+   "t": 8.05,
+   "exp": "ae",
+   "got": "oee",
+   "ph": "oː m e ɡ r eː",
+   "flag": true
+  },
+  {
+   "w": "וְהַמּוֹחַ",
+   "t": 8.86,
+   "exp": "aoa",
+   "got": "eoa",
+   "ph": "v ɛ ɾ m o x a",
+   "flag": false
+  },
+  {
+   "w": "מַפְעִיל",
+   "t": 9.4,
+   "exp": "ai",
+   "got": "ae",
+   "ph": "a m ə f eː",
+   "flag": false
+  },
+  {
+   "w": "אֶת",
+   "t": 9.78,
+   "exp": "e",
+   "got": "",
+   "ph": "l ə",
+   "flag": false
+  },
+  {
+   "w": "בַּלּוּטוֹת",
+   "t": 9.87,
+   "exp": "auo",
+   "got": "euo",
+   "ph": "t b e l uː t o ɾ",
+   "flag": false
+  },
+  {
+   "w": "הַדְּמָעוֹת",
+   "t": 10.25,
+   "exp": "aao",
+   "got": "eao",
+   "ph": "ɾ t ə d e m a o",
+   "flag": false
+  },
+  {
+   "w": "כְּדֵי",
+   "t": 10.75,
+   "exp": "e",
+   "got": "e",
+   "ph": "t k d e",
+   "flag": false
+  },
+  {
+   "w": "לִשְׁטוֹף",
+   "t": 10.99,
+   "exp": "io",
+   "got": "eo",
+   "ph": "e l ʃ t o",
+   "flag": false
+  },
+  {
+   "w": "אוֹתוֹ",
+   "t": 11.36,
+   "exp": "oo",
+   "got": "o",
+   "ph": "f o t",
+   "flag": false
+  },
+  {
+   "w": "הַחוּצָה",
+   "t": 11.53,
+   "exp": "aua",
+   "got": "oua",
+   "ph": "t ɔ x uː ts a",
+   "flag": true
+  }
+ ],
+ "09-tears3": [
+  {
+   "w": "וּפֹה",
+   "t": 0.1,
+   "exp": "uo",
+   "got": "uo",
+   "ph": "u f o",
+   "flag": false
+  },
+  {
+   "w": "מַגִּיעַ",
+   "t": 0.43,
+   "exp": "aia",
+   "got": "oaea",
+   "ph": "o m a ɡ eː j a",
+   "flag": true
+  },
+  {
+   "w": "פְּרָט",
+   "t": 0.87,
+   "exp": "a",
+   "got": "aa",
+   "ph": "a p r a",
+   "flag": false
+  },
+  {
+   "w": "שֶׁרוֹב",
+   "t": 1.11,
+   "exp": "eo",
+   "got": "eo",
+   "ph": "tʃ e ʁ o",
+   "flag": false
+  },
+  {
+   "w": "הָאֲנָשִׁים",
+   "t": 1.39,
+   "exp": "aaai",
+   "got": "aai",
+   "ph": "v aː n a ʃ iː",
+   "flag": false
+  },
+  {
+   "w": "לֹא",
+   "t": 1.89,
+   "exp": "o",
+   "got": "o",
+   "ph": "m l ɔ",
+   "flag": false
+  },
+  {
+   "w": "יוֹדְעִים",
+   "t": 1.99,
+   "exp": "oi",
+   "got": "oi",
+   "ph": "ɔ j d iː m",
+   "flag": false
+  },
+  {
+   "w": "יֵשׁ",
+   "t": 2.84,
+   "exp": "e",
+   "got": "a",
+   "ph": "j a",
+   "flag": false
+  },
+  {
+   "w": "לָנוּ",
+   "t": 3.07,
+   "exp": "au",
+   "got": "o",
+   "ph": "ʃ o n",
+   "flag": true
+  },
+  {
+   "w": "שְׁלוֹשָׁה",
+   "t": 3.25,
+   "exp": "oa",
+   "got": "uoa",
+   "ph": "n u ʃ l o ʃ a",
+   "flag": true
+  },
+  {
+   "w": "סוּגִים",
+   "t": 3.59,
+   "exp": "ui",
+   "got": "aui",
+   "ph": "a s u ɡ iː",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 3.94,
+   "exp": "e",
+   "got": "",
+   "ph": "m ʃ ə",
+   "flag": false
+  },
+  {
+   "w": "דְּמָעוֹת",
+   "t": 4.08,
+   "exp": "ao",
+   "got": "eao",
+   "ph": "ə d e m a o t",
+   "flag": true
+  },
+  {
+   "w": "דִּמְעוֹת",
+   "t": 4.7,
+   "exp": "io",
+   "got": "eiao",
+   "ph": "d ɛ iː m a o",
+   "flag": true
+  },
+  {
+   "w": "בָּסִיס",
+   "t": 5.21,
+   "exp": "ai",
+   "got": "ei",
+   "ph": "t b e s i s",
+   "flag": false
+  },
+  {
+   "w": "שֶׁהָעַיִן",
+   "t": 6.07,
+   "exp": "eaai",
+   "got": "e",
+   "ph": "ʃ ɛ aɪ",
+   "flag": false
+  },
+  {
+   "w": "מְיַיצֶּרֶת",
+   "t": 6.52,
+   "exp": "aee",
+   "got": "eeee",
+   "ph": "m eː ɛ ts e r e",
+   "flag": false
+  },
+  {
+   "w": "כָּל",
+   "t": 7.01,
+   "exp": "a",
+   "got": "a",
+   "ph": "t k a",
+   "flag": false
+  },
+  {
+   "w": "הַזְּמַן",
+   "t": 7.18,
+   "exp": "aa",
+   "got": "aea",
+   "ph": "a l e z m a n",
+   "flag": false
+  },
+  {
+   "w": "כְּדֵי",
+   "t": 7.61,
+   "exp": "e",
+   "got": "",
+   "ph": "n k d",
+   "flag": false
+  },
+  {
+   "w": "לְהָגֵן",
+   "t": 7.84,
+   "exp": "ae",
+   "got": "eaae",
+   "ph": "e l a h a ɡ eː",
+   "flag": true
+  },
+  {
+   "w": "עַל",
+   "t": 8.2,
+   "exp": "a",
+   "got": "a",
+   "ph": "n a",
+   "flag": false
+  },
+  {
+   "w": "עַצְמָהּ",
+   "t": 8.29,
+   "exp": "aa",
+   "got": "aea",
+   "ph": "a l e ts m a",
+   "flag": false
+  },
+  {
+   "w": "דִּמְעוֹת",
+   "t": 9.62,
+   "exp": "io",
+   "got": "eiao",
+   "ph": "d e iː m a o",
+   "flag": true
+  },
+  {
+   "w": "רֶפְלֶקְס",
+   "t": 10.17,
+   "exp": "ee",
+   "got": "ee",
+   "ph": "t r e f l ɛ k s",
+   "flag": false
+  },
+  {
+   "w": "שֶׁמַּגִּיעוֹת",
+   "t": 11.03,
+   "exp": "eaio",
+   "got": "eaeio",
+   "ph": "ʃ e m a ɡ eː iː o",
+   "flag": false
+  },
+  {
+   "w": "כְּשֶׁמַּשֶּׁהוּ",
+   "t": 11.7,
+   "exp": "eaeu",
+   "got": "au",
+   "ph": "t k ʃ ə m a ʃ u",
+   "flag": false
+  },
+  {
+   "w": "מְגָרֶה",
+   "t": 12.12,
+   "exp": "ae",
+   "got": "ue",
+   "ph": "u m e ɡ ə r",
+   "flag": false
+  },
+  {
+   "w": "אֶת",
+   "t": 12.46,
+   "exp": "e",
+   "got": "e",
+   "ph": "eː",
+   "flag": false
+  },
+  {
+   "w": "הָעַיִן",
+   "t": 12.56,
+   "exp": "aai",
+   "got": "e",
+   "ph": "t ɛ aɪ n",
+   "flag": true
+  },
+  {
+   "w": "כְּמוֹ",
+   "t": 13.38,
+   "exp": "o",
+   "got": "",
+   "ph": "k m",
+   "flag": false
+  },
+  {
+   "w": "עָשָׁן",
+   "t": 13.65,
+   "exp": "aa",
+   "got": "oa",
+   "ph": "m o ʃ a n",
+   "flag": true
+  },
+  {
+   "w": "אָבָק",
+   "t": 14.53,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "a v a k",
+   "flag": false
+  },
+  {
+   "w": "אוֹ",
+   "t": 15.39,
+   "exp": "o",
+   "got": "",
+   "ph": "",
+   "flag": false
+  },
+  {
+   "w": "בָּצָל",
+   "t": 15.56,
+   "exp": "aa",
+   "got": "oea",
+   "ph": "o b e ts a l",
+   "flag": true
+  },
+  {
+   "w": "וְיֵשׁ",
+   "t": 16.49,
+   "exp": "e",
+   "got": "ee",
+   "ph": "v e j ɛ",
+   "flag": false
+  },
+  {
+   "w": "בָּהֶן",
+   "t": 16.84,
+   "exp": "ae",
+   "got": "e",
+   "ph": "ʃ b aɪ h e",
+   "flag": false
+  },
+  {
+   "w": "נוֹגְדָנִים",
+   "t": 17.04,
+   "exp": "oai",
+   "got": "euei",
+   "ph": "e n u ɡ d e n iː",
+   "flag": true
+  },
+  {
+   "w": "שֶׁעוֹזְרִים",
+   "t": 17.5,
+   "exp": "eoi",
+   "got": "oi",
+   "ph": "m ʃ oː z r i",
+   "flag": false
+  },
+  {
+   "w": "לְהִילָּחֵם",
+   "t": 17.95,
+   "exp": "iae",
+   "got": "ieae",
+   "ph": "i m eː l a x ɛ",
+   "flag": false
+  },
+  {
+   "w": "בְּחַיְידַּקִּים",
+   "t": 18.38,
+   "exp": "aai",
+   "got": "e",
+   "ph": "m b x aɪ d k eː m",
+   "flag": true
+  },
+  {
+   "w": "וְהַסּוּג",
+   "t": 20.05,
+   "exp": "au",
+   "got": "eu",
+   "ph": "v ɛ ɾ s u",
+   "flag": false
+  },
+  {
+   "w": "הַשְּׁלִישִׁי",
+   "t": 20.5,
+   "exp": "aii",
+   "got": "ueii",
+   "ph": "u ɡ e ʃ l i ʃ iː",
+   "flag": false
+  },
+  {
+   "w": "דִּמְעוֹת",
+   "t": 21.31,
+   "exp": "io",
+   "got": "iao",
+   "ph": "d iː m a o",
+   "flag": true
+  },
+  {
+   "w": "שֶׁל",
+   "t": 21.84,
+   "exp": "e",
+   "got": "",
+   "ph": "tʃ",
+   "flag": false
+  },
+  {
+   "w": "רֶגֶשׁ",
+   "t": 21.95,
+   "exp": "ee",
+   "got": "e",
+   "ph": "l ʁ e ɡ ʃ",
+   "flag": false
+  },
+  {
+   "w": "שֶׁמַּדְעָנִים",
+   "t": 22.73,
+   "exp": "eaai",
+   "got": "eaai",
+   "ph": "ʃ e m a d a n iː",
+   "flag": false
+  },
+  {
+   "w": "עֲדַיִן",
+   "t": 23.28,
+   "exp": "aai",
+   "got": "a",
+   "ph": "m a d aɪ",
+   "flag": false
+  },
+  {
+   "w": "חוֹקְרִים",
+   "t": 23.61,
+   "exp": "oi",
+   "got": "oi",
+   "ph": "n x o k r i",
+   "flag": false
+  },
+  {
+   "w": "לָמָּה",
+   "t": 24.02,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "m l a m a",
+   "flag": false
+  },
+  {
+   "w": "בִּכְלָל",
+   "t": 24.28,
+   "exp": "ia",
+   "got": "aia",
+   "ph": "a b i x l a",
+   "flag": false
+  },
+  {
+   "w": "יֵשׁ",
+   "t": 24.64,
+   "exp": "e",
+   "got": "e",
+   "ph": "l j e",
+   "flag": false
+  },
+  {
+   "w": "לָנוּ",
+   "t": 24.82,
+   "exp": "au",
+   "got": "a",
+   "ph": "ʃ l a n",
+   "flag": false
+  },
+  {
+   "w": "אוֹתָן",
+   "t": 25.01,
+   "exp": "oa",
+   "got": "oa",
+   "ph": "n o t a n",
+   "flag": false
+  },
+  {
+   "w": "כְּלוֹמַר",
+   "t": 25.43,
+   "exp": "oa",
+   "got": "oa",
+   "ph": "n k l o m aː",
+   "flag": false
+  },
+  {
+   "w": "דִּמְעוֹת",
+   "t": 26.31,
+   "exp": "io",
+   "got": "eiao",
+   "ph": "d ɛ iː m a o",
+   "flag": true
+  },
+  {
+   "w": "שֶׁל",
+   "t": 26.84,
+   "exp": "e",
+   "got": "o",
+   "ph": "o tʃ",
+   "flag": false
+  },
+  {
+   "w": "בָּצָל",
+   "t": 26.95,
+   "exp": "aa",
+   "got": "eaa",
+   "ph": "tʃ e b a ts a",
+   "flag": false
+  },
+  {
+   "w": "הֵן",
+   "t": 27.36,
+   "exp": "e",
+   "got": "e",
+   "ph": "l h e",
+   "flag": false
+  },
+  {
+   "w": "בִּכְלָל",
+   "t": 27.5,
+   "exp": "ia",
+   "got": "eia",
+   "ph": "e m b i x l a",
+   "flag": false
+  },
+  {
+   "w": "לֹא",
+   "t": 27.84,
+   "exp": "o",
+   "got": "",
+   "ph": "l",
+   "flag": false
+  },
+  {
+   "w": "עֶצֶב",
+   "t": 27.96,
+   "exp": "ee",
+   "got": "ee",
+   "ph": "e ts e",
+   "flag": false
+  },
+  {
+   "w": "הֵן",
+   "t": 28.4,
+   "exp": "e",
+   "got": "e",
+   "ph": "v h e",
+   "flag": false
+  },
+  {
+   "w": "מַעֲרֶכֶת",
+   "t": 28.89,
+   "exp": "aaee",
+   "got": "eaee",
+   "ph": "e n m a ʁ e x ɛ",
+   "flag": false
+  },
+  {
+   "w": "הַשְּׁטִיפָה",
+   "t": 29.31,
+   "exp": "aia",
+   "got": "eei",
+   "ph": "ɛ d e ʃ d iː f",
+   "flag": true
+  },
+  {
+   "w": "הָאוֹטוֹמָטִית",
+   "t": 29.72,
+   "exp": "aooai",
+   "got": "aooai",
+   "ph": "a h ɔ t o m a t i",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 30.27,
+   "exp": "e",
+   "got": "ii",
+   "ph": "i tʃ i",
+   "flag": true
+  },
+  {
+   "w": "הָעַיִן",
+   "t": 30.38,
+   "exp": "aai",
+   "got": "ia",
+   "ph": "i l a aɪ n",
+   "flag": false
+  }
+ ],
+ "10-trap": [
+  {
+   "w": "וְלָמָּה",
+   "t": 0.13,
+   "exp": "aa",
+   "got": "uaa",
+   "ph": "u l a m a",
+   "flag": false
+  },
+  {
+   "w": "הַבָּצָל",
+   "t": 0.46,
+   "exp": "aaa",
+   "got": "aaea",
+   "ph": "a h a b e ts a",
+   "flag": false
+  },
+  {
+   "w": "עוֹשֶׂה",
+   "t": 0.92,
+   "exp": "oe",
+   "got": "o",
+   "ph": "l o s",
+   "flag": false
+  },
+  {
+   "w": "אֶת",
+   "t": 1.16,
+   "exp": "e",
+   "got": "e",
+   "ph": "e t",
+   "flag": false
+  },
+  {
+   "w": "כָּל",
+   "t": 1.27,
+   "exp": "a",
+   "got": "a",
+   "ph": "t k a l",
+   "flag": false
+  },
+  {
+   "w": "זֶה",
+   "t": 1.47,
+   "exp": "e",
+   "got": "e",
+   "ph": "l z e",
+   "flag": false
+  },
+  {
+   "w": "רֶגַע",
+   "t": 2.65,
+   "exp": "ea",
+   "got": "ea",
+   "ph": "r e ɡ a",
+   "flag": false
+  },
+  {
+   "w": "נַסּוּ",
+   "t": 3.57,
+   "exp": "au",
+   "got": "a",
+   "ph": "n a s",
+   "flag": false
+  },
+  {
+   "w": "לְנַחֵשׁ",
+   "t": 3.91,
+   "exp": "ae",
+   "got": "ueae",
+   "ph": "u l e n a x ɛ ʃ",
+   "flag": true
+  },
+  {
+   "w": "לִפְנֵי",
+   "t": 4.39,
+   "exp": "ie",
+   "got": "ie",
+   "ph": "ʃ l i f n eː",
+   "flag": false
+  },
+  {
+   "w": "שֶׁנַּמְשִׁיךְ",
+   "t": 4.68,
+   "exp": "eai",
+   "got": "eei",
+   "ph": "eː ʃ ə n e m ʃ i x",
+   "flag": false
+  },
+  {
+   "w": "כִּתְבוּ",
+   "t": 6.35,
+   "exp": "iu",
+   "got": "iu",
+   "ph": "k i t v u",
+   "flag": false
+  },
+  {
+   "w": "בַּתְּגוּבוֹת",
+   "t": 6.77,
+   "exp": "auo",
+   "got": "ueeuo",
+   "ph": "u b e t e ɡ u v o t",
+   "flag": true
+  },
+  {
+   "w": "מוּכָנִים",
+   "t": 7.58,
+   "exp": "uai",
+   "got": "uoi",
+   "ph": "m u x o n i m",
+   "flag": true
+  },
+  {
+   "w": "כִּי",
+   "t": 9.14,
+   "exp": "i",
+   "got": "",
+   "ph": "k",
+   "flag": false
+  },
+  {
+   "w": "זֹאת",
+   "t": 9.37,
+   "exp": "o",
+   "got": "io",
+   "ph": "i z o",
+   "flag": false
+  },
+  {
+   "w": "מַלְכּוֹדֶת",
+   "t": 9.58,
+   "exp": "aoe",
+   "got": "aoe",
+   "ph": "t m a l k o d e t",
+   "flag": false
+  },
+  {
+   "w": "בַּטֶּבַע",
+   "t": 10.31,
+   "exp": "aea",
+   "got": "eea",
+   "ph": "b e t e v a",
+   "flag": false
+  },
+  {
+   "w": "מִי",
+   "t": 11.26,
+   "exp": "i",
+   "got": "",
+   "ph": "m",
+   "flag": false
+  },
+  {
+   "w": "שֶׁחוֹתֵךְ",
+   "t": 11.4,
+   "exp": "eoe",
+   "got": "ieoe",
+   "ph": "m i ʃ e x o t e",
+   "flag": false
+  },
+  {
+   "w": "בָּצָל",
+   "t": 11.81,
+   "exp": "aa",
+   "got": "ea",
+   "ph": "x b e ts a",
+   "flag": false
+  },
+  {
+   "w": "הֵן",
+   "t": 12.21,
+   "exp": "e",
+   "got": "e",
+   "ph": "l h e",
+   "flag": false
+  },
+  {
+   "w": "בְּעִיקָּר",
+   "t": 12.36,
+   "exp": "ia",
+   "got": "a",
+   "ph": "m b k a l",
+   "flag": false
+  },
+  {
+   "w": "חַיּוֹת",
+   "t": 12.75,
+   "exp": "ao",
+   "got": "ao",
+   "ph": "l x a j o",
+   "flag": false
+  },
+  {
+   "w": "שֶׁנּוֹגְסוֹת",
+   "t": 13.1,
+   "exp": "eoo",
+   "got": "eoo",
+   "ph": "tʃ e n o k s o",
+   "flag": false
+  },
+  {
+   "w": "בּוֹ",
+   "t": 13.57,
+   "exp": "o",
+   "got": "o",
+   "ph": "t b o",
+   "flag": false
+  },
+  {
+   "w": "הַבָּצָל",
+   "t": 14.73,
+   "exp": "aaa",
+   "got": "aea",
+   "ph": "h a b e ts a",
+   "flag": false
+  },
+  {
+   "w": "לֹא",
+   "t": 15.27,
+   "exp": "o",
+   "got": "",
+   "ph": "l",
+   "flag": false
+  },
+  {
+   "w": "יָכוֹל",
+   "t": 15.34,
+   "exp": "ao",
+   "got": "oeo",
+   "ph": "l ɔ j e x o",
+   "flag": true
+  },
+  {
+   "w": "לִבְרוֹחַ",
+   "t": 15.62,
+   "exp": "ioa",
+   "got": "oioa",
+   "ph": "o l i v r o a x",
+   "flag": true
+  },
+  {
+   "w": "אָז",
+   "t": 16.48,
+   "exp": "a",
+   "got": "a",
+   "ph": "a l",
+   "flag": false
+  },
+  {
+   "w": "הוּא",
+   "t": 16.7,
+   "exp": "u",
+   "got": "",
+   "ph": "l z",
+   "flag": false
+  },
+  {
+   "w": "מִתְגּוֹנֵן",
+   "t": 16.76,
+   "exp": "ioe",
+   "got": "ieoe",
+   "ph": "z m i t ɡ e v o n e n",
+   "flag": false
+  },
+  {
+   "w": "בָּרֶגַע",
+   "t": 17.56,
+   "exp": "aea",
+   "got": "e",
+   "ph": "b ə r e ɡ",
+   "flag": false
+  },
+  {
+   "w": "שֶׁנּוֹגְסִים",
+   "t": 17.96,
+   "exp": "eoi",
+   "got": "aeoi",
+   "ph": "ɡ a ʃ e n o ɡ k s i",
+   "flag": false
+  },
+  {
+   "w": "בּוֹ",
+   "t": 18.49,
+   "exp": "o",
+   "got": "io",
+   "ph": "i m b o",
+   "flag": false
+  },
+  {
+   "w": "הוּא",
+   "t": 18.99,
+   "exp": "u",
+   "got": "",
+   "ph": "h",
+   "flag": false
+  },
+  {
+   "w": "מְשַׁחְרֵר",
+   "t": 19.11,
+   "exp": "ae",
+   "got": "uiee",
+   "ph": "h u m i ʃ e x r e",
+   "flag": true
+  },
+  {
+   "w": "גַּז",
+   "t": 19.62,
+   "exp": "a",
+   "got": "ia",
+   "ph": "r ɡ i a",
+   "flag": false
+  },
+  {
+   "w": "מְגָרֶה",
+   "t": 19.9,
+   "exp": "ae",
+   "got": "iae",
+   "ph": "z m i ɡ a r e",
+   "flag": false
+  },
+  {
+   "w": "אֲנַחְנוּ",
+   "t": 20.36,
+   "exp": "aau",
+   "got": "aa",
+   "ph": "a n a x",
+   "flag": false
+  },
+  {
+   "w": "פָּשׁוּט",
+   "t": 20.75,
+   "exp": "au",
+   "got": "uau",
+   "ph": "n u p a ʃ u",
+   "flag": false
+  },
+  {
+   "w": "נוֹפְלִים",
+   "t": 21.08,
+   "exp": "oi",
+   "got": "oi",
+   "ph": "t n o f l i",
+   "flag": false
+  },
+  {
+   "w": "לְאוֹתָהּ",
+   "t": 21.4,
+   "exp": "oa",
+   "got": "io",
+   "ph": "i m l ɔ t",
+   "flag": true
+  },
+  {
+   "w": "מַלְכּוֹדֶת",
+   "t": 21.7,
+   "exp": "aoe",
+   "got": "aaoe",
+   "ph": "t a m a l k o d e t",
+   "flag": true
+  },
+  {
+   "w": "רַק",
+   "t": 22.61,
+   "exp": "a",
+   "got": "a",
+   "ph": "r a",
+   "flag": false
+  },
+  {
+   "w": "עִם",
+   "t": 22.91,
+   "exp": "i",
+   "got": "i",
+   "ph": "k i",
+   "flag": false
+  },
+  {
+   "w": "סַכִּין",
+   "t": 23.0,
+   "exp": "ai",
+   "got": "iai",
+   "ph": "i m s a k iː n",
+   "flag": false
+  }
+ ],
+ "11-tips": [
+  {
+   "w": "אָז",
+   "t": 0.1,
+   "exp": "a",
+   "got": "a",
+   "ph": "a",
+   "flag": false
+  },
+  {
+   "w": "מָה",
+   "t": 0.36,
+   "exp": "a",
+   "got": "a",
+   "ph": "z m a",
+   "flag": false
+  },
+  {
+   "w": "בֶּאֱמֶת",
+   "t": 0.5,
+   "exp": "eee",
+   "got": "aee",
+   "ph": "a b eː m e",
+   "flag": false
+  },
+  {
+   "w": "עוֹזֵר",
+   "t": 0.88,
+   "exp": "oe",
+   "got": "oe",
+   "ph": "t o z e r",
+   "flag": false
+  },
+  {
+   "w": "סַכִּין",
+   "t": 2.26,
+   "exp": "ai",
+   "got": "ei",
+   "ph": "s e k iː n",
+   "flag": false
+  },
+  {
+   "w": "חַדָּה",
+   "t": 2.66,
+   "exp": "aa",
+   "got": "aea",
+   "ph": "n x a d e a",
+   "flag": false
+  },
+  {
+   "w": "שֶׁמּוֹעֶכֶת",
+   "t": 3.44,
+   "exp": "eoee",
+   "got": "eoe",
+   "ph": "ʃ e m ɔ x ɛ",
+   "flag": false
+  },
+  {
+   "w": "פָּחוֹת",
+   "t": 3.97,
+   "exp": "ao",
+   "got": "ao",
+   "ph": "t b a x o",
+   "flag": false
+  },
+  {
+   "w": "תָּאִים",
+   "t": 4.26,
+   "exp": "ai",
+   "got": "oei",
+   "ph": "o t ɛ ɾ iː",
+   "flag": true
+  },
+  {
+   "w": "וּמַתִּיזָה",
+   "t": 4.62,
+   "exp": "uaia",
+   "got": "uaeia",
+   "ph": "m u m a t e i z a",
+   "flag": false
+  },
+  {
+   "w": "פָּחוֹת",
+   "t": 5.19,
+   "exp": "ao",
+   "got": "ao",
+   "ph": "p a x o",
+   "flag": false
+  },
+  {
+   "w": "עֲרָפֶל",
+   "t": 5.51,
+   "exp": "aae",
+   "got": "e",
+   "ph": "t ə r f ɛ l",
+   "flag": false
+  },
+  {
+   "w": "לַחְתּוֹךְ",
+   "t": 6.04,
+   "exp": "ao",
+   "got": "ao",
+   "ph": "l a x t ə v o",
+   "flag": false
+  },
+  {
+   "w": "לְאַט",
+   "t": 6.54,
+   "exp": "a",
+   "got": "e",
+   "ph": "x l ɛ t",
+   "flag": false
+  },
+  {
+   "w": "לְפִי",
+   "t": 7.18,
+   "exp": "i",
+   "got": "ei",
+   "ph": "l e f i",
+   "flag": false
+  },
+  {
+   "w": "חוֹקְרֵי",
+   "t": 7.46,
+   "exp": "oe",
+   "got": "ioe",
+   "ph": "i x o k r e",
+   "flag": false
+  },
+  {
+   "w": "קוֹרְנֶל",
+   "t": 7.82,
+   "exp": "oe",
+   "got": "eoe",
+   "ph": "e k o n ɛ l",
+   "flag": false
+  },
+  {
+   "w": "בָּצָל",
+   "t": 8.37,
+   "exp": "aa",
+   "got": "ea",
+   "ph": "b e ts a",
+   "flag": false
+  },
+  {
+   "w": "קַר",
+   "t": 8.72,
+   "exp": "a",
+   "got": "a",
+   "ph": "l k a",
+   "flag": false
+  },
+  {
+   "w": "מֵהַמְּקָרֵר",
+   "t": 8.93,
+   "exp": "eaae",
+   "got": "ae",
+   "ph": "a ʁ m m k ə r e r",
+   "flag": false
+  },
+  {
+   "w": "כִּי",
+   "t": 9.85,
+   "exp": "i",
+   "got": "",
+   "ph": "k",
+   "flag": false
+  },
+  {
+   "w": "בַּקּוֹר",
+   "t": 10.0,
+   "exp": "ao",
+   "got": "io",
+   "ph": "k i b ə k o",
+   "flag": false
+  },
+  {
+   "w": "הַגַּז",
+   "t": 10.31,
+   "exp": "aa",
+   "got": "oia",
+   "ph": "o r ə ɡ i a",
+   "flag": true
+  },
+  {
+   "w": "מִתְאַדֶּה",
+   "t": 10.69,
+   "exp": "iae",
+   "got": "iae",
+   "ph": "z m i t a d e",
+   "flag": false
+  },
+  {
+   "w": "פָּחוֹת",
+   "t": 11.11,
+   "exp": "ao",
+   "got": "eao",
+   "ph": "e p a x o t",
+   "flag": true
+  },
+  {
+   "w": "וְאִם",
+   "t": 11.64,
+   "exp": "i",
+   "got": "ei",
+   "ph": "v e ɾ iː",
+   "flag": false
+  },
+  {
+   "w": "אַתֶּם",
+   "t": 12.17,
+   "exp": "ae",
+   "got": "iae",
+   "ph": "iː m a t ə e",
+   "flag": false
+  },
+  {
+   "w": "רוֹצִים",
+   "t": 12.52,
+   "exp": "oi",
+   "got": "eoi",
+   "ph": "e m r o ts i",
+   "flag": false
+  },
+  {
+   "w": "פִּתְרוֹן",
+   "t": 12.83,
+   "exp": "io",
+   "got": "iiao",
+   "ph": "i m p i t a r o",
+   "flag": true
+  },
+  {
+   "w": "קִיצוֹנִי",
+   "t": 13.2,
+   "exp": "ioi",
+   "got": "ioi",
+   "ph": "n k i ts o n i",
+   "flag": false
+  },
+  {
+   "w": "מִשְׁקְפֵי",
+   "t": 14.02,
+   "exp": "ie",
+   "got": "ie",
+   "ph": "m i ʃ k f eː",
+   "flag": false
+  },
+  {
+   "w": "שְׂחִיָּה",
+   "t": 14.4,
+   "exp": "ia",
+   "got": "eeia",
+   "ph": "eː s e x i a",
+   "flag": true
+  }
+ ],
+ "12-recap": [
+  {
+   "w": "בְּקִיצּוּר",
+   "t": 0.1,
+   "exp": "iu",
+   "got": "eiu",
+   "ph": "b e k i ts uː",
+   "flag": false
+  },
+  {
+   "w": "הַתָּאִים",
+   "t": 1.18,
+   "exp": "aai",
+   "got": "ae",
+   "ph": "h a t ə ɛ ɾ m",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 1.64,
+   "exp": "e",
+   "got": "",
+   "ph": "m ʃ",
+   "flag": false
+  },
+  {
+   "w": "הַבָּצָל",
+   "t": 1.76,
+   "exp": "aaa",
+   "got": "ea",
+   "ph": "ʃ l b e ts aː",
+   "flag": false
+  },
+  {
+   "w": "מַחְזִיקִים",
+   "t": 2.13,
+   "exp": "aii",
+   "got": "aii",
+   "ph": "l m a x z i k iː",
+   "flag": false
+  },
+  {
+   "w": "מַלְכּוֹדֶת",
+   "t": 2.57,
+   "exp": "aoe",
+   "got": "iaoe",
+   "ph": "iː m a l k o d e",
+   "flag": true
+  },
+  {
+   "w": "כִּימִית",
+   "t": 2.98,
+   "exp": "ii",
+   "got": "ii",
+   "ph": "t k i m iː t",
+   "flag": false
+  },
+  {
+   "w": "הַסַּכִּין",
+   "t": 3.7,
+   "exp": "aai",
+   "got": "aai",
+   "ph": "h a s a k iː",
+   "flag": false
+  },
+  {
+   "w": "מַפְעִילָה",
+   "t": 4.17,
+   "exp": "aia",
+   "got": "aia",
+   "ph": "l m a f iː l a",
+   "flag": false
+  },
+  {
+   "w": "אוֹתָהּ",
+   "t": 4.55,
+   "exp": "oa",
+   "got": "aa",
+   "ph": "a t a",
+   "flag": true
+  },
+  {
+   "w": "עֲרָפֶל",
+   "t": 5.23,
+   "exp": "aae",
+   "got": "aoi",
+   "ph": "a r ɔ f i",
+   "flag": true
+  },
+  {
+   "w": "מָהִיר",
+   "t": 5.65,
+   "exp": "ai",
+   "got": "i",
+   "ph": "l m h iː r",
+   "flag": false
+  },
+  {
+   "w": "מֵעִיף",
+   "t": 5.97,
+   "exp": "ei",
+   "got": "ei",
+   "ph": "r m e iː",
+   "flag": false
+  },
+  {
+   "w": "אֶת",
+   "t": 6.22,
+   "exp": "e",
+   "got": "e",
+   "ph": "f e",
+   "flag": false
+  },
+  {
+   "w": "הַגַּז",
+   "t": 6.3,
+   "exp": "aa",
+   "got": "eee",
+   "ph": "e t ɛ ɡ ɛ",
+   "flag": true
+  },
+  {
+   "w": "אֶל",
+   "t": 6.66,
+   "exp": "e",
+   "got": "e",
+   "ph": "z e",
+   "flag": false
+  },
+  {
+   "w": "הַפָּנִים",
+   "t": 6.71,
+   "exp": "aai",
+   "got": "eai",
+   "ph": "e l p a n iː m",
+   "flag": false
+  },
+  {
+   "w": "וְהָעַיִן",
+   "t": 7.57,
+   "exp": "aai",
+   "got": "e",
+   "ph": "v ɛ h aɪ",
+   "flag": true
+  },
+  {
+   "w": "שׁוֹטֶפֶת",
+   "t": 8.0,
+   "exp": "oee",
+   "got": "oee",
+   "ph": "n ʃ o t ɛ f e",
+   "flag": false
+  },
+  {
+   "w": "אֶת",
+   "t": 8.43,
+   "exp": "e",
+   "got": "e",
+   "ph": "e t ə",
+   "flag": false
+  },
+  {
+   "w": "עַצְמָהּ",
+   "t": 8.51,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "t ə t a ts m a",
+   "flag": false
+  },
+  {
+   "w": "בְּדִמְעוֹת",
+   "t": 8.85,
+   "exp": "io",
+   "got": "eio",
+   "ph": "b e d iː m ɔ",
+   "flag": false
+  },
+  {
+   "w": "רֶפְלֶקְס",
+   "t": 9.27,
+   "exp": "ee",
+   "got": "ee",
+   "ph": "t r e f l ɛ k s",
+   "flag": false
+  },
+  {
+   "w": "וּבוֹנוּס",
+   "t": 9.9,
+   "exp": "uou",
+   "got": "uou",
+   "ph": "h u b o n u",
+   "flag": false
+  },
+  {
+   "w": "קָטָן",
+   "t": 10.36,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "s k a t a n",
+   "flag": false
+  },
+  {
+   "w": "מַדְעָנִים",
+   "t": 11.21,
+   "exp": "aai",
+   "got": "aei",
+   "ph": "m a d ɛ n iː",
+   "flag": false
+  },
+  {
+   "w": "כְּבָר",
+   "t": 11.66,
+   "exp": "a",
+   "got": "",
+   "ph": "m k v",
+   "flag": false
+  },
+  {
+   "w": "יָצְרוּ",
+   "t": 11.86,
+   "exp": "au",
+   "got": "a",
+   "ph": "r j a ts r",
+   "flag": false
+  },
+  {
+   "w": "בָּצָל",
+   "t": 12.2,
+   "exp": "aa",
+   "got": "uea",
+   "ph": "r u b e ts a",
+   "flag": true
+  },
+  {
+   "w": "שֶׁלֹּא",
+   "t": 12.55,
+   "exp": "eo",
+   "got": "e",
+   "ph": "l ʃ e l",
+   "flag": false
+  },
+  {
+   "w": "מְדַמֵּעַ",
+   "t": 12.8,
+   "exp": "aea",
+   "got": "oiee",
+   "ph": "l o m i d e m ɛ",
+   "flag": true
+  },
+  {
+   "w": "בְּעֶזְרַת",
+   "t": 13.68,
+   "exp": "ea",
+   "got": "ea",
+   "ph": "b eː z r a",
+   "flag": false
+  },
+  {
+   "w": "כִּיבּוּי",
+   "t": 14.13,
+   "exp": "iu",
+   "got": "iu",
+   "ph": "t k i b uː",
+   "flag": false
+  },
+  {
+   "w": "שֶׁל",
+   "t": 14.42,
+   "exp": "e",
+   "got": "u",
+   "ph": "uː ʃ",
+   "flag": false
+  },
+  {
+   "w": "הָאַנְזִים",
+   "t": 14.54,
+   "exp": "aai",
+   "got": "eai",
+   "ph": "ʃ e l a n z iː",
+   "flag": false
+  },
+  {
+   "w": "הַשֵּׁנִי",
+   "t": 14.86,
+   "exp": "aei",
+   "got": "iaei",
+   "ph": "iː m a ʃ ɛ n iː",
+   "flag": false
+  },
+  {
+   "w": "אָז",
+   "t": 15.28,
+   "exp": "a",
+   "got": "a",
+   "ph": "a",
+   "flag": false
+  },
+  {
+   "w": "אוּלַי",
+   "t": 15.57,
+   "exp": "ua",
+   "got": "ua",
+   "ph": "z u l aː",
+   "flag": false
+  },
+  {
+   "w": "יוֹם",
+   "t": 15.84,
+   "exp": "o",
+   "got": "o",
+   "ph": "j o",
+   "flag": false
+  },
+  {
+   "w": "אֶחָד",
+   "t": 15.97,
+   "exp": "ea",
+   "got": "oea",
+   "ph": "o m e x a",
+   "flag": false
+  },
+  {
+   "w": "נְסַפֵּר",
+   "t": 16.24,
+   "exp": "ae",
+   "got": "aiae",
+   "ph": "a n i s a p e",
+   "flag": true
+  },
+  {
+   "w": "לַיְּלָדִים",
+   "t": 16.64,
+   "exp": "aai",
+   "got": "eeei",
+   "ph": "e ɾ l eː l e d iː",
+   "flag": true
+  },
+  {
+   "w": "שֶׁפַּעַם",
+   "t": 17.06,
+   "exp": "eaa",
+   "got": "aa",
+   "ph": "m ʃ ə p a a m",
+   "flag": false
+  },
+  {
+   "w": "בָּצָל",
+   "t": 17.98,
+   "exp": "aa",
+   "got": "ea",
+   "ph": "b e ts a",
+   "flag": false
+  },
+  {
+   "w": "הָיָה",
+   "t": 18.35,
+   "exp": "aa",
+   "got": "aea",
+   "ph": "a l ɛ j a",
+   "flag": false
+  },
+  {
+   "w": "גּוֹרֵם",
+   "t": 18.57,
+   "exp": "oe",
+   "got": "aeo",
+   "ph": "a ɡ e v o r",
+   "flag": true
+  },
+  {
+   "w": "לִבְכּוֹת",
+   "t": 18.93,
+   "exp": "io",
+   "got": "io",
+   "ph": "r l i f k o t",
+   "flag": false
+  }
+ ],
+ "13-end": [
+  {
+   "w": "יֵשׁ",
+   "t": 0.1,
+   "exp": "e",
+   "got": "e",
+   "ph": "j e ʃ",
+   "flag": false
+  },
+  {
+   "w": "לָכֶם",
+   "t": 0.31,
+   "exp": "ae",
+   "got": "ae",
+   "ph": "ʃ l a x ɛ",
+   "flag": false
+  },
+  {
+   "w": "שְׁאֵלָה",
+   "t": 0.57,
+   "exp": "ea",
+   "got": "ea",
+   "ph": "m ʃ e l a",
+   "flag": false
+  },
+  {
+   "w": "טוֹבָה",
+   "t": 0.93,
+   "exp": "oa",
+   "got": "aoa",
+   "ph": "a t o v a",
+   "flag": true
+  },
+  {
+   "w": "כִּתְבוּ",
+   "t": 2.3,
+   "exp": "iu",
+   "got": "i",
+   "ph": "k i t v",
+   "flag": false
+  },
+  {
+   "w": "אוֹתָהּ",
+   "t": 2.64,
+   "exp": "oa",
+   "got": "oa",
+   "ph": "v o t a",
+   "flag": false
+  },
+  {
+   "w": "בַּתְּגוּבוֹת",
+   "t": 2.84,
+   "exp": "auo",
+   "got": "aeeuo",
+   "ph": "a b e t e ɡ u v o t",
+   "flag": false
+  },
+  {
+   "w": "אוּלַי",
+   "t": 3.94,
+   "exp": "ua",
+   "got": "ua",
+   "ph": "u l a",
+   "flag": false
+  },
+  {
+   "w": "הִיא",
+   "t": 4.25,
+   "exp": "i",
+   "got": "i",
+   "ph": "h i",
+   "flag": false
+  },
+  {
+   "w": "תִּהְיֶה",
+   "t": 4.35,
+   "exp": "ie",
+   "got": "ie",
+   "ph": "i t e j",
+   "flag": false
+  },
+  {
+   "w": "הַפֶּרֶק",
+   "t": 4.62,
+   "exp": "aee",
+   "got": "aee",
+   "ph": "h a p e r e",
+   "flag": false
+  },
+  {
+   "w": "הַבָּא",
+   "t": 4.99,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "k a b a",
+   "flag": false
+  },
+  {
+   "w": "וְתַעַקְבוּ",
+   "t": 5.34,
+   "exp": "aau",
+   "got": "eau",
+   "ph": "v e t a k v u",
+   "flag": false
+  },
+  {
+   "w": "שֶׁלֹּא",
+   "t": 6.56,
+   "exp": "eo",
+   "got": "eo",
+   "ph": "ʃ e l o",
+   "flag": false
+  },
+  {
+   "w": "תְּפַסְפְּסוּ",
+   "t": 6.89,
+   "exp": "au",
+   "got": "oeau",
+   "ph": "o t e f a s p s u",
+   "flag": true
+  },
+  {
+   "w": "וּבַפֶּרֶק",
+   "t": 8.52,
+   "exp": "uaee",
+   "got": "uoei",
+   "ph": "u v o p e ʁ i",
+   "flag": true
+  },
+  {
+   "w": "הַבָּא",
+   "t": 9.09,
+   "exp": "aa",
+   "got": "aa",
+   "ph": "k a b a",
+   "flag": false
+  },
+  {
+   "w": "לָמָּה",
+   "t": 9.83,
+   "exp": "aa",
+   "got": "a",
+   "ph": "l a m",
+   "flag": false
+  },
+  {
+   "w": "הַשָּׁמַיִם",
+   "t": 10.1,
+   "exp": "aaai",
+   "got": "a",
+   "ph": "m a ʃ m aɪ",
+   "flag": false
+  },
+  {
+   "w": "כְּחוּלִּים",
+   "t": 10.56,
+   "exp": "ui",
+   "got": "ui",
+   "ph": "n k x u l i m",
+   "flag": false
+  },
+  {
+   "w": "וְלֹא",
+   "t": 11.4,
+   "exp": "o",
+   "got": "eo",
+   "ph": "v e l o",
+   "flag": false
+  },
+  {
+   "w": "סְגוּלִּים",
+   "t": 11.66,
+   "exp": "ui",
+   "got": "oeui",
+   "ph": "l o s e ɡ u l i m",
+   "flag": true
+  },
+  {
+   "w": "נִתְרָאֶה",
+   "t": 13.12,
+   "exp": "iae",
+   "got": "iee",
+   "ph": "n i t r e e",
+   "flag": false
+  }
+ ]
+}

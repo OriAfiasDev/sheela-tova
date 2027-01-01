@@ -1,0 +1,88 @@
+name: motion-video
+on:
+  push:
+    paths: ["motion/videos/**"]
+  workflow_dispatch:
+    inputs:
+      video: { description: "video file name without .json", required: true }
+permissions:
+  contents: write
+concurrency:
+  group: motion-video-${{ github.event.inputs.video || github.sha }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.p.outputs.name }}
+      chunks: ${{ steps.p.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: p
+        run: |
+          name="${{ github.event.inputs.video }}"
+          if [ -z "$name" ]; then name=$(git diff --name-only HEAD~1 HEAD -- motion/videos | head -1 | xargs -r basename | sed 's/\.json$//'); fi
+          [ -n "$name" ] || { echo "no video"; exit 1; }
+          n=$(jq -r '.chunks // 8' motion/videos/$name.json)
+          echo "name=$name" >> $GITHUB_OUTPUT
+          echo "chunks=$(jq -cn --argjson n $n '[range(0;$n)]')" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      max-parallel: 20
+      matrix:
+        idx: ${{ fromJson(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: motion/package.json }
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - working-directory: motion
+        run: npm install --no-audit --no-fund
+      - name: render chunk
+        run: |
+          V=motion/videos/${{ needs.plan.outputs.name }}.json
+          python3 - "$V" ${{ matrix.idx }} ${{ strategy.job-total }} > /tmp/chunk.json <<'PY'
+          import json,sys,math
+          v=json.load(open(sys.argv[1])); i=int(sys.argv[2]); k=int(sys.argv[3])
+          fps=v.get('fps',30); n=round(v['duration']*fps); per=math.ceil(n/k)
+          a=i*per; b=min(n,a+per)
+          c={x:v[x] for x in ('page','width','height','fps','query') if x in v}
+          c.update(start=a/fps,count=max(0,b-a),out='seg.mp4',crf=14)
+          print(json.dumps(c))
+          PY
+          cat /tmp/chunk.json
+          node motion/render.mjs /tmp/chunk.json /tmp/seg
+          mv /tmp/seg/seg.mp4 /tmp/seg/seg-$(printf %03d ${{ matrix.idx }}).mp4
+          mv /tmp/seg/timing.txt /tmp/seg/timing-$(printf %03d ${{ matrix.idx }}).txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "seg-${{ matrix.idx }}", path: /tmp/seg/, retention-days: 2 }
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/segs, pattern: "seg-*", merge-multiple: true }
+      - name: concat, finish, mux
+        run: |
+          name=${{ needs.plan.outputs.name }}; V=motion/videos/$name.json; O=/tmp/out/$name; mkdir -p $O
+          ls /tmp/segs
+          for f in $(ls /tmp/segs/seg-*.mp4 | sort); do echo "file '$f'"; done > /tmp/list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i /tmp/list.txt -c copy /tmp/raw.mp4
+          fin=$(jq -r '.finish // "null"' $V); aud=$(jq -r '.audio // empty' $V)
+          if [ -n "$aud" ]; then
+            ffmpeg -y -v error -i /tmp/raw.mp4 -i "$aud" -vf "$fin" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest $O/video.mp4
+          else
+            ffmpeg -y -v error -i /tmp/raw.mp4 -vf "$fin" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p $O/video.mp4
+          fi
+          cat /tmp/segs/timing-*.txt | awk -F= '{s+=$2; if($2>m)m=$2} END{printf "render_seconds_total=%.1f\nrender_seconds_longest_chunk=%.1f\n",s,m}' > $O/timing.txt
+          cat $O/timing.txt
+          cd $O && git init -q && git checkout -q -b "renders/$name" && git add -A && \
+            git -c user.name=render-bot -c user.email=render-bot@users.noreply.github.com commit -qm "render $name" && \
+            git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "renders/$name"

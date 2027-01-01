@@ -1,7 +1,8 @@
 // Procedural 3D assets for the onion episode.
 import { THREE, PAL } from './core.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-export const ONION_PROFILE=[[0.0,-1.02],[0.18,-1.0],[0.42,-0.93],[0.72,-0.74],[0.93,-0.45],[1.0,-0.1],[0.96,0.22],[0.82,0.5],[0.6,0.74],[0.36,0.92],[0.18,1.08],[0.09,1.3],[0.05,1.52],[0.0,1.62]];
+const ONION_KEYS=[[0.0,-1.02],[0.18,-1.0],[0.42,-0.93],[0.72,-0.74],[0.93,-0.45],[1.0,-0.1],[0.96,0.22],[0.82,0.5],[0.6,0.74],[0.36,0.92],[0.18,1.08],[0.09,1.3],[0.05,1.52],[0.0,1.62]];
+export const ONION_PROFILE=(()=>{const c=new THREE.SplineCurve(ONION_KEYS.map(([r,y])=>new THREE.Vector2(r,y)));return c.getPoints(96).map(p=>[Math.max(0,p.x),p.y]);})();
 function veinTexture(){
   const cv=document.createElement('canvas');cv.width=1024;cv.height=512;const g=cv.getContext('2d');
   const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#d7a9e6');gr.addColorStop(0.2,'#9b52b8');gr.addColorStop(0.6,'#7a3896');gr.addColorStop(1,'#b98aa8');
@@ -14,7 +15,7 @@ function veinTexture(){
 }
 export function makeOnion(){
   const pts=ONION_PROFILE.map(([r,y])=>new THREE.Vector2(r,y));
-  const geo=new THREE.LatheGeometry(pts,160);
+  const geo=new THREE.LatheGeometry(pts,128); geo.computeVertexNormals();
   const mat=()=>new THREE.MeshPhysicalMaterial({map:veinTexture(),roughness:0.45,clearcoat:0.45,clearcoatRoughness:0.4,envMapIntensity:0.6,sheen:0.5,sheenColor:new THREE.Color(0xffd6ff),sheenRoughness:0.4,side:THREE.DoubleSide});
   const group=new THREE.Group();
   const whole=new THREE.Mesh(geo,mat());whole.castShadow=true;group.add(whole);
@@ -28,7 +29,7 @@ function ringsTexture(){ // cut face: concentric onion layers following the prof
   const cv=document.createElement('canvas');cv.width=1024;cv.height=1024;const g=cv.getContext('2d');
   g.fillStyle='#8a4fa6';g.fillRect(0,0,1024,1024);
   const map=(r,y,k)=>[512+r*k*430,560-y*k*330];
-  const N=12;
+  const N=14;
   for(let i=0;i<N;i++){const k=1-i/N*0.92;
     g.beginPath();ONION_PROFILE.forEach(([r,y],j)=>{const [x,yy]=map(r,y,k);j?g.lineTo(x,yy):g.moveTo(x,yy);});
     [...ONION_PROFILE].reverse().forEach(([r,y])=>{const [x,yy]=map(-r,y,k);g.lineTo(x,yy);});g.closePath();

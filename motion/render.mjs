@@ -15,7 +15,7 @@ const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle
 const W = job.width || 1920, H = job.height || 1080, FPS = job.fps || 30;
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 page.on('console', m => console.log('[page]', m.text())); page.on('pageerror', e => console.log('[pageerror]', e.message));
-await page.goto(`http://127.0.0.1:8123/pages/${job.page}.html?w=${W}&h=${H}`);
+await page.goto(`http://127.0.0.1:8123/pages/${job.page}.html?w=${W}&h=${H}${job.query ? '&' + job.query : ''}`);
 await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
 const t0 = Date.now();
 if (job.frames) {
@@ -25,9 +25,9 @@ if (job.frames) {
   }
 } else {
   const dur = job.duration || await page.evaluate(() => window.__duration);
-  const start = job.start || 0; const n = Math.round(dur * FPS);
+  const start = job.start || 0; const n = job.count || Math.round(dur * FPS);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(FPS), '-i', '-',
-    '-vf', job.finish || 'null', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', path.join(outDir, job.out || 'video.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-vf', job.finish || 'null', '-c:v', 'libx264', '-preset', 'medium', '-crf', String(job.crf || 17), '-pix_fmt', 'yuv420p', path.join(outDir, job.out || 'video.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = 0; i < n; i++) {
     await page.evaluate(t => window.__render(t), start + i / FPS);
     const buf = await page.screenshot({ type: 'jpeg', quality: 95 });

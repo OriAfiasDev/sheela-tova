@@ -22,8 +22,10 @@ export function noise1(t,seed=0){ // smooth value noise for handheld camera
   const u=fr*fr*(3-2*fr);return lerp(h(f),h(f+1),u)*2-1;
 }
 // ---------------- stage ----------------
+export const Q=new URLSearchParams(location.search);
 export function makeStage({bloom=0.3,dof=true,aa=true}={}){
-  const W=+new URLSearchParams(location.search).get('w')||1920, H=+new URLSearchParams(location.search).get('h')||1080;
+  const W=+Q.get('w')||1920, H=+Q.get('h')||1080;
+  if(Q.get('dof')==='0')dof=false; if(Q.get('bloom')==='0')bloom=0; if(Q.get('aa')==='0')aa=false;
   const renderer=new THREE.WebGLRenderer({antialias:aa,preserveDrawingBuffer:true,powerPreference:'high-performance'});
   renderer.setSize(W,H); renderer.setPixelRatio(1);
   renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.82;
@@ -39,7 +41,7 @@ export function makeStage({bloom=0.3,dof=true,aa=true}={}){
   composer.addPass(new RenderPass(scene,camera));
   let bokeh=null;
   if(dof){ bokeh=new BokehPass(scene,camera,{focus:6,aperture:0.0022,maxblur:0.008}); composer.addPass(bokeh); }
-  const bl=new UnrealBloomPass(new THREE.Vector2(W/4,H/4),bloom,0.5,0.92); composer.addPass(bl);
+  let bl=null; if(bloom>0){bl=new UnrealBloomPass(new THREE.Vector2(W/4,H/4),bloom,0.5,0.92); composer.addPass(bl);}
   composer.addPass(new OutputPass());
   return {renderer,scene,camera,composer,bokeh,bloom:bl,W,H};
 }

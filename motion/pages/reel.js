@@ -22,6 +22,9 @@ const rm=new THREE.Mesh(onion.geo,onion.mat());rm.material.clippingPlanes=[new T
 const capL=makeCutFace();capL.rotation.y=Math.PI/2;capL.position.x=0.001;leftHalf.add(lm,capL);
 const capR=makeCutFace();capR.rotation.y=-Math.PI/2;capR.position.x=-0.001;rightHalf.add(rm,capR);
 scene.add(leftHalf,rightHalf);
+const LP=new THREE.Plane(new THREE.Vector3(-1,0,0),0), RP=new THREE.Plane(new THREE.Vector3(1,0,0),0);
+function syncClip(){leftHalf.updateMatrixWorld(true);rightHalf.updateMatrixWorld(true);
+  lm.material.clippingPlanes[0].copy(LP).applyMatrix4(leftHalf.matrixWorld);rm.material.clippingPlanes[0].copy(RP).applyMatrix4(rightHalf.matrixWorld);}
 const knife=makeKnife();scene.add(knife);
 // mist droplets
 const DN=420;const drops=new THREE.InstancedMesh(new THREE.SphereGeometry(0.025,10,8),new THREE.MeshPhysicalMaterial({color:0xcdf2a8,emissive:0x9bd86a,emissiveIntensity:1.4,roughness:0.1,transparent:true,opacity:0.95}),DN);
@@ -71,7 +74,7 @@ window.__render=(t)=>{
     const whole=lt<2.55;onion.group.visible=whole;leftHalf.visible=rightHalf.visible=!whole;
     onion.group.rotation.y=0;onion.group.position.set(0,0,0);
     leftHalf.position.set(-split*0.9,0,0);leftHalf.rotation.z=split*0.06;
-    rightHalf.position.set(split*3.2,0,-split*2.5);rightHalf.rotation.z=-split*0.2;
+    rightHalf.position.set(split*3.2,0,-split*2.5);rightHalf.rotation.z=-split*0.2;syncClip();
     const kd=E.inOut(prog(lt,1.2,1.3));knife.position.set(-0.9,lerp(2.6,-0.9,kd),0);knife.rotation.set(0,Math.PI/2,lerp(-0.15,0,kd));
     knife.visible=lt<3.2;
     const orbit=E.inOut(prog(lt,0,6.5));
@@ -94,14 +97,14 @@ window.__render=(t)=>{
   if(sid==='s4'){
     mol.group.visible=true;
     const intro=E.outExpo(prog(lt,0,1.6));
-    mol.group.rotation.set(0.25,lt*0.35+Math.PI*0.1,0.1);mol.group.scale.setScalar(lerp(0.2,1,intro));
+    mol.group.rotation.set(0.25,Math.sin(lt*0.55)*0.55,0.05);mol.group.scale.setScalar(lerp(0.2,1,intro));
     const end=E.inOut(prog(lt,4.4,1.2));
     camera.position.set(lerp(0,0,end),lerp(0.6,0.2,end),lerp(9,11,end));camera.lookAt(0,0,0);
     mol.group.position.set(0,lerp(0,0.5,end),-end*4);
     focus=camera.position.distanceTo(mol.group.position);
     const names=['C','S','O'];
     labels.forEach((lb,i)=>{const at=mol.atoms.find(a=>a.el===names[i]);const wp=at.mesh.getWorldPosition(V(0,0,0));
-      lb.at3D(wp,camera,W,H,prog(lt,1.4+i*0.5,0.4)*(1-prog(lt,4.3,0.3)),-80);});
+      lb.at3D(wp,camera,W,H,prog(lt,1.4+i*0.5,0.4)*(1-prog(lt,4.3,0.3)),[-90,90,-90][i]);});
     k4.update(lt,{});
   } else { labels.forEach(l=>l.place(0,0,0)); k4.update(-1); }
   if(bokeh){bokeh.uniforms.focus.value=focus;}

@@ -11,6 +11,7 @@ from transformers import Wav2Vec2ForCTC, Wav2Vec2FeatureExtractor
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from voice_respell import respell
+from pron_align import check_line
 MODEL = "facebook/wav2vec2-xlsr-53-espeak-cv-ft"
 fe = Wav2Vec2FeatureExtractor.from_pretrained(MODEL)
 model = Wav2Vec2ForCTC.from_pretrained(MODEL).eval()
@@ -89,7 +90,12 @@ def check_item(job, item):
         ao = any(e == "o" and g == "a" for e, g in zip(exp, got)) or any(e == "a" and g == "o" for e, g in zip(exp, got))
         flag = bool(exp) and (ao or dist >= max(2, len(exp)))
         res.append({"w": w["w"], "t": round(w["t"], 2), "exp": "".join(exp), "got": "".join(got), "ph": " ".join(got_ph), "flag": flag})
+    al = check_line([w["w"] for w in words], [p for p, _ in phon])
+    for r, a in zip(res, al):
+        r.update({"flag_window": r["flag"], "flag": a["flag"], "why": a["why"], "exp": a["exp"], "got": a["got"]})
     return res
+def phonemes_of(mp3):
+    return [p for p, _ in recognise(load(mp3))]
 def main(jobs):
     (ROOT / "tts/check").mkdir(parents=True, exist_ok=True)
     for job in jobs:
@@ -99,7 +105,7 @@ def main(jobs):
             r = check_item(job, item)
             if r is None: continue
             report[item["name"]] = r
-            fl = [f"{x['w']}({x['exp']}→{x['got']})" for x in r if x["flag"]]
+            fl = [f"{x['w']}({x['exp']}→{x['got']} {x['why']})" for x in r if x["flag"]]
             print(job, item["name"], f"{len(fl)}/{len(r)} flagged:", " ".join(fl))
         (ROOT / "tts/check" / f"{job}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
 if __name__ == "__main__":

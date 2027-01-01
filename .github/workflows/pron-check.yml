@@ -5,6 +5,10 @@ on:
       jobs:
         description: "space-separated tts job names"
         required: true
+      fix:
+        description: "yes to respell flagged words and regenerate"
+        required: false
+        default: "no"
 permissions:
   contents: write
 concurrency:
@@ -23,12 +27,15 @@ jobs:
           key: hf-wav2vec2-xlsr-53-espeak-cv-ft
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install "transformers>=4.40" huggingface_hub numpy
+      - run: pip install "transformers>=4.40" huggingface_hub numpy "edge-tts>=7.2"
       - run: python tools/pron_check.py ${{ inputs.jobs }}
+      - name: fix flagged words and listen again
+        if: ${{ inputs.fix == 'yes' }}
+        run: for j in ${{ inputs.jobs }}; do python tools/pron_fix.py $j; done; python tools/pron_check.py ${{ inputs.jobs }}
       - name: commit report
         run: |
           git config user.name "tts-bot"
           git config user.email "tts-bot@users.noreply.github.com"
-          git add tts/check
+          git add tts/check tts/out pronunciation.json
           git diff --cached --quiet || git commit -m "pron-check: report"
           git pull --rebase -X theirs && git push

@@ -69,7 +69,11 @@ export class KText{
     if(plate){this.plate=document.createElement('div');Object.assign(this.plate.style,{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)',width:'110%',height:'140%',background:plate,borderRadius:(size*0.35)+'px',zIndex:-1});this.el.style.isolation='isolate';this.el.appendChild(this.plate);}
     this.words=words.map(w=>{
       const span=document.createElement('span'); span.style.display='inline-block'; if(/^[0-9]/.test(w.text)) span.style.direction='ltr'; span.style.margin=`0 ${size*gap/2}px`; span.style.position='relative';
-      const letters=[...w.text].map(ch=>{const l=document.createElement('span');l.textContent=ch;l.style.display='inline-block';l.style.willChange='transform';span.appendChild(l);return l;});
+      // letters are separate boxes, so a number is laid out left to right; punctuation after a number ("1:") belongs
+      // on its left in a Hebrew line, so it is moved in front of the digits
+      const nm=/^([0-9][0-9.,]*?)([:;!?.,)]+)$/.exec(w.text);
+      const chars=nm?[...[...nm[2]].reverse(),...nm[1]]:[...w.text];
+      const letters=chars.map(ch=>{const l=document.createElement('span');l.textContent=ch;l.style.display='inline-block';l.style.willChange='transform';span.appendChild(l);return l;});
       if(w.hl){const bar=document.createElement('div');Object.assign(bar.style,{position:'absolute',left:'-4%',right:'-4%',bottom:'6%',height:'34%',background:w.hl,zIndex:-1,transformOrigin:'right center',borderRadius:'10px'});span.appendChild(bar);w.bar=bar;}
       if(w.color) span.style.color=w.color;
       this.el.appendChild(span); return {...w,span,letters};

@@ -4,3 +4,4 @@ episode,phase,start_utc,end_utc,week_pct_start,week_pct_end,five_hour_pct_start,
 style-reel-v3,render,2027-01-01T05:50Z,2027-01-01T06:40Z,27,27,0,0,27.5,64,4.0,browser 3D engine on Actions; 99% of frame time is page capture; usage line did not move (unknown)
 001-onion-v3,render,2027-01-01T09:33Z,2027-01-01T11:36Z,27,27,0,0,283.1,353,3.1,8 parts (6 at a time) plus re-assembly; ~2h wall; usage line did not move (unknown); first assembly failed on 100MB file limit
 002-sky,narration+render+patch,2027-01-01T17:19:00Z,2027-01-01T19:05:00Z,,,,,263,236,1.73,full render 182 min + patch 54 min (3:03-4:07 re-rendered for the Mars glow and the home experiment); usage line not read
+003-yawn,narration+checks+stills+2 renders,2027-01-01T19:55:00Z,2027-01-01T21:40:00Z,,,,,256.6,324,,two full renders (second added camera drift after QA found still stretches); usage line not read

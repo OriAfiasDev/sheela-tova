@@ -1,38 +1,57 @@
 {
-  "channel": "שאלה טובה",
-  "timezone": "Asia/Jerusalem",
-  "default_publish_time": "19:00",
-  "note": "Publish only entries whose status is \"ready\". Everything else is a draft and must be skipped.",
-  "entries": [
-    {
-      "id": "001-onion",
-      "status": "ready",
-      "publish_at": "2027-01-01T19:00:00+02:00",
-      "meta": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/001-onion/meta.json",
-      "video": {
-        "url": "https://github.com/OriAfiasDev/sheela-tova/releases/download/render-ep001-v3/video.mp4",
-        "max_mb": 200,
-        "size_mb": 144
-      }
-    },
-    {
-      "id": "002-sky",
-      "status": "ready",
-      "publish_at": "2027-01-02T19:00:00+02:00",
-      "meta": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/002-sky/meta.json",
-      "video": {
-        "url": "https://github.com/OriAfiasDev/sheela-tova/releases/download/render-ep002-v3/video.mp4",
-        "max_mb": 200,
-        "size_mb": 148
-      },
-      "checks": {
-        "facts": "sources.md, each claim checked at its source",
-        "narration": "pron-check: 0 flagged words",
-        "picture": "no dark or empty seconds; contact sheets reviewed",
-        "sync": "audio offset 0 ms at 3 points",
-        "file": "public link opens without sign-in, 147 MB",
-        "titles": "title_check ok; reason titles verified on frames 1:42 and 1:53"
-      }
-    }
-  ]
+ "channel": "שאלה טובה",
+ "timezone": "Asia/Jerusalem",
+ "default_publish_time": "19:00",
+ "note": "Publish only entries whose status is \"ready\". Everything else is a draft and must be skipped.",
+ "entries": [
+  {
+   "id": "001-onion",
+   "status": "ready",
+   "publish_at": "2027-01-01T19:00:00+02:00",
+   "meta": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/001-onion/meta.json",
+   "video": {
+    "url": "https://github.com/OriAfiasDev/sheela-tova/releases/download/render-ep001-v3/video.mp4",
+    "max_mb": 200,
+    "size_mb": 144
+   }
+  },
+  {
+   "id": "002-sky",
+   "status": "ready",
+   "publish_at": "2027-01-02T19:00:00+02:00",
+   "meta": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/002-sky/meta.json",
+   "video": {
+    "url": "https://github.com/OriAfiasDev/sheela-tova/releases/download/render-ep002-v3/video.mp4",
+    "max_mb": 200,
+    "size_mb": 148
+   },
+   "checks": {
+    "facts": "sources.md, each claim checked at its source",
+    "narration": "pron-check: 0 flagged words",
+    "picture": "no dark or empty seconds; contact sheets reviewed",
+    "sync": "audio offset 0 ms at 3 points",
+    "file": "public link opens without sign-in, 147 MB",
+    "titles": "title_check ok; reason titles verified on frames 1:42 and 1:53"
+   }
+  },
+  {
+   "id": "003-yawn",
+   "status": "ready",
+   "publish_at": "2027-01-03T19:00:00+02:00",
+   "meta": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/003-yawn/meta.json",
+   "video": {
+    "url": "https://github.com/OriAfiasDev/sheela-tova/releases/download/render-ep003-v2/video.mp4",
+    "max_mb": 200,
+    "size_mb": 122
+   },
+   "checks": {
+    "facts": "sources.md, each claim checked at its source",
+    "narration": "pron-check: 0 flagged words",
+    "picture": "no dark or empty seconds (recap opens on the navy brand background, content visible); 7 quiet 3-second holds, in line with episode 2; contact sheets reviewed",
+    "sync": "audio offset 0 ms at 3 points",
+    "file": "public link opens without sign-in, 122 MB",
+    "titles": "title_check ok; titles reviewed on frames"
+   }
+  }
+ ]
 }

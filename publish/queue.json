@@ -14,6 +14,24 @@
         "max_mb": 200,
         "size_mb": 144
       }
+    },
+    {
+      "id": "002-sky",
+      "status": "ready",
+      "publish_at": "2027-01-02T19:00:00+02:00",
+      "meta": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/002-sky/meta.json",
+      "video": {
+        "url": "https://github.com/OriAfiasDev/sheela-tova/releases/download/render-ep002-v2/video.mp4",
+        "max_mb": 200,
+        "size_mb": 147
+      },
+      "checks": {
+        "facts": "sources.md, each claim checked at its source",
+        "narration": "pron-check: 0 flagged words",
+        "picture": "no dark or empty seconds; contact sheets reviewed",
+        "sync": "audio offset 0 ms at 3 points",
+        "file": "public link opens without sign-in, 147 MB"
+      }
     }
   ]
 }

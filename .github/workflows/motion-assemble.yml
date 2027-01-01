@@ -1,0 +1,35 @@
+name: motion-assemble
+on:
+  workflow_dispatch:
+    inputs:
+      video: { description: "video file name without .json", required: true }
+      run_id: { description: "motion-video run whose parts to use", required: true }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/segs, pattern: "seg-*", merge-multiple: true, run-id: "${{ github.event.inputs.run_id }}", github-token: "${{ github.token }}" }
+      - name: concat, finish, mux
+        run: |
+          name=${{ github.event.inputs.video }}; V=motion/videos/$name.json; O=/tmp/out/$name; mkdir -p $O
+          ls /tmp/segs
+          for f in $(ls /tmp/segs/seg-*.mp4 | sort); do echo "file '$f'"; done > /tmp/list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i /tmp/list.txt -c copy /tmp/raw.mp4
+          fin=$(jq -r '.finish // "null"' $V); aud=$(jq -r '.audio // empty' $V)
+          if [ -n "$aud" ]; then
+            ffmpeg -y -v error -i /tmp/raw.mp4 -i "$aud" -vf "$fin" -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest $O/video.mp4
+          else
+            ffmpeg -y -v error -i /tmp/raw.mp4 -vf "$fin" -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p $O/video.mp4
+          fi
+          cat /tmp/segs/timing-*.txt | awk -F= '{s+=$2; if($2>m)m=$2} END{printf "render_seconds_total=%.1f\nrender_seconds_longest_chunk=%.1f\n",s,m}' > $O/timing.txt
+          cat /tmp/segs/split-*.txt >> $O/timing.txt || true; cat $O/timing.txt
+          cd $O && if [ $(stat -c %s video.mp4) -gt 95000000 ]; then split -b 90m -d video.mp4 video.mp4.part- && rm video.mp4; fi && ls -la && \
+            git init -q && git checkout -q -b "renders/$name" && git add -A && \
+            git -c user.name=render-bot -c user.email=render-bot@users.noreply.github.com commit -qm "render $name" && \
+            git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "renders/$name"

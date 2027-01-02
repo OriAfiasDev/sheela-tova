@@ -1,5 +1,5 @@
 {
-  "note": "19:00 Israel schedule. Ranking set by Ori on Jan 1 2027; on Jan 1 20:03 he approved two trend episodes (snowflakes Jan 7, moon near the horizon Jan 21). Jan 13-20 open; Ori asked (Jan 1 22:04) that we choose and rank new topics ourselves after a trend check, keeping at least three days scheduled ahead. Each episode's closing teaser names teaser_next.",
+  "note": "19:00 Israel schedule. Ranking set by Ori on Jan 1 2027; on Jan 1 20:03 he approved two trend episodes (snowflakes Jan 7, moon near the horizon Jan 21). Ori asked (Jan 1 22:04) that we choose and rank new topics ourselves after a trend check, keeping at least three days scheduled ahead. Each episode's closing teaser names teaser_next. Jan 13-20 and 22 chosen on Jan 2 after a trend check (Israel winter, CES, Australian Open, Tu BiShvat), mixing body, nature, tech, animals, sport, space and everyday topics. IDs before 021 were renumbered by date.",
   "order": [
     {
       "ep": 2,
@@ -79,24 +79,85 @@
       "id": "012-bee",
       "q": "למה דבורת הדבש מתה אחרי שהיא עוקצת?",
       "slot": "2027-01-12T19:00:00+02:00",
-      "teaser_next": "למה הירח נראה ענק ליד האופק?"
+      "teaser_next": "איך נוצר ברק, ולמה הרעם מגיע אחריו?"
     },
     {
       "ep": 13,
-      "id": "013-moon-horizon",
+      "id": "013-lightning",
+      "q": "איך נוצר ברק, ולמה הרעם מגיע אחריו?",
+      "slot": "2027-01-13T19:00:00+02:00",
+      "trend": "winter storms in Israel",
+      "teaser_next": "למה השיניים נוקשות כשקר לנו?"
+    },
+    {
+      "ep": 14,
+      "id": "014-chatter",
+      "q": "למה השיניים נוקשות כשקר לנו?",
+      "slot": "2027-01-14T19:00:00+02:00",
+      "trend": "cold week in Israel",
+      "teaser_next": "איך מסך מגע יודע איפה נגעתם?"
+    },
+    {
+      "ep": 15,
+      "id": "015-touchscreen",
+      "q": "איך מסך מגע יודע איפה נגעתם?",
+      "slot": "2027-01-15T19:00:00+02:00",
+      "trend": "new gadgets after CES (Jan 5-8)",
+      "teaser_next": "למה לכלבים יש אף רטוב?"
+    },
+    {
+      "ep": 16,
+      "id": "016-dog-nose",
+      "q": "למה לכלבים יש אף רטוב?",
+      "slot": "2027-01-16T19:00:00+02:00",
+      "teaser_next": "למה לכדור טניס יש פרווה?"
+    },
+    {
+      "ep": 17,
+      "id": "017-tennis-ball",
+      "q": "למה לכדור טניס יש פרווה?",
+      "slot": "2027-01-17T19:00:00+02:00",
+      "trend": "Australian Open main draw starts about Jan 17 (tournament Jan 10-31)",
+      "teaser_next": "למה כוכבים מנצנצים, וכוכבי לכת לא?"
+    },
+    {
+      "ep": 18,
+      "id": "018-twinkle",
+      "q": "למה כוכבים מנצנצים, וכוכבי לכת לא?",
+      "slot": "2027-01-18T19:00:00+02:00",
+      "trend": "clear winter nights",
+      "teaser_next": "למה פופקורן מתפוצץ?"
+    },
+    {
+      "ep": 19,
+      "id": "019-popcorn",
+      "q": "למה פופקורן מתפוצץ?",
+      "slot": "2027-01-19T19:00:00+02:00",
+      "teaser_next": "למה יש לנו טביעות אצבע?"
+    },
+    {
+      "ep": 20,
+      "id": "020-fingerprints",
+      "q": "למה יש לנו טביעות אצבע?",
+      "slot": "2027-01-20T19:00:00+02:00",
+      "teaser_next": "למה הירח נראה ענק ליד האופק?"
+    },
+    {
+      "ep": 21,
+      "id": "021-moon-horizon",
       "q": "למה הירח נראה ענק ליד האופק?",
       "slot": "2027-01-21T19:00:00+02:00",
-      "trend": "Evening before January's full moon."
+      "trend": "Evening before January's full moon.",
+      "teaser_next": "איך השקדייה יודעת שהגיע הזמן לפרוח?"
+    },
+    {
+      "ep": 22,
+      "id": "022-almond",
+      "q": "איך השקדייה יודעת שהגיע הזמן לפרוח?",
+      "slot": "2027-01-22T19:00:00+02:00",
+      "trend": "Tu BiShvat begins Friday evening Jan 22, 2027 (hebcal)",
+      "teaser_next": null
     }
   ],
-  "open_slots": [
-    "2027-01-13",
-    "2027-01-14",
-    "2027-01-15",
-    "2027-01-16",
-    "2027-01-17",
-    "2027-01-18",
-    "2027-01-19",
-    "2027-01-20"
-  ]
+  "open_slots": []
 }

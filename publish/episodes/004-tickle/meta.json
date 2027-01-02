@@ -1,0 +1,31 @@
+{
+  "id": "004-tickle",
+  "title": "למה אי אפשר לדגדג את עצמנו?",
+  "description": "כשמישהו אחר מדגדג אותנו קשה לא לצחוק, אבל כשאנחנו עושים בדיוק את אותה תנועה לעצמנו, כמעט כלום לא קורה. למה?\n\nבפרק הזה מגלים שיש שני סוגים של דגדוג, ושהמוח שלנו כל הזמן מנחש מראש מה נרגיש ומנמיך את מה שהוא כבר יודע. ובדרך: רובוט דגדוג שמחזיר את הדגדוג בעזרת עיכוב קטן, ניסוי שבו אנשים צחקו גם כשחשבו שמכונה מדגדגת אותם, חולדות שצוחקות בצפצופים שאנחנו לא שומעים, וקופי אדם שהצחוק שלהם מזכיר את שלנו.\n\nיש לכם שאלה טובה? כתבו אותה בתגובות, אולי היא תהיה הפרק הבא.\n\nפרקים:\n0:00 למה אי אפשר לדגדג את עצמנו?\n0:19 שני סוגים של דגדוג\n0:44 המוח מנחש מראש\n1:09 מה רואים בסורק מוח\n1:26 רובוט הדגדוג\n1:54 שאלה בשבילכם\n2:05 האם מכונה יכולה לדגדג?\n2:29 חולדות שצוחקות\n2:55 קופי אדם צוחקים\n3:16 למה בכלל יש דגדוג?\n3:37 נסו בבית\n3:52 בקיצור\n\nמקורות:\nBlakemore, Wolpert & Frith, Nature Neuroscience 1998: https://web.math.princeton.edu/~sswang/autism/blakemore_frith98_NN.pdf\nBlakemore, Frith & Wolpert, Journal of Cognitive Neuroscience 1999: https://wolpertlab.neuroscience.columbia.edu/sites/default/files/content/papers/BlaWolFri99.pdf\nHarris & Christenfeld, Can a machine tickle? 1999: https://carta.anthropogeny.org/node/156637\nNature News, Ishiyama & Brecht 2016: https://www.nature.com/articles/nature.2016.20973\nScienceDaily, Davila Ross et al. 2009: https://sciencedaily.com/releases/2009/06/090604124013.htm\nScientific American, Why can't a person tickle himself: https://www.scientificamerican.com/article/why-cant-a-person-tickle/\n\n#שאלה_טובה #מדע #מוח",
+  "tags": [
+    "שאלה טובה",
+    "מדע",
+    "דגדוג",
+    "מוח",
+    "גוף האדם",
+    "הסברים"
+  ],
+  "language": "he",
+  "category": "Education",
+  "made_for_kids": false,
+  "playlist": "שאלה טובה על גוף האדם",
+  "visibility_after_publish": "public",
+  "captions": {
+    "language": "he",
+    "name": "עברית",
+    "file": "captions.he.srt",
+    "url": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/004-tickle/captions.he.srt"
+  },
+  "thumbnail": {
+    "custom_upload": false,
+    "reason": "custom thumbnails need phone verification, which this channel cannot get",
+    "pick_frame_at_seconds": 3.0,
+    "reference_image": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/004-tickle/suggested-frame.jpg"
+  },
+  "comment_to_pin": "מה השאלה הטובה שלכם לפרק הבא? כתבו כאן"
+}

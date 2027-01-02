@@ -136,13 +136,13 @@ function sPredict(lt, D) { const c = (s, n = 0) => cue('predict', s, n); env('ni
   handA.visible = true; handA.scale.setScalar(0.8); handA.position.set(2.6, -0.6, 0); handA.rotation.set(0, -0.3, 0.2); handA.userData.set(0.15 + 0.15 * Math.sin(lt * 3), 0, lt);
   const a = V(-1.4, 0.4, 0), b = V(2.2, -0.2, 0);
   span(beamCmd, a, b, E.inOut(prog(lt, c('פקודה') - 0.4, 0.8)));
-  const cp = E.inOut(prog(lt, c('עותק') - 0.4, 0.8)); span(beamCopy, V(-1.5, 1.5, 0.3), V(-3.4, 2.3, 0.3), cp); beamCopy.visible = cp > 0.01;
-  gauge.visible = prog(lt, c('מחשב') - 0.5, 0.1) > 0; gauge.scale.setScalar(0.8); gauge.position.set(4.3, 0.3, 0);
+  const cp = E.inOut(prog(lt, c('עותק') - 0.4, 0.8)); span(beamCopy, V(2.0, -1.0, 0.2), V(-1.5, -0.25, 0.2), cp); beamCopy.visible = cp > 0.01;
+  gauge.visible = prog(lt, c('מחשב') - 0.5, 0.1) > 0; gauge.scale.setScalar(0.75); gauge.position.set(3.8, 0.4, 0);
   gauge.userData.set(lerp(0.85, 0.2, E.inOut(prog(lt, c('מנמיך') - 0.3, 1.0))) + 0.02 * Math.sin(lt * 6), 0xff6b6b);
   const d = cam(V(0, 0.6, 9.8), V(0, 0.3, 0)); hand(0.02, lt);
-  at3(X.cmd, V(0.4, -0.35, 0), fadeIO(lt, c('פקודה'), D - 0.3, D), 40);
-  at3(X.copy, V(-3.6, 2.7, 0.3), fadeIO(lt, c('עותק'), D - 0.3, D));
-  at3(X.vol, V(4.3, -1.5, 0), fadeIO(lt, c('מנמיך'), c('בדיחה') - 0.2, D), 20);
+  at3(X.cmd, V(0.4, 0.55, 0), fadeIO(lt, c('פקודה'), D - 0.3, D), -40);
+  at3(X.copy, V(0.0, -1.2, 0.2), fadeIO(lt, c('עותק'), D - 0.3, D), 50);
+  at3(X.vol, V(3.6, -1.4, 0), fadeIO(lt, c('מנמיך'), c('בדיחה') - 0.2, D), 20);
   place(X.joke, 960, 960); show(X.joke, fadeIO(lt, c('בדיחה') - 0.2, D - 0.3, D));
   return d;
 }

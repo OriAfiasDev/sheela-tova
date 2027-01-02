@@ -24,7 +24,7 @@
   "thumbnail": {
     "custom_upload": false,
     "reason": "custom thumbnails need phone verification, which this channel cannot get",
-    "pick_frame_at_seconds": 3.0,
+    "pick_frame_at_seconds": 7.5,
     "reference_image": "https://raw.githubusercontent.com/OriAfiasDev/sheela-tova/main/publish/episodes/004-tickle/suggested-frame.jpg"
   },
   "comment_to_pin": "מה השאלה הטובה שלכם לפרק הבא? כתבו כאן"

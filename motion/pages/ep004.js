@@ -246,7 +246,7 @@ function sApes(lt, D) { const c = (s, n = 0) => cue('apes', s, n); env('studio')
   const tr = E.inOut(prog(lt, c('מוצא') - 0.4, 1.0));
   const xs = [3.6, 1.8, 0, -1.8, -3.6];
   const at = [c('שימפנזים'), c('בונובו'), c('גורילות'), c('ואורנגאוטנים'), c('תינוקות')];
-  [...apes, baby].forEach((h, i) => { h.visible = true; const p = E.back(prog(lt, Math.min(at[i] - 0.3, 0.2 + i * 0.15), 0.7)); h.scale.setScalar(Math.max(0.001, p * (i === 4 ? 0.55 : i === 2 ? 1.15 : 1))); h.position.set(xs[i], lerp(0.5, 1.2, tr), 0); h.rotation.set(0, Math.sin(lt * 0.8 + i) * 0.25, 0);
+  [...apes, baby].forEach((h, i) => { h.visible = true; const p = E.back(prog(lt, Math.min(at[i] - 0.3, 0.2 + i * 0.15), 0.7)); h.scale.setScalar((0.55 + 0.45 * p) * (i === 4 ? 0.55 : i === 2 ? 1.15 : 1)); h.position.set(xs[i], lerp(0.5, 1.2, tr), 0); h.rotation.set(0, Math.sin(lt * 0.8 + i) * 0.25, 0);
     const y = laughAt(lt + i * 0.37, prog(lt, c('שדגדגו') - 0.3, 0.5)); if (i === 4) h.userData.set(y, blinkAt(lt)); else h.userData.set(y); });
   root.visible = tr > 0.01; root.scale.setScalar(Math.max(0.001, tr)); root.position.set(0, -1.6, 0);
   lines.forEach((m, i) => { span(m, V(0, -1.6, 0), V(xs[i], lerp(0.5, 1.2, tr) - 0.6, 0), tr); });

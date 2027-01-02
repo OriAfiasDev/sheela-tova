@@ -63,6 +63,7 @@ const bars = Array.from({ length: 4 }, () => R(new THREE.Mesh(new THREE.BoxGeome
 const beamM = () => new THREE.MeshStandardMaterial({ color: PAL.yel, emissive: PAL.yel, emissiveIntensity: 1.2, transparent: true });
 const beamCmd = R(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1, 12), beamM()));
 const beamCopy = R(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1, 12), new THREE.MeshStandardMaterial({ color: 0x7fe9ff, emissive: 0x2ec4b6, emissiveIntensity: 1.2, transparent: true, opacity: 0.8 })));
+const scanGlow = [0, 1].map(() => R(glow('#ffc93c', 3.2, 0)));
 const lines = Array.from({ length: 5 }, () => R(new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 8), beamM())));
 const root = R(new THREE.Mesh(new THREE.SphereGeometry(0.35, 32, 24), new THREE.MeshPhysicalMaterial({ color: 0xffc93c, emissive: 0xffa000, emissiveIntensity: 0.6, clearcoat: 1 })));
 const gridFloor = R(new THREE.GridHelper(40, 40, 0x3b4aa0, 0x222a66)); gridFloor.position.y = -1.2;
@@ -135,13 +136,13 @@ function sPredict(lt, D) { const c = (s, n = 0) => cue('predict', s, n); env('ni
   handA.visible = true; handA.scale.setScalar(0.8); handA.position.set(2.6, -0.6, 0); handA.rotation.set(0, -0.3, 0.2); handA.userData.set(0.15 + 0.15 * Math.sin(lt * 3), 0, lt);
   const a = V(-1.4, 0.4, 0), b = V(2.2, -0.2, 0);
   span(beamCmd, a, b, E.inOut(prog(lt, c('פקודה') - 0.4, 0.8)));
-  const cp = E.inOut(prog(lt, c('עותק') - 0.4, 0.8)); span(beamCopy, V(-1.2, 1.4, 0.2), V(-2.6, 1.9, 0.4), cp); beamCopy.visible = cp > 0.01;
-  gauge.visible = prog(lt, c('מחשב') - 0.5, 0.1) > 0; gauge.scale.setScalar(0.8); gauge.position.set(0.6, 0.4, 0);
+  const cp = E.inOut(prog(lt, c('עותק') - 0.4, 0.8)); span(beamCopy, V(-1.5, 1.5, 0.3), V(-3.4, 2.3, 0.3), cp); beamCopy.visible = cp > 0.01;
+  gauge.visible = prog(lt, c('מחשב') - 0.5, 0.1) > 0; gauge.scale.setScalar(0.8); gauge.position.set(4.3, 0.3, 0);
   gauge.userData.set(lerp(0.85, 0.2, E.inOut(prog(lt, c('מנמיך') - 0.3, 1.0))) + 0.02 * Math.sin(lt * 6), 0xff6b6b);
   const d = cam(V(0, 0.6, 9.8), V(0, 0.3, 0)); hand(0.02, lt);
   at3(X.cmd, V(0.4, -0.35, 0), fadeIO(lt, c('פקודה'), D - 0.3, D), 40);
-  at3(X.copy, V(-2.2, 2.6, 0.3), fadeIO(lt, c('עותק'), D - 0.3, D));
-  at3(X.vol, V(0.6, -1.5, 0), fadeIO(lt, c('מנמיך'), c('בדיחה') - 0.2, D), 20);
+  at3(X.copy, V(-3.6, 2.7, 0.3), fadeIO(lt, c('עותק'), D - 0.3, D));
+  at3(X.vol, V(4.3, -1.5, 0), fadeIO(lt, c('מנמיך'), c('בדיחה') - 0.2, D), 20);
   place(X.joke, 960, 960); show(X.joke, fadeIO(lt, c('בדיחה') - 0.2, D - 0.3, D));
   return d;
 }
@@ -154,10 +155,10 @@ function sPredict(lt, D) { const c = (s, n = 0) => cue('predict', s, n); env('ni
 }
 function sScan(lt, D) { const c = (s, n = 0) => cue('scan', s, n); env('night'); dust.visible = true;
   const z = E.inOut(prog(lt, c('ומי') - 0.2, 1.2));
-  [brainR, brainL].forEach((b, i) => { b.visible = true; b.scale.setScalar(1.15); b.position.set((i ? -2.4 : 2.4) * (1 - z) + (i ? -8 * z : 0), 0.2, 0); b.rotation.set(0.15, (i ? 0.9 : 0.9) + z * 0.9 + Math.sin(lt * 0.3) * 0.1, 0);
+  [brainR, brainL].forEach((b, i) => { b.visible = true; b.scale.setScalar(1.15); b.position.set((i ? -2.4 : 2.4) * (1 - z) + (i ? -8 * z : 0), 0.2, 0); b.rotation.set(0.15 * (1 - z), lerp(0.25, Math.PI / 2 + 0.35, z) + Math.sin(lt * 0.3) * 0.08, 0);
     const on = i ? prog(lt, c('כשמישהו') - 0.2, 0.5) : prog(lt, c('שאנשים') - 0.2, 0.5);
-    b.userData.touch(on * (i ? 0.95 : 0.25) * (0.85 + 0.15 * Math.sin(lt * 6 + i)) * (1 - z)); b.userData.cerebellum(i ? 0 : prog(lt, c('הקטן') - 0.3, 0.6) * (0.8 + 0.2 * Math.sin(lt * 4))); });
-  const d = cam(V(lerp(0, 3.6, z), lerp(0.4, -0.2, z), lerp(9.5, 5.2, z)), V(lerp(0, 2.2, z), lerp(0.1, -0.35, z), lerp(0, -0.6, z))); hand(0.015, lt);
+    const tk = on * (i ? 1 : 0.12) * (0.85 + 0.15 * Math.sin(lt * 6 + i)) * (1 - z); b.userData.touch(tk); const gl = scanGlow[i]; gl.visible = tk > 0.02; gl.material.opacity = tk * 0.9; gl.position.set(b.position.x, 1.25, 0.2); b.userData.cerebellum(i ? 0 : prog(lt, c('הקטן') - 0.3, 0.6) * (0.8 + 0.2 * Math.sin(lt * 4))); });
+  const d = cam(V(lerp(0, 0.6, z), lerp(0.4, 0.2, z), lerp(9.5, 6.2, z)), V(lerp(0, -0.3, z), lerp(0.1, -0.35, z), 0)); hand(0.015, lt);
   place(X.who, 960, 960); show(X.who, fadeIO(lt, 0.3, c('כשאנשים') - 0.2, D));
   at3(X.self, V(2.4, -1.5, 0), fadeIO(lt, c('כשאנשים'), c('ומי') - 0.2, D)); at3(X.oth, V(-2.4, -1.5, 0), fadeIO(lt, c('כשמישהו'), c('ומי') - 0.2, D));
   place(X.cb, 960, 930); show(X.cb, fadeIO(lt, c('הקטן') - 0.2, D - 0.3, D));
@@ -223,11 +224,11 @@ function sMachine(lt, D) { const c = (s, n = 0) => cue('machine', s, n); env('pe
 function sRats(lt, D) { const c = (s, n = 0) => cue('rats', s, n);
   const st = E.inOut(prog(lt, c('לחוצות') - 0.5, 0.9)); env(st > 0.5 ? 'night' : 'mint'); shadowFloor.visible = st < 0.5; shadowFloor.position.y = -1.0;
   const chase = prog(lt, c('רדפו') - 0.3, 0.2) * (1 - st); const hx = Math.sin(lt * 1.6) * 1.6 * chase;
-  mouse.visible = true; mouse.scale.setScalar(1.4); mouse.position.set(lerp(hx * 0.8 - 0.3, 0, st), lerp(-0.35, 1.05, st) + Math.abs(Math.sin(lt * 7)) * 0.08 * (1 - st), 0); mouse.rotation.set(0, lerp(chase ? (Math.cos(lt * 1.6) > 0 ? 0 : Math.PI) : -0.3, -0.5, st), 0);
+  mouse.visible = true; mouse.scale.setScalar(1.4); mouse.position.set(lerp(hx * 0.8 - 0.3, 0, st), lerp(-0.35, 1.75, st) + Math.abs(Math.sin(lt * 7)) * 0.08 * (1 - st), 0); mouse.rotation.set(0, lerp(chase ? (Math.cos(lt * 1.6) > 0 ? 0 : Math.PI) : -0.3, -0.5, st), 0);
   platform.visible = st > 0.01; platform.scale.set(1, Math.max(0.001, st), 1); platform.position.set(0, -1.2 + 1.2 * st, 0);
   spot.visible = st > 0.01; spot.material.opacity = st * 0.9; spot.position.set(0, 3.5, -1);
-  handB.visible = st < 0.99; handB.scale.setScalar(0.7); handB.position.set(lerp(hx + 1.6, 4, st), 0.3 + Math.sin(lt * 9) * 0.06, 0.4); handB.rotation.set(0, -0.4, 0.9); handB.userData.set(0.4, 1.2, lt);
-  ring.visible = true; ring.position.set(mouse.position.x + 0.9, mouse.position.y + 0.2, 0); ring.rotation.set(0, Math.PI / 2, 0); ring.userData.set(lt, prog(lt, c('השמיעו') - 0.3, 0.3) * (1 - st * 0.92));
+  handB.visible = st < 0.99; handB.scale.setScalar(0.7); handB.position.set(lerp(hx + 2.7, 5.5, st), 0.9 + Math.sin(lt * 9) * 0.06, 0.4); handB.rotation.set(0, -0.4, 0.9); handB.userData.set(0.4, 1.2, lt);
+  ring.visible = true; ring.position.set(mouse.position.x + Math.cos(mouse.rotation.y) * 1.2, mouse.position.y + 0.5, 0.2); ring.rotation.set(0, 0, 0); ring.userData.set(lt, prog(lt, c('השמיעו') - 0.3, 0.3) * (1 - st * 0.92));
   const d = cam(V(0, lerp(0.8, 2.2, st), lerp(8, 9.5, st)), V(0, lerp(-0.1, 0.9, st), 0)); hand(0.02, lt);
   place(X.bl, 960, 150); show(X.bl, fadeIO(lt, 0.3, c('צפצופים') - 0.2, D));
   place(X.us, 960, 150); show(X.us, fadeIO(lt, c('צפצופים'), c('רדפו') - 0.3, D));
@@ -262,7 +263,7 @@ function sApes(lt, D) { const c = (s, n = 0) => cue('apes', s, n); env('studio')
 function sWhy(lt, D) { const c = (s, n = 0) => cue('why', s, n); env('peach'); shadowFloor.visible = true; shadowFloor.position.y = -1.3;
   const [par, kid] = people; par.visible = kid.visible = true; par.scale.setScalar(1.5); par.position.set(1.2, 0.0, 0); par.rotation.set(0, -0.6, 0); par.userData.set(laughAt(lt + 1, 0.4));
   kid.scale.setScalar(1.0); kid.position.set(-0.9 + Math.sin(lt * 8) * 0.04, -0.35, 0.3); kid.rotation.set(0, 0.5 + Math.sin(lt * 6) * 0.12, Math.sin(lt * 9) * 0.05); kid.userData.set(laughAt(lt, 1));
-  handB.visible = true; handB.scale.setScalar(0.45); handB.position.set(-0.35, -0.55, 0.6); handB.rotation.set(0, -0.3, 1.4); handB.userData.set(0.4, 1.5, lt);
+  handB.visible = true; handB.scale.setScalar(0.45); handB.position.set(-0.3, -0.85, 0.6); handB.rotation.set(0, -0.3, 1.4); handB.userData.set(0.4, 1.5, lt);
   const d = cam(V(Math.sin(lt * 0.2) * 1.5, 0.6, 7.5), V(0, -0.2, 0)); hand(0.02, lt);
   place(X.i1, 960, 950); show(X.i1, fadeIO(lt, c('רעיון') - 0.1, c('רעיון', 1) - 0.2, D));
   place(X.i2, 960, 950); show(X.i2, fadeIO(lt, c('רעיון', 1) - 0.1, D - 0.3, D));
@@ -275,8 +276,8 @@ function sWhy(lt, D) { const c = (s, n = 0) => cue('why', s, n); env('peach'); s
 }
 function sTips(lt, D) { const c = (s, n = 0) => cue('tips', s, n); env('peach'); shadowFloor.visible = true; shadowFloor.position.y = -1.6;
   const sw = E.inOut(prog(lt, c('ואחר') - 0.2, 0.7));
-  handA.visible = true; handA.scale.setScalar(1.0); handA.position.set(0.4, -0.4, 0); handA.rotation.set(-1.2, 0, 0.2); handA.userData.set(0, 0, lt);
-  handB.visible = true; handB.scale.setScalar(0.7); handB.position.set(lerp(-0.6, -4.5, sw), 0.6 + Math.sin(lt * 9) * 0.05, 0.2); handB.rotation.set(0.3, 0.4, -1.2); handB.userData.set(0.35, 1.5, lt);
+  handA.visible = true; handA.scale.setScalar(1.0); handA.position.set(0.4, -0.4, 0); handA.rotation.set(-1.2, 0, 0.2); handA.userData.set(0.25 * sw, 0.8 * sw, lt);
+  handB.visible = sw < 0.99; handB.scale.setScalar(0.7); handB.position.set(lerp(-0.6, -7, sw), 0.6 + Math.sin(lt * 9) * 0.05, 0.2); handB.rotation.set(0.3, 0.4, -1.2); handB.userData.set(0.35, 1.5, lt);
   gauge.visible = true; gauge.scale.setScalar(0.8); gauge.position.set(3.4, 0.3, 0); gauge.userData.set(lerp(0.85, 0.18, E.inOut(prog(lt, c('שימו') - 0.5, 1.0))) + 0.02 * Math.sin(lt * 8), 0xff6b6b);
   const d = cam(V(0, 1.6, 8.5), V(0, -0.1, 0)); hand(0.02, lt);
   place(X.t1, 960, 940); show(X.t1, fadeIO(lt, c('בקשו') - 0.1, c('ואחר') - 0.1, D));
